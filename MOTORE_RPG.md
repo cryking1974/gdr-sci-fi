@@ -136,7 +136,7 @@ Le seguenti aree richiedono una progettazione condivisa prima di poter essere co
 | Presenza di una scheda personaggio interattiva | Confermato | Modello ibrido approvato; dettagli da progettare |
 | Modello del personaggio ibrido (attributi numerici + abilità + competenze) | Confermato | Struttura generale approvata |
 | Sei attributi di base condivisi tra i generi | Confermato | Forza, Destrezza, Costituzione, Intelligenza, Saggezza, Carisma; valori e regole da definire |
-| Abilità e competenze specifiche del genere/ambientazione | Confermato | Esempi forniti; cataloghi e classificazione da definire |
+| Abilità e competenze specifiche del genere/ambientazione | Confermato | Cataloghi e classificazione da definire; le capacità del personaggio persistono tra le ambientazioni |
 | Armature e abiti | Confermato | Regole e slot da progettare |
 | Armi | Confermato | Categorie e statistiche da progettare |
 | Oggetti | Confermato | Funzioni e regole da progettare |
@@ -149,6 +149,7 @@ Le seguenti aree richiedono una progettazione condivisa prima di poter essere co
 | Missioni secondarie | Confermato | Struttura da progettare |
 | Dungeon casuali | Confermato | Generazione da progettare |
 | Nucleo comune configurabile per genere | Da confermare | Proposta architetturale |
+| Compatibilità contestuale delle capacità tra ambientazioni | Confermato | Tre stati: disponibile, adattata, non disponibile; la capacità originale e i suoi progressi restano conservati |
 | Dettagli numerici e bilanciamento | Da definire | Nessun valore approvato |
 
 ## 7. Metodo di aggiornamento
@@ -302,3 +303,36 @@ Per verificare la build:
 ```bash
 npm run build
 ```
+
+
+## 14. Continuità delle capacità tra ambientazioni — decisione confermata
+
+Il personaggio può viaggiare tra avventure e ambientazioni differenti mantenendo la propria identità e i propri progressi. Le capacità acquisite non vengono cancellate né sovrascritte quando il personaggio entra in un nuovo mondo.
+
+Ogni ambientazione determina come ciascuna capacità può essere utilizzata nel proprio contesto. Il motore gestisce questa compatibilità tramite tre stati contestuali:
+
+1. **Disponibile:** la capacità è compatibile con l'ambientazione e può essere utilizzata nella sua forma originale.
+2. **Adattata:** la capacità viene reinterpretata per risultare coerente con le regole e la tecnologia/soprannaturalità dell'ambientazione. L'adattamento deve conservarne, per quanto possibile, la funzione e l'identità, senza attribuire automaticamente poteri o vantaggi non giustificati.
+3. **Non disponibile:** la capacità non può essere utilizzata nell'ambientazione corrente, ma resta nella scheda permanente del personaggio e può tornare utilizzabile in un altro contesto.
+
+### Regole di conservazione
+
+- La definizione originale della capacità e i progressi del personaggio non devono essere sovrascritti dall'adattamento.
+- Lo stato contestuale è determinato rispetto alla singola ambientazione/avventura e non modifica la capacità permanente.
+- La scheda operativa dell'avventura può mostrare la forma utilizzabile della capacità, mentre la scheda permanente conserva la definizione originale.
+- L'adattamento deve essere coerente con il mondo di destinazione e non deve diventare una conversione arbitraria che aumenta o cambia gratuitamente le capacità del personaggio.
+- Le capacità non disponibili restano registrate e non vengono eliminate.
+
+### Responsabilità editoriale
+
+Il sistema deve consentire agli autori/Game Designer di definire in che modo le capacità vengono riconosciute, adattate o rese non disponibili in ciascuna ambientazione. Il motore applica tali definizioni e conserva i dati originali; non inventa autonomamente equivalenze narrative o meccaniche non configurate.
+
+### Aspetti ancora da progettare
+
+- Struttura dei dati per capacità originali, adattamenti e stati contestuali.
+- Modalità con cui gli autori definiscono e verificano gli adattamenti.
+- Criteri per preservare la funzione e la potenza relativa della capacità adattata.
+- Gestione di capacità senza equivalenti coerenti nel mondo di destinazione.
+- Effetti dell'adattamento su prove, attributi, progressione, equipaggiamento e bilanciamento.
+
+La decisione sui tre stati e sulla conservazione permanente delle capacità è confermata. Le regole numeriche e i criteri dettagliati di adattamento restano da progettare.
