@@ -512,3 +512,16 @@ La scelta conferma l'esistenza del rischio critico. Non sono ancora approvate pr
 - Non tutte le azioni richiedono una prova: le azioni automatiche o impossibili per mancanza di requisiti vengono gestite senza un tiro casuale.
 
 La scelta conferma il dado d20 come base del sistema, non una formula numerica completa.
+
+
+## 31. Ruolo delle competenze nelle prove — decisione confermata
+
+- Le competenze hanno un ruolo **misto** nelle prove.
+- Una competenza può costituire un requisito per sbloccare o consentire una determinata azione, eventualmente con un livello minimo.
+- Quando pertinente, il livello della competenza contribuisce con un bonus numerico alla prova.
+- Le competenze non sono associate stabilmente a un attributo.
+- È l'azione a dichiarare quale attributo è pertinente alla prova; la stessa competenza può quindi essere usata in azioni che coinvolgono attributi differenti, se la situazione lo giustifica.
+- La struttura concettuale della prova è d20 + modificatore dell'attributo pertinente + bonus della competenza pertinente, contro una difficoltà.
+- La formula esatta del modificatore attributo, la progressione dei bonus competenza, i livelli, le difficoltà numeriche e le eccezioni restano da definire.
+
+Questa decisione conferma il principio del sistema misto, non i valori numerici della formula.
