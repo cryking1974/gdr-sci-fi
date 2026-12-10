@@ -178,3 +178,11 @@ Nessun valore numerico presente negli esempi è da considerare approvato.
 ## 13. Regola di processo
 
 Le decisioni confermate dal Game Designer sono requisiti. Le proposte tecniche e gli esempi restano tali finché non vengono approvati. Prima di implementare il sistema, il modello dati e le regole di progressione devono essere coerenti con questo documento e con `MOTORE_RPG.md`.
+
+
+## 14. Prima proposta di catalogo universale
+
+È stato aggiunto il documento **`CATALOGO_COMPETENZE.md`**, che contiene una prima proposta editoriale di 8 aree e 22 competenze universali, con identificativi tecnici proposti, attributi di riferimento e specializzazioni esemplificative.
+
+Questa proposta rende concreto il modello e costituisce la base per la revisione del Game Designer. **Le singole aree, competenze, associazioni agli attributi e specializzazioni non sono ancora approvate.** Non implementare il catalogo prima della revisione.
+
