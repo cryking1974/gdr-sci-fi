@@ -183,6 +183,24 @@ Il portale pubblico e l'applicazione di gioco dovranno condividere lo stesso sis
 
 La struttura grafica e le tecnologie del portale restano da progettare. Le sezioni elencate sono requisiti funzionali approvati, non funzionalità già implementate.
 
+### 8.12 Prima homepage concreta
+
+È stata realizzata e caricata nel repository una prima homepage pubblica statica in `index.html`.
+
+La pagina comprende:
+- Header con marchio e navigazione responsive.
+- Hero introduttiva con il logo principale.
+- Presentazione dei generi e palette cromatica.
+- Sezione dedicata alla prima avventura, **Ombre sul Castello**, il cui stato è indicato come "In progettazione".
+- Spiegazione sintetica del sistema di gioco.
+- Sezioni sullo stato dello sviluppo e sugli aggiornamenti.
+- Area di accesso/account presentata come futura funzionalità.
+- Footer e collegamento alle specifiche del progetto.
+
+La pagina usa gli asset SVG presenti in `assets/brand/` e include layout responsive per desktop e smartphone. Le funzioni di login, registrazione, acquisto, libreria e gioco non sono ancora implementate e sono indicate come non disponibili.
+
+La homepage è presente nel repository, ma la pubblicazione tramite GitHub Pages o un altro hosting deve ancora essere configurata e verificata. La pagina non va quindi considerata già online.
+
 ### 8.11 Prime varianti operative del marchio
 
 Sono state create e caricate nel repository le prime tre varianti vettoriali SVG del marchio, nella cartella `assets/brand/`:
@@ -285,4 +303,4 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
 | Portale pubblico e sezioni informative | Definiti a livello funzionale |\n| Accesso dalla homepage e aree riservate | Definiti a livello funzionale |\n| Dettaglio grafico della schermata catalogo | Da progettare |
-| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato; dettagli da progettare |\n| Primo concept visivo del logo | Generato come riferimento creativo |\n| Varianti operative del marchio | Tre SVG caricati in assets/brand; revisione e integrazione da completare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
+| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato; dettagli da progettare |\n| Primo concept visivo del logo | Generato come riferimento creativo |\n| Varianti operative del marchio | Tre SVG caricati in assets/brand; revisione e integrazione da completare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione homepage | Prima versione realizzata; non ancora pubblicata |\n| Implementazione delle funzioni account, acquisti e gioco | Non iniziata |
