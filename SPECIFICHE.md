@@ -153,6 +153,36 @@ Ogni capitolo avrà una propria scheda con:
 - **Desktop:** griglia di copertine più ampia, filtri laterali e maggiori informazioni visibili.
 - Le funzioni e i contenuti devono essere equivalenti su tutte le piattaforme; cambia la disposizione, non ciò che il giocatore può fare.
 
+### 8.6 Portale pubblico del progetto
+
+Il progetto prevede un **portale web ufficiale pubblico**, accessibile a chiunque anche senza autenticazione. Il portale sarà il punto centrale di presentazione, informazione, accesso alla piattaforma e comunicazione dello sviluppo di GDR SCI-FI.
+
+La homepage potrà ospitare direttamente le funzioni di accesso e registrazione. Non sarà necessario raggiungere una pagina separata per autenticarsi.
+
+Sezioni pubbliche previste:
+
+- **Homepage:** presentazione del progetto, avventure in evidenza, novità e collegamenti alle aree principali; accesso e registrazione ben visibili.
+- **Catalogo delle avventure:** consultazione pubblica di generi, capitoli, copertine, descrizioni, lingue e prezzi.
+- **Come funziona il GDR:** spiegazione del motore, delle regole e dei sistemi di gioco, ad esempio dialoghi, personaggi, inventario, esplorazione e salvataggi.
+- **Diario aggiornamenti:** registro cronologico delle versioni, delle modifiche e delle novità pubblicate.
+- **Stato dello sviluppo:** panoramica delle aree completate, in lavorazione, in test e pianificate. Lo stato dovrà riflettere il lavoro effettivamente svolto.
+- **Nuove funzionalità:** presentazione delle feature in progettazione o sviluppo e delle evoluzioni previste.
+- **Accesso account:** login e registrazione disponibili anche dalla homepage.
+
+Funzioni riservate agli utenti autenticati:
+
+- Acquisto delle avventure a pagamento.
+- Accesso alla libreria personale e ai contenuti acquistati.
+- Download e gestione delle avventure.
+- Avvio delle partite e accesso ai salvataggi.
+- Gestione del profilo e delle preferenze.
+
+Un visitatore non autenticato potrà esplorare il portale e consultare il catalogo; quando tenterà un acquisto o l'accesso a un'avventura, verrà invitato ad autenticarsi. Dopo il login dovrà tornare alla destinazione richiesta, senza perdere il contesto dell'operazione.
+
+Il portale pubblico e l'applicazione di gioco dovranno condividere lo stesso sistema di account e identità del giocatore. La separazione tra sito informativo, servizi account, catalogo/acquisti e motore di gioco dovrà essere valutata nell'architettura tecnica, evitando duplicazioni di profili e autenticazioni.
+
+La struttura grafica e le tecnologie del portale restano da progettare. Le sezioni elencate sono requisiti funzionali approvati, non funzionalità già implementate.
+
 ## 9. Prima avventura: Ombre sul Castello
 
 Decisioni già concordate:
@@ -191,5 +221,5 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Prezzi e sistema di pagamento | Prezzo base definito, implementazione e aspetti fiscali/store da progettare |
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
-| Dettaglio grafico della schermata catalogo | Da progettare |
-| Implementazione | Non iniziata |
+| Portale pubblico e sezioni informative | Definiti a livello funzionale |\n| Accesso dalla homepage e aree riservate | Definiti a livello funzionale |\n| Dettaglio grafico della schermata catalogo | Da progettare |
+| Struttura grafica e tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
