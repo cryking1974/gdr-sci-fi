@@ -29,7 +29,7 @@ const ATTRIBUTE_LABELS: Record<AttributeKey, string> = {
 };
 
 const INITIAL_ATTRIBUTES: Attributes = Object.fromEntries(
-  ATTRIBUTE_KEYS.map((key) => [key, 12])
+  ATTRIBUTE_KEYS.map((key) => [key, CHARACTER_CREATION_RULES.minimumPerAttribute])
 ) as Attributes;
 
 function freshAllocation(): Attributes {
@@ -39,7 +39,7 @@ function freshAllocation(): Attributes {
 export default function App() {
   const [archive, setArchive] = useState<CharacterArchive>(() => loadArchive());
   const [showCreator, setShowCreator] = useState(false);
-  const [creatorStep, setCreatorStep] = useState<"presentation" | "details">("presentation");
+  const [creatorStep, setCreatorStep] = useState<"attributes" | "competencies">("attributes");
   const [name, setName] = useState("");
   const [allocation, setAllocation] = useState<Attributes>(freshAllocation);
   const [catalogFilter, setCatalogFilter] = useState("Tutte");
@@ -306,135 +306,99 @@ export default function App() {
 
         <button type="button" className="primary-button new-character-button" onClick={() => {
           setShowCreator((current) => !current);
-          setCreatorStep("presentation");
+          setCreatorStep("attributes");
           setName("");
           setAllocation(freshAllocation());
           setSelectedCompetencyIds([]);
           setCreationCatalogFilter("Tutte");
         }}>
-          {showCreator ? "Chiudi creazione" : "+ Nuovo personaggio"}
+          {showCreator ? "Chiudi creazione" : "+ ADD PERSONAGGIO"}
         </button>
       </section>
 
-      {showCreator && creatorStep === "presentation" && (
-        <section className="panel sheet-intro-panel">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">CREAZIONE PERSONAGGIO · PASSO 1 DI 5</p>
-              <h2>Questa sarà la tua scheda</h2>
-              <p className="lead sheet-intro-copy">Prima di costruire il personaggio, ecco il dossier che lo accompagnerà durante le avventure. Le sezioni sono già qui: alcune si compileranno adesso, altre durante il gioco.</p>
-            </div>
-            <span className="step-number">01 / 05</span>
-          </div>
-
-          <div className="character-sheet-preview">
-            <div className="preview-identity">
-              <div className="preview-portrait"><span>?</span><small>RITRATTO</small></div>
-              <div className="preview-identity-copy">
-                <p className="eyebrow">DOSSIER PERSONAGGIO</p>
-                <h3>Nome non assegnato</h3>
-                <p>Identità, origine e dettagli personali</p>
-                <span className="preview-status">IN CREAZIONE</span>
-              </div>
-              <div className="preview-level"><small>LIVELLO</small><strong>—</strong></div>
-            </div>
-
-            <div className="preview-section">
-              <div className="preview-section-title"><span>01</span><h3>Attributi</h3><small>Caratteristiche fondamentali</small></div>
-              <div className="preview-attributes">
-                {ATTRIBUTE_KEYS.map((key) => <div className="preview-attribute" key={key}><span>{ATTRIBUTE_LABELS[key]}</span><strong>—</strong></div>)}
-              </div>
-            </div>
-
-            <div className="preview-two-columns">
-              <div className="preview-section">
-                <div className="preview-section-title"><span>02</span><h3>Abilità e competenze</h3></div>
-                <div className="preview-placeholder"><b>Ancora da definire</b><small>Capacità, specializzazioni e progressi</small></div>
-              </div>
-              <div className="preview-section">
-                <div className="preview-section-title"><span>03</span><h3>Equipaggiamento</h3></div>
-                <div className="preview-placeholder"><b>Ancora da definire</b><small>Armature, abiti e oggetti indossati</small></div>
-              </div>
-              <div className="preview-section">
-                <div className="preview-section-title"><span>04</span><h3>Armi</h3></div>
-                <div className="preview-placeholder"><b>Nessuna arma registrata</b><small>Armi disponibili e relative caratteristiche</small></div>
-              </div>
-              <div className="preview-section">
-                <div className="preview-section-title"><span>05</span><h3>Inventario</h3></div>
-                <div className="preview-placeholder"><b>Inventario vuoto</b><small>Oggetti, risorse e reperti raccolti</small></div>
-              </div>
-              <div className="preview-section">
-                <div className="preview-section-title"><span>06</span><h3>Progressione</h3></div>
-                <div className="preview-placeholder"><b>In attesa di avventure</b><small>Esperienza, avanzamenti e traguardi</small></div>
-              </div>
-              <div className="preview-section">
-                <div className="preview-section-title"><span>07</span><h3>Missioni e diario</h3></div>
-                <div className="preview-placeholder"><b>Nessuna missione attiva</b><small>Obiettivi, eventi e appunti della storia</small></div>
-              </div>
-            </div>
-          </div>
-
-          <div className="sheet-intro-footer">
-            <p>Questa è l'anteprima della struttura prevista. Le sezioni non ancora sviluppate sono mostrate come segnaposto, non come funzioni già disponibili.</p>
-            <button type="button" className="primary-button" onClick={() => setCreatorStep("details")}>Inizia a creare il personaggio <span aria-hidden="true">→</span></button>
-          </div>
-        </section>
-      )}
-
-      {showCreator && creatorStep === "details" && (
+      {showCreator && creatorStep === "attributes" && (
         <section className="panel create-panel">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">CREAZIONE PERSONAGGIO · PASSO 2 DI 5</p>
-              <h2>Identità e caratteristiche</h2>
+              <p className="eyebrow">CREAZIONE PERSONAGGIO · PASSO 1 DI 3</p>
+              <h2>Distribuisci le caratteristiche</h2>
+              <p className="helper">Ogni attributo parte da {CHARACTER_CREATION_RULES.minimumPerAttribute}. Distribuisci tutti i punti disponibili per proseguire.</p>
             </div>
-            <button type="button" className="back-step-button" onClick={() => setCreatorStep("presentation")}>← Scheda</button>
+            <span className="step-number">01 / 03</span>
           </div>
-          <form onSubmit={createNewCharacter}>
-            <label className="field-label" htmlFor="character-name">Nome del personaggio</label>
-            <input id="character-name" className="text-input" value={name}
-              onChange={(event) => setName(event.target.value)} placeholder="Come si chiama?" required/>
+          <label className="field-label" htmlFor="character-name">Nome del personaggio</label>
+          <input id="character-name" className="text-input" value={name}
+            onChange={(event) => setName(event.target.value)} placeholder="Come si chiama?" required/>
 
-            <div className="allocation-summary" aria-live="polite">
-              <div><span className="eyebrow">PUNTI RIMANENTI</span>
-                <strong className={remainingPoints < 0 ? "points-negative" : ""}>{remainingPoints}</strong>
-              </div>
-              <div className="allocation-total"><span>Distribuiti</span>
-                <b>{spentPoints} / {CHARACTER_CREATION_RULES.totalPoints}</b>
-              </div>
+          <div className="allocation-summary" aria-live="polite">
+            <div><span className="eyebrow">PUNTI RIMANENTI</span>
+              <strong className={remainingPoints < 0 ? "points-negative" : ""}>{remainingPoints}</strong>
             </div>
+            <div className="allocation-total"><span>Distribuiti</span>
+              <b>{spentPoints} / {CHARACTER_CREATION_RULES.totalPoints}</b>
+            </div>
+          </div>
 
-            <div className="section-heading attributes-heading">
-              <div><p className="eyebrow">I SEI ATTRIBUTI UNIVERSALI</p><h2>Caratteristiche</h2></div>
-              <span className="muted-note">Min {CHARACTER_CREATION_RULES.minimumPerAttribute} · Max {CHARACTER_CREATION_RULES.maximumAtCreation}</span>
-            </div>
-            <div className="attribute-grid">
-              {ATTRIBUTE_KEYS.map((key) => (
-                <div className="attribute-card allocation-card" key={key}>
-                  <span>{ATTRIBUTE_LABELS[key]}</span>
-                  <div className="allocation-controls">
-                    <button type="button" className="allocation-button" onClick={() => changeAllocation(key, -1)}
-                      disabled={allocation[key] <= CHARACTER_CREATION_RULES.minimumPerAttribute} aria-label={`Riduci ${ATTRIBUTE_LABELS[key]}`}>−</button>
-                    <strong>{allocation[key]}</strong>
-                    <button type="button" className="allocation-button" onClick={() => changeAllocation(key, 1)}
-                      disabled={remainingPoints <= 0 || allocation[key] >= CHARACTER_CREATION_RULES.maximumAtCreation} aria-label={`Aumenta ${ATTRIBUTE_LABELS[key]}`}>+</button>
-                  </div>
+          <div className="section-heading attributes-heading">
+            <div><p className="eyebrow">I SEI ATTRIBUTI UNIVERSALI</p><h2>Caratteristiche</h2></div>
+            <span className="muted-note">Min {CHARACTER_CREATION_RULES.minimumPerAttribute} · Max {CHARACTER_CREATION_RULES.maximumAtCreation}</span>
+          </div>
+          <div className="attribute-grid">
+            {ATTRIBUTE_KEYS.map((key) => (
+              <div className="attribute-card allocation-card" key={key}>
+                <span>{ATTRIBUTE_LABELS[key]}</span>
+                <div className="allocation-controls">
+                  <button type="button" className="allocation-button" onClick={() => changeAllocation(key, -1)}
+                    disabled={allocation[key] <= CHARACTER_CREATION_RULES.minimumPerAttribute} aria-label={`Riduci ${ATTRIBUTE_LABELS[key]}`}>−</button>
+                  <strong>{allocation[key]}</strong>
+                  <button type="button" className="allocation-button" onClick={() => changeAllocation(key, 1)}
+                    disabled={remainingPoints <= 0 || allocation[key] >= CHARACTER_CREATION_RULES.maximumAtCreation} aria-label={`Aumenta ${ATTRIBUTE_LABELS[key]}`}>+</button>
                 </div>
+              </div>
+            ))}
+          </div>
+          <p className="helper">Budget provvisorio: {CHARACTER_CREATION_RULES.totalPoints} punti complessivi, con un valore iniziale di {CHARACTER_CREATION_RULES.minimumPerAttribute} per ciascun attributo.</p>
+          <button type="button" className="primary-button" disabled={!name.trim() || !allocationValid}
+            onClick={() => setCreatorStep("competencies")}>OK · Conferma caratteristiche <span aria-hidden="true">→</span></button>
+          {!allocationValid && <p className="step-validation-hint">Distribuisci tutti i punti per sbloccare il passaggio successivo.</p>}
+        </section>
+      )}
+
+      {showCreator && creatorStep === "competencies" && (
+        <section className="panel create-panel">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">CREAZIONE PERSONAGGIO · PASSO 2 DI 3</p>
+              <h2>Scegli le competenze</h2>
+              <p className="helper">Le proposte si basano sui tuoi attributi migliori. Puoi scegliere anche competenze fuori dai suggerimenti.</p>
+            </div>
+            <button type="button" className="back-step-button" onClick={() => setCreatorStep("attributes")}>← Caratteristiche</button>
+          </div>
+          <section className="creation-competencies">
+            <div className="section-heading competency-heading">
+              <div><p className="eyebrow">SCELTE CONSIGLIATE</p><h2>In base ai tuoi attributi</h2></div>
+              <span className="count-badge">{selectedCompetencyIds.length} scelte</span>
+            </div>
+            <div className="competency-grid">
+              {creationSuggestions.map((entry) => (
+                <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card suggested selected" : "competency-card suggested"} key={entry.id}>
+                  <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]} · {allocation[entry.governingAttribute]}</b></div>
+                  <strong>{entry.name}</strong><p>{entry.description}</p>
+                  <button type="button" className="secondary-button" onClick={() => setSelectedCompetencyIds((current) => current.includes(entry.id) ? current.filter((id) => id !== entry.id) : [...current, entry.id])}>
+                    {selectedCompetencyIds.includes(entry.id) ? "✓ Selezionata" : "+ Seleziona"}
+                  </button>
+                </article>
               ))}
             </div>
-            <p className="helper">Regole provvisorie: {CHARACTER_CREATION_RULES.totalPoints} punti totali, minimo {CHARACTER_CREATION_RULES.minimumPerAttribute} e massimo {CHARACTER_CREATION_RULES.maximumAtCreation} per attributo alla creazione.</p>
-
-            <section className="creation-competencies">
-              <div className="section-heading competency-heading">
-                <div><p className="eyebrow">IDENTITÀ DEL PERSONAGGIO</p><h2>Scegli le competenze iniziali</h2>
-                  <p className="helper">Le proposte cambiano mentre distribuisci i punti. Puoi scegliere anche competenze fuori dai suggerimenti.</p></div>
-                <span className="count-badge">{selectedCompetencyIds.length} scelte</span>
-              </div>
-              <p className="field-label">Suggerite dai tuoi attributi migliori</p>
+            <div className="catalog-browser">
+              <p className="field-label">Oppure esplora tutto il catalogo</p>
+              <select className="catalog-filter" aria-label="Filtra competenze iniziali per area" value={creationCatalogFilter} onChange={(event) => setCreationCatalogFilter(event.target.value)}>
+                {creationCatalogAreas.map((area) => <option value={area} key={area}>{area}</option>)}
+              </select>
               <div className="competency-grid">
-                {creationSuggestions.map((entry) => (
-                  <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card suggested selected" : "competency-card suggested"} key={entry.id}>
-                    <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]} · {allocation[entry.governingAttribute]}</b></div>
+                {creationCatalog.filter((entry) => !creationSuggestions.some((suggested) => suggested.id === entry.id)).map((entry) => (
+                  <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card selected" : "competency-card"} key={entry.id}>
+                    <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]}</b></div>
                     <strong>{entry.name}</strong><p>{entry.description}</p>
                     <button type="button" className="secondary-button" onClick={() => setSelectedCompetencyIds((current) => current.includes(entry.id) ? current.filter((id) => id !== entry.id) : [...current, entry.id])}>
                       {selectedCompetencyIds.includes(entry.id) ? "✓ Selezionata" : "+ Seleziona"}
@@ -442,31 +406,21 @@ export default function App() {
                   </article>
                 ))}
               </div>
-              <div className="catalog-browser">
-                <p className="field-label">Oppure esplora tutto il catalogo</p>
-                <select className="catalog-filter" aria-label="Filtra competenze iniziali per area" value={creationCatalogFilter} onChange={(event) => setCreationCatalogFilter(event.target.value)}>
-                  {creationCatalogAreas.map((area) => <option value={area} key={area}>{area}</option>)}
-                </select>
-                <div className="competency-grid">
-                  {creationCatalog.filter((entry) => !creationSuggestions.some((suggested) => suggested.id === entry.id)).map((entry) => (
-                    <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card selected" : "competency-card"} key={entry.id}>
-                      <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]}</b></div>
-                      <strong>{entry.name}</strong><p>{entry.description}</p>
-                      <button type="button" className="secondary-button" onClick={() => setSelectedCompetencyIds((current) => current.includes(entry.id) ? current.filter((id) => id !== entry.id) : [...current, entry.id])}>
-                        {selectedCompetencyIds.includes(entry.id) ? "✓ Selezionata" : "+ Seleziona"}
-                      </button>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </section>
-            <button className="primary-button" type="submit" disabled={!name.trim() || !allocationValid}>Crea personaggio <span aria-hidden="true">→</span></button>
-          </form>
+            </div>
+          </section>
+          <button type="button" className="primary-button" onClick={(event) => {
+            const form = event.currentTarget.closest("section");
+            if (form) {
+              const submitEvent = new Event("submit", { bubbles: true, cancelable: true });
+              form.dispatchEvent(submitEvent);
+            }
+          }}>Crea personaggio <span aria-hidden="true">→</span></button>
         </section>
       )}
 
       {character && !showCreator && (
         <>
+          <div className="section-heading"><div><p className="eyebrow">PASSO 3 DI 3</p><h2>Scheda personaggio</h2></div></div>
           <section className="panel character-panel">
             <div className="character-head">
               <div className="avatar">{character.name.trim().slice(0, 1).toUpperCase()}</div>
