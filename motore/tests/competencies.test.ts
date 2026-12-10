@@ -7,8 +7,8 @@ const balanced: Attributes = {
 };
 
 describe("suggerimenti competenze", () => {
-  it("contiene le 22 voci della base v0.1", () => {
-    expect(COMPETENCY_CATALOG).toHaveLength(22);
+  it("contiene le 23 voci della base v0.1", () => {
+    expect(COMPETENCY_CATALOG).toHaveLength(23);
   });
 
   it("suggerisce i due attributi più alti nell'ordine corretto", () => {
@@ -23,6 +23,6 @@ describe("suggerimenti competenze", () => {
   });
 
   it("con attributi tutti uguali propone l'intero catalogo", () => {
-    expect(getSuggestedCompetencies(balanced)).toHaveLength(22);
+    expect(getSuggestedCompetencies(balanced)).toHaveLength(23);
   });
 });
