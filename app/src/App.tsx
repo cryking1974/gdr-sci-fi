@@ -188,10 +188,15 @@ export default function App() {
         return;
       }
       setArchive((current) => {
-        const existingIds = new Set(current.characters.map((item) => item.id));
+        const usedIds = new Set(current.characters.map((item) => item.id));
         const normalized = imported.map((item) => {
-          if (!existingIds.has(item.id)) return item;
-          return { ...item, id: crypto.randomUUID() };
+          if (!usedIds.has(item.id)) {
+            usedIds.add(item.id);
+            return item;
+          }
+          const nextId = crypto.randomUUID();
+          usedIds.add(nextId);
+          return { ...item, id: nextId };
         });
         return {
           schemaVersion: 1,
