@@ -389,3 +389,34 @@ L'obiettivo architetturale è realizzare un unico GDR con un motore condiviso e 
 
 Questa sezione registra la direzione tecnica raccomandata e le alternative considerate. Lo stack non è ancora una decisione definitiva: dovrà essere confermato dal Game Designer prima di diventare vincolo di implementazione. Le tecnologie e i servizi dovranno inoltre essere verificati rispetto a requisiti aggiornati, costi, licenze e regole degli store prima dell'adozione.
 
+
+
+## 23. Direzione del gameplay — esplorazione in prima persona
+
+### Decisioni confermate
+
+- Il GDR adotta una visuale di esplorazione in **prima persona**, con ambienti 2D che simulano la profondità.
+- Il movimento usa una **griglia rigida**: il personaggio occupa una casella e si sposta per passi discreti.
+- Le rotazioni avvengono a scatti di 90 gradi.
+- Il combattimento è una modalità distinta, tattica e a turni.
+
+### Proposta di funzionamento dell'esplorazione — da approvare
+
+- Comandi di movimento: avanti di una casella, indietro di una casella, ruota a sinistra di 90 gradi, ruota a destra di 90 gradi.
+- Niente movimento diagonale o spostamento libero.
+- Pareti, ostacoli e porte chiuse impediscono l'avanzamento finché non vengono superati o aperti.
+- La visuale mostra il corridoio o la stanza dalla posizione e dall'orientamento correnti.
+- Porte, oggetti, personaggi, terminali e punti d'interesse sono elementi interattivi distinti dal movimento.
+- La mappa è composta da caselle e collegamenti; il sistema deve poter registrare posizione, orientamento, aree visitate e passaggi scoperti.
+- L'esplorazione può contenere incontri, enigmi, trappole, dialoghi, risorse e percorsi alternativi. Non ogni stanza deve contenere un combattimento.
+
+### Aspetti ancora da decidere
+
+- Se il movimento fa avanzare il tempo di gioco e può attivare pattuglie, eventi o pericoli.
+- Se la mappa è sempre disponibile, opzionale o limitata alle aree già esplorate.
+- Se le interazioni avvengono selezionando elementi visibili oppure tramite un elenco di comandi contestuali.
+- Come vengono rappresentati porte, scale, ascensori, passaggi segreti e cambi di piano.
+- Se e come il giocatore può esaminare la visuale senza muoversi.
+- Come l'esplorazione si interrompe e passa al combattimento.
+
+Questa sezione registra la direzione approvata e separa le proposte ancora da confermare. Non descrive funzionalità già implementate.
