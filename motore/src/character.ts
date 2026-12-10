@@ -1,8 +1,8 @@
 /**
  * Modello iniziale del personaggio.
  *
- * Non contiene formule, limiti, valori predefiniti o bilanciamento:
- * questi aspetti devono essere decisi dal Game Designer.
+ * Le regole di creazione iniziale sono parametri provvisori del prototipo.
+ * La progressione successiva non ha un tetto massimo definito.
  */
 
 export const ATTRIBUTE_KEYS = [
@@ -15,8 +15,14 @@ export const ATTRIBUTE_KEYS = [
 ] as const;
 
 export type AttributeKey = (typeof ATTRIBUTE_KEYS)[number];
-
 export type Attributes = Record<AttributeKey, number>;
+
+export const CHARACTER_CREATION_RULES = {
+  // Valori di prova, da bilanciare con il Game Designer.
+  totalPoints: 72,
+  minimumPerAttribute: 6,
+  maximumAtCreation: 18
+} as const;
 
 export type SkillKind = "ability" | "competency";
 
@@ -73,6 +79,34 @@ function validateAttributes(value: unknown): asserts value is Attributes {
   }
 }
 
+export function validateCharacterAllocation(attributes: Attributes): void {
+  validateAttributes(attributes);
+  const values = ATTRIBUTE_KEYS.map((key) => attributes[key]);
+
+  if (values.some((value) => !Number.isInteger(value))) {
+    throw new CharacterValidationError("I punti attributo devono essere numeri interi.");
+  }
+
+  if (values.some((value) => value < CHARACTER_CREATION_RULES.minimumPerAttribute)) {
+    throw new CharacterValidationError(
+      `Ogni attributo deve avere almeno ${CHARACTER_CREATION_RULES.minimumPerAttribute} punti.`
+    );
+  }
+
+  if (values.some((value) => value > CHARACTER_CREATION_RULES.maximumAtCreation)) {
+    throw new CharacterValidationError(
+      `In creazione nessun attributo può superare ${CHARACTER_CREATION_RULES.maximumAtCreation} punti.`
+    );
+  }
+
+  const total = values.reduce((sum, value) => sum + value, 0);
+  if (total !== CHARACTER_CREATION_RULES.totalPoints) {
+    throw new CharacterValidationError(
+      `Devi distribuire esattamente ${CHARACTER_CREATION_RULES.totalPoints} punti (attualmente ${total}).`
+    );
+  }
+}
+
 function validateSkills(value: unknown): asserts value is CharacterSkill[] {
   if (!Array.isArray(value)) {
     throw new CharacterValidationError("Abilità e competenze devono essere una lista.");
@@ -120,13 +154,21 @@ export function createCharacter(input: CreateCharacterInput): Character {
   };
 }
 
+/** Crea un personaggio nuovo applicando le regole provvisorie di distribuzione. */
+export function createCharacterFromAllocation(
+  input: Omit<CreateCharacterInput, "attributes"> & { attributes: Attributes }
+): Character {
+  validateCharacterAllocation(input.attributes);
+  return createCharacter(input);
+}
+
 export function updateAttribute(
   character: Character,
   attribute: AttributeKey,
   value: number
 ): Character {
-  if (!Number.isFinite(value)) {
-    throw new CharacterValidationError("Il valore dell'attributo deve essere numerico e finito.");
+  if (!Number.isFinite(value) || value < 0) {
+    throw new CharacterValidationError("Il valore dell'attributo deve essere un numero finito non negativo.");
   }
 
   return {
@@ -150,7 +192,6 @@ export function addSkill(character: Character, skill: CharacterSkill): Character
 
 /** Serializzazione JSON versionata, indipendente dalla piattaforma. */
 export function serializeCharacter(character: Character): string {
-  // Ricrea e valida il modello prima di esportarlo.
   const validated = createCharacter(character);
   return JSON.stringify(validated);
 }
