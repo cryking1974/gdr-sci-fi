@@ -37,6 +37,7 @@ function freshAllocation(): Attributes {
 export default function App() {
   const [archive, setArchive] = useState<CharacterArchive>(() => loadArchive());
   const [showCreator, setShowCreator] = useState(false);
+  const [showDossier, setShowDossier] = useState(false);
   const [creatorStep, setCreatorStep] = useState<"attributes" | "competencies">("attributes");
   const [name, setName] = useState("");
   const [allocation, setAllocation] = useState<Attributes>(freshAllocation);
@@ -114,6 +115,7 @@ export default function App() {
       setAllocation(freshAllocation());
       setSelectedCompetencyIds([]);
       setShowCreator(false);
+      setShowDossier(true);
       setMessage("Personaggio creato e aggiunto all'archivio");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Errore nella creazione");
@@ -123,6 +125,7 @@ export default function App() {
     function selectCharacter(id: string) {
     setArchive((current) => ({ ...current, activeCharacterId: id }));
     setShowCreator(false);
+    setShowDossier(true);
     setMessage("Personaggio selezionato");
   }
 
@@ -140,6 +143,7 @@ export default function App() {
       characters: [...current.characters, copy]
     }));
     setShowCreator(false);
+    setShowDossier(true);
     setMessage("Copia creata: l'originale è rimasto intatto");
   }
 
@@ -153,6 +157,7 @@ export default function App() {
       activeCharacterId: nextActive,
       characters: remaining
     });
+    if (archive.activeCharacterId === target.id && remaining.length === 0) setShowDossier(false);
     setMessage(`"${target.name}" rimosso dall'archivio`);
   }
 
@@ -200,6 +205,7 @@ export default function App() {
         };
       });
       setShowCreator(false);
+      setShowDossier(false);
       setMessage(`Importati ${imported.length} personaggi`);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Backup non valido");
@@ -215,19 +221,19 @@ export default function App() {
           <span className="brand-mark">G</span>
           <span>GDR <b>SCI-FI</b></span>
         </a>
-        <span className="build-tag">ALPHA · DOSSIER 0.6</span>
+        {showDossier && character && !showCreator ? <button type="button" className="small-button return-archive-button" onClick={() => setShowDossier(false)}>← Torna all'archivio</button> : <span className="build-tag">ALPHA · DOSSIER 0.7</span>}
       </header>
 
-      <section className="intro">
+      {!showDossier && <section className="intro">
         <p className="eyebrow">IL TUO VIAGGIO COMINCIA QUI</p>
         <h1>Archivio <span>personaggi</span></h1>
         <p className="lead">
           Crea più personaggi, passa da uno all'altro e duplica una scheda per fare esperimenti.
           Ogni personaggio resta separato e viene salvato in questo browser.
         </p>
-      </section>
+      </section>}
 
-      <section className="panel archive-panel">
+      {!showDossier && <section className="panel archive-panel">
         <div className="section-heading">
           <div>
             <p className="eyebrow">I TUOI SALVATAGGI</p>
@@ -277,9 +283,9 @@ export default function App() {
           setSelectedCompetencyIds([]);
           setCreationCatalogFilter("Tutte");
         }}>
-          {showCreator ? "Chiudi creazione" : "+ ADD PERSONAGGIO"}
+          {showCreator ? "Annulla creazione" : "+ CREA NUOVO PERSONAGGIO"}
         </button>
-      </section>
+      </section>}
 
       {showCreator && creatorStep === "attributes" && (
         <section className="panel create-panel">
@@ -378,14 +384,14 @@ export default function App() {
         </form>
       )}
 
-      {character && !showCreator && (
+      {character && showDossier && !showCreator && (
         <section className="dossier">
           <div className="dossier-topline"><div><p className="eyebrow">PERSONAL CHARACTER DOSSIER</p><h2>Scheda personaggio</h2></div><span className="dossier-version">PROFILE · LV 01</span></div>
           <div className="dossier-grid">
             <aside className="dossier-column dossier-left">
               <section className="dossier-card identity-card">
                 <div className="dossier-card-title"><span>01</span> IDENTITÀ</div>
-                <div className="dossier-identity"><div className="dossier-avatar"><span>{character.name.trim().slice(0,1).toUpperCase()}</span><small>RITRATTO</small></div><div className="dossier-name"><h3>{character.name}</h3><span>Operativo indipendente</span><small>ID · {character.id.slice(0,8).toUpperCase()}</small></div></div>
+                <div className="dossier-identity"><div className="dossier-avatar"><span>{character.name.trim().slice(0,1).toUpperCase()}</span><small>RITRATTO</small></div><div className="dossier-name"><h3>{character.name}</h3><span>Profilo in definizione</span><small>ID · {character.id.slice(0,8).toUpperCase()}</small></div></div>
                 <div className="dossier-data-row"><span>Livello</span><b>01</b></div><div className="dossier-data-row"><span>Stato</span><b className="neon-text">Pronto</b></div>
               </section>
               <section className="dossier-card"><div className="dossier-card-title"><span>02</span> ATTRIBUTI</div>
@@ -400,7 +406,7 @@ export default function App() {
             <aside className="dossier-column dossier-right">
               <section className="dossier-card"><div className="dossier-card-title"><span>05</span> COMPETENZE INIZIALI</div>
                 <div className="dossier-competencies">{character.skills.filter((skill) => skill.kind === "competency").map((skill) => <div className="dossier-competency" key={skill.id}><span className="competency-glyph">✧</span><div><b>{skill.name}</b><small>Attributo guida · {ATTRIBUTE_LABELS[skill.governingAttribute]}</small></div><strong>START</strong></div>)}</div>
-                <p className="dossier-footnote">Le prossime competenze si potranno sviluppare con la progressione e i passaggi di livello.</p>
+                <p className="dossier-footnote">Le competenze iniziali identificano ciò che il personaggio sa fare. In questa versione sono descrittive: livelli, bonus e requisiti che ne determinano gli effetti saranno definiti nel sistema di gioco e nella progressione.</p>
               </section>
               <section className="dossier-card"><div className="dossier-card-title"><span>06</span> EQUIPAGGIAMENTO</div><div className="dossier-empty-row"><b>Nessun equipaggiamento</b><small>Armi, armature e oggetti saranno definiti nello scenario.</small></div></section>
               <section className="dossier-card"><div className="dossier-card-title"><span>07</span> PROGRESSIONE</div><div className="dossier-data-row"><span>Esperienza</span><b>0 XP</b></div><div className="dossier-data-row"><span>Prossimo livello</span><b>Da definire</b></div></section>
