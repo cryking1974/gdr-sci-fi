@@ -358,14 +358,14 @@ export default function App() {
             ))}
           </div>
           <p className="helper">Budget provvisorio: {CHARACTER_CREATION_RULES.totalPoints} punti complessivi, con un valore iniziale di {CHARACTER_CREATION_RULES.minimumPerAttribute} per ciascun attributo.</p>
-          <button type="button" className="primary-button" disabled={!name.trim() || !allocationValid}
-            onClick={() => setCreatorStep("competencies")}>OK · Conferma caratteristiche <span aria-hidden="true">→</span></button>
-          {!allocationValid && <p className="step-validation-hint">Distribuisci tutti i punti per sbloccare il passaggio successivo.</p>}
+          {allocationValid && <button type="button" className="primary-button" disabled={!name.trim()}
+            onClick={() => setCreatorStep("competencies")}>OK · Conferma caratteristiche <span aria-hidden="true">→</span></button>}
+          {!allocationValid && <p className="step-validation-hint">Distribuisci tutti i punti: al completamento apparirà il pulsante OK.</p>}
         </section>
       )}
 
       {showCreator && creatorStep === "competencies" && (
-        <section className="panel create-panel">
+        <form className="panel create-panel" onSubmit={createNewCharacter}>
           <div className="section-heading">
             <div>
               <p className="eyebrow">CREAZIONE PERSONAGGIO · PASSO 2 DI 3</p>
@@ -408,14 +408,8 @@ export default function App() {
               </div>
             </div>
           </section>
-          <button type="button" className="primary-button" onClick={(event) => {
-            const form = event.currentTarget.closest("section");
-            if (form) {
-              const submitEvent = new Event("submit", { bubbles: true, cancelable: true });
-              form.dispatchEvent(submitEvent);
-            }
-          }}>Crea personaggio <span aria-hidden="true">→</span></button>
-        </section>
+          <button type="submit" className="primary-button">Crea personaggio <span aria-hidden="true">→</span></button>
+        </form>
       )}
 
       {character && !showCreator && (
