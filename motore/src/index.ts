@@ -19,3 +19,6 @@ export type {
   CreateCharacterInput,
   SkillKind
 } from "./character.js";
+
+export { COMPETENCY_CATALOG, getSuggestedCompetencies } from "./competencies.js";
+export type { CompetencyDefinition } from "./competencies.js";
