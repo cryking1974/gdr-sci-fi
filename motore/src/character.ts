@@ -21,7 +21,9 @@ export const CHARACTER_CREATION_RULES = {
   // Valori di prova, da bilanciare con il Game Designer.
   totalPoints: 72,
   minimumPerAttribute: 6,
-  maximumAtCreation: 18
+  maximumAtCreation: 18,
+  minimumInitialCompetencies: 1,
+  maximumInitialCompetencies: 2
 } as const;
 
 export type SkillKind = "ability" | "competency";
@@ -161,6 +163,16 @@ export function createCharacterFromAllocation(
   input: Omit<CreateCharacterInput, "attributes"> & { attributes: Attributes }
 ): Character {
   validateCharacterAllocation(input.attributes);
+  const initialSkills = input.skills ?? [];
+  if (initialSkills.length < CHARACTER_CREATION_RULES.minimumInitialCompetencies ||
+      initialSkills.length > CHARACTER_CREATION_RULES.maximumInitialCompetencies) {
+    throw new CharacterValidationError(
+      `Alla creazione scegli da ${CHARACTER_CREATION_RULES.minimumInitialCompetencies} a ${CHARACTER_CREATION_RULES.maximumInitialCompetencies} competenze.`
+    );
+  }
+  if (initialSkills.some((skill) => skill.kind !== "competency")) {
+    throw new CharacterValidationError("Le scelte iniziali devono essere competenze.");
+  }
   return createCharacter(input);
 }
 
