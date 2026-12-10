@@ -459,3 +459,14 @@ Questa decisione definisce il principio del mondo reattivo, non le singole logic
 - Il costo delle singole azioni, la gestione dei dialoghi e delle ricerche approfondite devono essere specificati nei contenuti o nelle regole pertinenti.
 
 La scelta conferma il modello misto: regola semplice per le interazioni ordinarie, durata esplicita per quelle complesse.
+
+
+## 27. Dialoghi durante l'esplorazione — decisione confermata
+
+- I dialoghi ordinari non consumano impulsi temporali.
+- Le normali battute e le risposte a scelta multipla possono essere consultate senza far avanzare il mondo.
+- Le azioni dialogiche speciali, come persuadere, minacciare, interrogare o negoziare, possono consumare impulsi secondo il costo definito per quella specifica interazione.
+- Le condizioni e i requisiti delle opzioni dialogiche possono dipendere dallo stato del personaggio, dalle informazioni raccolte e dagli oggetti disponibili.
+- Le conversazioni possono essere interrotte; le conseguenze dell'interruzione dipendono dal contenuto e dallo stato della scena.
+
+La distinzione tra dialogo ordinario e azione dialogica speciale è confermata. I costi e gli esiti delle singole opzioni restano da definire nei contenuti.
