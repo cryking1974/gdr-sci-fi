@@ -183,6 +183,17 @@ Il portale pubblico e l'applicazione di gioco dovranno condividere lo stesso sis
 
 La struttura grafica e le tecnologie del portale restano da progettare. Le sezioni elencate sono requisiti funzionali approvati, non funzionalità già implementate.
 
+### 8.9 Direzione del logo
+
+È approvata la proposta di identità del logo GDR SCI-FI:
+
+- Simbolo principale: **portale dimensionale circolare**.
+- Il portale è attraversato da una frattura luminosa, a rappresentare il passaggio tra mondi e universi differenti.
+- Il nome **GDR SCI-FI** sarà integrato nella composizione.
+- Il marchio dovrà funzionare sia nell'intestazione del portale web sia come icona dell'applicazione.
+
+La direzione del logo dovrà essere coerente con lo stile Multiverso: base scura, resa moderna e accenti cromatici luminosi. Forma definitiva, tipografia e varianti del marchio saranno definite nella fase di progettazione grafica. Il logo non è ancora stato realizzato.
+
 ### 8.8 Palette cromatica dei generi
 
 È approvata una prima palette distintiva per identificare visivamente i generi nel catalogo e nelle relative schede:
@@ -252,4 +263,4 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
 | Portale pubblico e sezioni informative | Definiti a livello funzionale |\n| Accesso dalla homepage e aree riservate | Definiti a livello funzionale |\n| Dettaglio grafico della schermata catalogo | Da progettare |
-| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
+| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato; dettagli da progettare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
