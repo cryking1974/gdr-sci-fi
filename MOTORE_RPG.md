@@ -20,7 +20,9 @@ I seguenti sistemi sono stati indicati esplicitamente come parte fondamentale de
 - La scheda deve rappresentare le caratteristiche e lo stato del personaggio.
 - Deve essere collegata agli altri sistemi: equipaggiamento, armi, oggetti, combattimento e progressione.
 
-**Modello approvato:** sistema ibrido composto da attributi numerici, abilità e competenze.\n\n**Ancora da definire:** quali attributi saranno presenti, come saranno calcolati e utilizzati, quali abilità e competenze esisteranno, come si svilupperanno, quali risorse e condizioni saranno tracciate, e come sarà organizzata e modificata la scheda.
+**Modello approvato:** sistema ibrido composto da attributi numerici, abilità e competenze.
+
+**Ancora da definire:** quali attributi saranno presenti, come saranno calcolati e utilizzati, quali abilità e competenze esisteranno, come si svilupperanno, quali risorse e condizioni saranno tracciate, e come sarà organizzata e modificata la scheda.
 
 ### 2.2 Armature, abiti ed equipaggiamento
 
@@ -131,7 +133,10 @@ Le seguenti aree richiedono una progettazione condivisa prima di poter essere co
 
 | Elemento | Stato | Nota |
 |---|---|---|
-| Presenza di una scheda personaggio interattiva | Confermato | Modello ibrido approvato; dettagli da progettare |\n| Modello del personaggio ibrido (attributi numerici + abilità + competenze) | Confermato | Struttura generale approvata |\n| Sei attributi di base condivisi tra i generi | Confermato | Forza, Destrezza, Costituzione, Intelligenza, Saggezza, Carisma; valori e regole da definire |\n| Abilità e competenze specifiche del genere/ambientazione | Confermato | Esempi forniti; cataloghi e classificazione da definire |
+| Presenza di una scheda personaggio interattiva | Confermato | Modello ibrido approvato; dettagli da progettare |
+| Modello del personaggio ibrido (attributi numerici + abilità + competenze) | Confermato | Struttura generale approvata |
+| Sei attributi di base condivisi tra i generi | Confermato | Forza, Destrezza, Costituzione, Intelligenza, Saggezza, Carisma; valori e regole da definire |
+| Abilità e competenze specifiche del genere/ambientazione | Confermato | Esempi forniti; cataloghi e classificazione da definire |
 | Armature e abiti | Confermato | Regole e slot da progettare |
 | Armi | Confermato | Categorie e statistiche da progettare |
 | Oggetti | Confermato | Funzioni e regole da progettare |
@@ -154,6 +159,24 @@ Le seguenti aree richiedono una progettazione condivisa prima di poter essere co
 - Le funzionalità descritte non devono essere indicate come implementate finché non esistono nel codice e non sono state testate.
 - Prima di iniziare lo sviluppo del motore, verificare che le regole fondamentali siano state definite e che non ci siano contraddizioni tra i sistemi.
 
-## 8. Stato del documento
+## 8. Metodo di sviluppo: progettazione e prototipo in parallelo
+
+Per evitare che la progettazione documentale preceda troppo a lungo la realizzazione concreta, il lavoro procede su due binari coordinati:
+
+1. **Progettazione e documentazione:** le decisioni confermate, le proposte e i punti aperti vengono registrati nei documenti del repository, distinguendo sempre il loro stato.
+2. **Prototipo funzionante:** si realizzano incrementi piccoli e verificabili del prodotto, così da poter provare presto le interazioni e correggere la direzione sulla base dell'esperienza.
+
+Il prototipo non deve attendere la definizione completa di ogni regola. Può usare dati dimostrativi e comportamenti provvisori, purché siano chiaramente identificati e non vengano scambiati per regole approvate.
+
+Ogni incremento del prototipo deve:
+- avere un obiettivo limitato e verificabile;
+- non introdurre decisioni di design non approvate come se fossero definitive;
+- essere mantenuto separato dalle funzionalità già pubblicate del portale, finché non è pronto;
+- essere versionato nel repository;
+- essere provato prima di essere dichiarato completato.
+
+**Primo incremento scelto:** prototipo di scheda personaggio interattiva, con i sei attributi base e una prima rappresentazione di abilità/competenze. I valori e gli esempi inseriti nel prototipo sono dimostrativi; non definiscono ancora il bilanciamento né il catalogo definitivo.
+
+## 9. Stato del documento
 
 Questo documento registra i requisiti RPG dichiarati finora. È il punto di partenza per la progettazione dettagliata del motore; non è ancora una specifica tecnica completa e non descrive un motore già realizzato.
