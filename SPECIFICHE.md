@@ -335,3 +335,57 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Stack tecnologico | Proposto, da confermare |
 | Portale pubblico e sezioni informative | Definiti a livello funzionale |\n| Accesso dalla homepage e aree riservate | Definiti a livello funzionale |\n| Dettaglio grafico della schermata catalogo | Da progettare |
 | Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato; dettagli da progettare |\n| Primo concept visivo del logo | Generato come riferimento creativo |\n| Varianti operative del marchio | Tre SVG caricati in assets/brand; revisione e integrazione da completare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione homepage | Prima versione realizzata; non ancora pubblicata |\n| Implementazione delle funzioni account, acquisti e gioco | Non iniziata |
+
+## 12. Ruoli e responsabilità nel progetto
+
+La collaborazione è organizzata distinguendo il ruolo creativo da quello tecnico:
+
+- **Utente — Game Designer:** definisce visione, esperienza di gioco, generi, ambientazioni, regole, sistemi, priorità e comportamento desiderato del prodotto. Approva o respinge le proposte di design e le decisioni che cambiano il gioco.
+- **ChatGPT — Programmazione e supporto tecnico:** propone l'architettura, traduce le decisioni approvate in specifiche tecniche e codice, prepara prototipi, test e documentazione, individua problemi e propone soluzioni. Non deve trasformare autonomamente una propria idea in una regola di gioco approvata.
+- **Decisioni condivise:** le proposte tecniche e di design vengono spiegate in modo comprensibile e registrate con il loro stato. In caso di dubbio, una proposta resta tale finché il Game Designer non la conferma.
+- **Repository GitHub:** è il riferimento versionato del progetto. Le decisioni confermate, le specifiche e il codice devono essere aggiornati nel repository; non bisogna affidarsi soltanto alla memoria della conversazione.
+
+Il Game Designer mantiene l'autorità sulle scelte creative e funzionali. Il supporto tecnico ha responsabilità di chiarezza, coerenza architetturale, implementazione e verifica, segnalando in anticipo costi, limiti e conseguenze delle scelte.
+
+## 13. Direzione tecnica multipiattaforma — proposta
+
+L'obiettivo architetturale è realizzare un unico GDR con un motore condiviso e interfacce/adattatori per le diverse piattaforme, evitando di sviluppare giochi separati per browser, dispositivi mobili e PC.
+
+### Stack candidato
+
+- **TypeScript:** linguaggio principale proposto per il motore RPG e la logica applicativa condivisa.
+- **React:** interfaccia utente a componenti.
+- **Vite:** ambiente di sviluppo e build dell'applicazione web.
+- **HTML5 e CSS:** struttura e presentazione responsive.
+- **PWA:** installazione dal browser e supporto alle funzionalità offline compatibili.
+- **Capacitor:** candidato per confezionare l'applicazione su iOS e Android e accedere alle funzionalità native necessarie.
+- **Tauri o Electron:** alternative da valutare per la distribuzione desktop e un'eventuale versione Steam. La scelta verrà fatta quando saranno chiari requisiti, dimensioni, integrazioni e vincoli di distribuzione.
+- **Supabase:** candidato per backend, database PostgreSQL, autenticazione e archiviazione cloud.
+- **IndexedDB:** candidato per dati e salvataggi locali nel browser/app web.
+- **Vitest e Playwright:** strumenti proposti per test automatici della logica e dei flussi dell'interfaccia.
+- **Python:** possibile linguaggio ausiliario per strumenti editoriali, elaborazione e validazione dei pacchetti, automazioni e supporto ai flussi di traduzione AI; non è previsto come linguaggio principale del motore.
+- **C#:** non previsto nello stack iniziale; potrà essere valutato per servizi o strumenti specifici qualora emerga una necessità concreta.
+
+### Principi multipiattaforma
+
+1. Il motore RPG non deve dipendere da React, dal browser o da API specifiche di un sistema operativo.
+2. Le regole devono poter essere eseguite e testate senza avviare l'interfaccia grafica.
+3. L'interfaccia comunica con il motore attraverso API interne ben definite.
+4. Le funzionalità specifiche del dispositivo passano attraverso adattatori, senza contaminare le regole centrali.
+5. Il motore e i contenuti devono poter funzionare offline nei limiti previsti dal capitolo e dalla licenza.
+6. La distribuzione su iOS, Android, PC/Steam e browser è un obiettivo futuro di progettazione, non una funzionalità già implementata o una compatibilità già verificata.
+
+### Architettura logica proposta
+
+- **Core/Engine:** stato della partita, regole, validazione delle azioni e risoluzione degli esiti.
+- **Domains:** personaggi, attributi, abilità, inventario, equipaggiamento, combattimento, missioni, esplorazione, bestiario e progressione.
+- **Chapter Runtime:** caricamento e interpretazione dei pacchetti di contenuto in un formato dati controllato.
+- **UI:** schermate e componenti React, separati dalle regole.
+- **Persistence:** salvataggi locali, versionamento e migrazioni.
+- **Sync/Backend:** account, profili, catalogo, acquisti e sincronizzazione cloud.
+- **Platform Adapters:** integrazioni specifiche per browser, iOS, Android e desktop.
+
+### Stato della proposta
+
+Questa sezione registra la direzione tecnica raccomandata e le alternative considerate. Lo stack non è ancora una decisione definitiva: dovrà essere confermato dal Game Designer prima di diventare vincolo di implementazione. Le tecnologie e i servizi dovranno inoltre essere verificati rispetto a requisiti aggiornati, costi, licenze e regole degli store prima dell'adozione.
+
