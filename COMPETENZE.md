@@ -190,8 +190,8 @@ Le precedenti ipotesi che collegavano le competenze agli attributi e consentivan
 ## 17. Scelta iniziale e presentazione nel prototipo
 
 - Alla creazione il giocatore sceglie **esattamente una competenza**.
-- La schermata mostra prima una proposta iniziale editoriale fissa, non calcolata sugli attributi.
-- Subito dopo è disponibile il catalogo completo, con filtro per area.
-- La competenza scelta viene registrata con provenienza "starting".
-- La competenza iniziale non è nativa e non riceve bonus o vantaggi automatici.
+- Il catalogo non viene mostrato tutto insieme: le alternative restano nascoste finché il giocatore non seleziona un'area dal filtro.
+- Se non è selezionata un'area, la sezione delle competenze resta vuota e invita a usare il filtro.
+- Le voci mostrate dopo il filtro sono indicate esplicitamente come **alternative non native**. Non rappresentano talenti innati e non concedono bonus automatici.
+- La scelta di una di queste alternative la rende la competenza posseduta dall'inizio della partita; nel modello viene registrata con provenienza "starting". "Non nativa" esclude un'origine innata, "iniziale" indica da quando il personaggio la possiede.
 - Le competenze non sono collegate agli attributi. Il vecchio attributo guida eventualmente presente nei salvataggi è un dato legacy, conservato solo per compatibilità e ignorato dalle nuove regole.
