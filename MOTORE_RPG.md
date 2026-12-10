@@ -462,17 +462,19 @@ La gestione dei personaggi e la creazione seguono questo ordine, senza schermate
 
 1. **Archivio personaggi:** elenco dei personaggi locali, comando ADD PERSONAGGIO, accesso/visualizzazione della scheda, eliminazione e importazione. L'importazione e l'archivio cloud collegati al login saranno ampliati in futuro.
 2. **Attribuzione caratteristiche:** tutti e sei gli attributi partono dal valore minimo 6. Il giocatore distribuisce i punti disponibili. Il comando OK per confermare le caratteristiche compare soltanto quando il budget è stato distribuito interamente. Non è possibile passare alle competenze prima della conferma.
-3. **Scelta competenze:** dopo la conferma degli attributi, vengono mostrate le competenze suggerite in base agli attributi migliori e il catalogo completo. Il giocatore seleziona le competenze iniziali.
-4. **Scheda personaggio:** dopo la conferma delle competenze viene creato e salvato il personaggio; la scheda completa diventa la schermata di consultazione e gestione.
+3. **Scelta competenze:** dopo la conferma degli attributi, vengono mostrate le competenze suggerite in base agli attributi migliori e il catalogo completo. Alla creazione il giocatore deve scegliere almeno una e non più di due competenze.
+4. **Scheda personaggio:** dopo la conferma delle competenze viene creato e salvato il personaggio; la scheda dossier diventa la schermata di consultazione e gestione.
+5. **Scelta scenario:** dalla scheda il giocatore passa al catalogo delle avventure. Il primo capitolo è previsto gratuito; gli altri capitoli sono previsti acquistabili singolarmente. La selezione, i pacchetti narrativi e gli acquisti non sono ancora implementati.
 
 ### Regole di navigazione
 
 - La scheda non viene mostrata come schermata introduttiva prima della creazione: viene visualizzata dopo il completamento dei passaggi.
 - Dalla selezione delle competenze è possibile tornare alle caratteristiche senza perdere i valori distribuiti.
 - La selezione delle competenze non è automatica: i suggerimenti assistono il giocatore, che mantiene la scelta.
+- Alla creazione il limite è di una o due competenze. Le competenze successive si sviluppano tramite progressione e passaggi di livello; non si offre acquisizione illimitata dalla scheda.
 - Il personaggio viene aggiunto all'archivio solo al completamento della selezione delle competenze.
 - Se il giocatore chiude la creazione prima della conferma finale, il personaggio non viene aggiunto all'archivio.
 
 ### Stato dell'interfaccia
 
-Il prototipo è stato riorganizzato per seguire questa sequenza. L'archivio locale già supporta selezione/visualizzazione scheda, eliminazione, importazione ed esportazione JSON. L'importazione tramite account e la sincronizzazione cloud restano future.
+Il prototipo implementa archivio, distribuzione attributi, scelta obbligatoria di 1-2 competenze e scheda dossier. La scheda include un'anteprima strutturata di identità, attributi, competenze, equipaggiamento, progressione, relazioni e diario. Le sezioni non ancora supportate sono segnaposto espliciti. Il pannello scenari è una cornice visiva: catalogo, caricamento capitoli, licenze e acquisti restano da implementare. L'archivio locale supporta selezione/visualizzazione scheda, eliminazione, importazione ed esportazione JSON. Login e sincronizzazione cloud restano futuri.
