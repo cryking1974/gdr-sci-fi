@@ -490,3 +490,14 @@ Le ricerche ambientali sono articolate in tre livelli:
 - Il dettaglio delle formule, delle probabilità e dei costi resta da definire.
 
 La scelta conferma i tre livelli con requisiti contestuali di competenze e strumenti.
+
+
+## 29. Fallimenti critici — decisione confermata
+
+- Le azioni dall'esito incerto possono produrre un fallimento critico, oltre al fallimento ordinario.
+- Il fallimento critico può comportare conseguenze particolarmente gravi, coerenti con l'azione e con la situazione.
+- Le conseguenze possibili devono essere definite dal Game Designer per la specifica azione o situazione; il motore non deve inventare penalità arbitrarie.
+- Non tutte le azioni devono necessariamente esporre al rischio di fallimento critico.
+- Requisiti, condizioni, probabilità e conseguenze precise restano da progettare insieme al sistema delle prove.
+
+La scelta conferma l'esistenza del rischio critico. Non sono ancora approvate probabilità, formule o una tabella universale delle conseguenze.
