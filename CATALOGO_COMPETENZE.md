@@ -24,7 +24,7 @@ Le competenze non sono associate agli attributi. Le specializzazioni riportate s
 ### 2.1 Combattimento
 
 | ID proposto | Competenza universale | Esempi di specializzazione |
-|---|---|---|---|
+|---|---|---|
 | `combat.melee` | Combattimento corpo a corpo | Lame, armi contundenti, lotta |
 | `combat.ranged` | Combattimento a distanza | Archi, armi da fuoco, armi energetiche |
 
@@ -33,7 +33,7 @@ La competenza non concede automaticamente armi o equipaggiamento. Le singole azi
 ### 2.2 Movimento e agilità
 
 | ID proposto | Competenza universale | Esempi di specializzazione |
-|---|---|---|---|
+|---|---|---|
 | `movement.athletics` | Atletica | Arrampicata, salto, nuoto |
 | `movement.stealth` | Furtività | Nascondersi, movimento silenzioso, mimetizzazione |
 | `movement.manual-dexterity` | Destrezza manuale | Borseggio, giochi di prestigio, manipolazione fine |
@@ -41,7 +41,7 @@ La competenza non concede automaticamente armi o equipaggiamento. Le singole azi
 ### 2.3 Percezione e investigazione
 
 | ID proposto | Competenza universale | Esempi di specializzazione |
-|---|---|---|---|
+|---|---|---|
 | `insight.perception` | Percezione | Vista, udito, ricerca di dettagli sensoriali |
 | `insight.investigation` | Investigazione | Analisi di scene, ricerca di indizi, ricostruzione |
 | `insight.intuition` | Intuito | Valutare intenzioni, cogliere incongruenze, leggere situazioni |
@@ -51,7 +51,7 @@ Percezione riguarda ciò che viene notato attraverso i sensi; investigazione rig
 ### 2.4 Esplorazione e sopravvivenza
 
 | ID proposto | Competenza universale | Esempi di specializzazione |
-|---|---|---|---|
+|---|---|---|
 | `exploration.navigation` | Orientamento | Navigazione terrestre, marittima, spaziale |
 | `exploration.survival` | Sopravvivenza | Sopravvivenza in natura, ambienti estremi, ambienti ostili |
 | `exploration.tracking` | Tracciamento | Tracce animali, piste umane, individuazione di passaggi |
@@ -59,7 +59,7 @@ Percezione riguarda ciò che viene notato attraverso i sensi; investigazione rig
 ### 2.5 Relazioni e interazione sociale
 
 | ID proposto | Competenza universale | Esempi di specializzazione |
-|---|---|---|---|
+|---|---|---|
 | `social.persuasion` | Persuasione | Negoziazione, diplomazia, comando persuasivo |
 | `social.deception` | Inganno | Menzogna, travestimento sociale, dissimulazione |
 | `social.intimidation` | Intimidazione | Minaccia, pressione, presenza intimidatoria |
@@ -68,7 +68,7 @@ Percezione riguarda ciò che viene notato attraverso i sensi; investigazione rig
 ### 2.6 Conoscenza e medicina
 
 | ID proposto | Competenza universale | Esempi di specializzazione |
-|---|---|---|---|
+|---|---|---|
 | `knowledge.general` | Conoscenze | Storia, scienze, cultura, tecnologia, occulto |
 | `knowledge.medicine` | Medicina | Primo soccorso, diagnosi, chirurgia, medicina aliena |
 | `knowledge.research` | Ricerca e analisi | Analisi documentale, laboratorio, decifrazione |
@@ -76,7 +76,7 @@ Percezione riguarda ciò che viene notato attraverso i sensi; investigazione rig
 ### 2.7 Tecnica e dispositivi
 
 | ID proposto | Competenza universale | Esempi di specializzazione |
-|---|---|---|---|
+|---|---|---|
 | `technical.repair` | Riparazione | Meccanica, elettronica, sistemi energetici |
 | `technical.lockpicking` | Scassinare | Serrature meccaniche, serrature di precisione, sistemi di chiusura |
 | `technical.operation` | Uso di dispositivi | Strumenti scientifici, terminali, apparati di comunicazione |
@@ -85,7 +85,7 @@ Percezione riguarda ciò che viene notato attraverso i sensi; investigazione rig
 ### 2.8 Costruzione e produzione
 
 | ID proposto | Competenza universale | Esempi di specializzazione |
-|---|---|---|---|
+|---|---|---|
 | `craft.crafting` | Artigianato | Falegnameria, metallurgia, sartoria, costruzione di oggetti |
 
 ## 3. Riepilogo quantitativo della proposta
