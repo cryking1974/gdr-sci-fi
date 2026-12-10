@@ -30,7 +30,7 @@ describe("modello del personaggio", () => {
       id: "hero-1",
       name: "Personaggio di prova",
       attributes: baseAttributes,
-      skills: [{ id: "skill-1", name: "Percezione", kind: "competency", governingAttribute: "saggezza" }]
+      skills: [{ id: "skill-1", name: "Percezione", kind: "competency", origin: "starting" }]
     });
 
     expect(Object.keys(character.attributes)).toHaveLength(6);
@@ -38,22 +38,20 @@ describe("modello del personaggio", () => {
     expect(character.skills).toHaveLength(1);
   });
 
-  it("richiede da una a due competenze iniziali", () => {
+  it("richiede esattamente una competenza iniziale", () => {
     expect(CHARACTER_CREATION_RULES.minimumInitialCompetencies).toBe(1);
-    expect(CHARACTER_CREATION_RULES.maximumInitialCompetencies).toBe(2);
+    expect(CHARACTER_CREATION_RULES.maximumInitialCompetencies).toBe(1);
     expect(() => createCharacterFromAllocation({
       id: "hero-1", name: "Senza competenze", attributes: baseAttributes
-    })).toThrow("Alla creazione scegli da 1 a 2 competenze.");
-    const initialCompetencies = ["a", "b", "c"].map((id) => ({
-      id, name: id, kind: "competency" as const, governingAttribute: "forza" as const
-    }));
-    expect(() => createCharacterFromAllocation({
-      id: "hero-2", name: "Troppe competenze", attributes: baseAttributes, skills: initialCompetencies
-    })).toThrow("Alla creazione scegli da 1 a 2 competenze.");
-    const validPair = initialCompetencies.slice(0, 2);
+    })).toThrow("Alla creazione scegli da 1 a 1 competenze.");
+    const one = [{ id: "a", name: "Percezione", kind: "competency" as const, origin: "starting" as const }];
     expect(createCharacterFromAllocation({
-      id: "hero-3", name: "Due competenze", attributes: baseAttributes, skills: validPair
-    }).skills).toHaveLength(2);
+      id: "hero-2", name: "Una competenza", attributes: baseAttributes, skills: one
+    }).skills).toHaveLength(1);
+    expect(() => createCharacterFromAllocation({
+      id: "hero-3", name: "Due competenze", attributes: baseAttributes,
+      skills: [...one, { id: "b", name: "Furtività", kind: "competency" as const, origin: "starting" as const }]
+    })).toThrow("Alla creazione scegli da 1 a 1 competenze.");
   });
 
   it("rifiuta una distribuzione con punti non spesi", () => {
@@ -103,7 +101,7 @@ describe("modello del personaggio", () => {
     expect(character.attributes.intelligenza).toBe(500);
   });
 
-  it("collega una competenza a un attributo senza applicare formule", () => {
+  it("registra una competenza iniziale senza legarla a un attributo", () => {
     const character = createCharacter({
       id: "hero-1",
       name: "Tecnico",
@@ -114,10 +112,11 @@ describe("modello del personaggio", () => {
       id: "ingegneria",
       name: "Ingegneria",
       kind: "competency",
-      governingAttribute: "intelligenza"
+      origin: "starting"
     });
 
-    expect(updated.skills[0]?.governingAttribute).toBe("intelligenza");
+    expect(updated.skills[0]?.origin).toBe("starting");
+    expect(updated.skills[0]?.governingAttribute).toBeUndefined();
     expect(character.skills).toHaveLength(0);
   });
 
