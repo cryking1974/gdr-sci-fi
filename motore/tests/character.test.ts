@@ -50,6 +50,10 @@ describe("modello del personaggio", () => {
     expect(() => createCharacterFromAllocation({
       id: "hero-2", name: "Troppe competenze", attributes: baseAttributes, skills: initialCompetencies
     })).toThrow("Alla creazione scegli da 1 a 2 competenze.");
+    const validPair = initialCompetencies.slice(0, 2);
+    expect(createCharacterFromAllocation({
+      id: "hero-3", name: "Due competenze", attributes: baseAttributes, skills: validPair
+    }).skills).toHaveLength(2);
   });
 
   it("rifiuta una distribuzione con punti non spesi", () => {
