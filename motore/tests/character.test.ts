@@ -37,6 +37,20 @@ describe("modello del personaggio", () => {
     expect(character.skills).toEqual([]);
   });
 
+  it("richiede da una a due competenze iniziali", () => {
+    expect(CHARACTER_CREATION_RULES.minimumInitialCompetencies).toBe(1);
+    expect(CHARACTER_CREATION_RULES.maximumInitialCompetencies).toBe(2);
+    expect(() => createCharacterFromAllocation({
+      id: "hero-1", name: "Senza competenze", attributes: baseAttributes
+    })).toThrow("Alla creazione scegli da 1 a 2 competenze.");
+    const initialCompetencies = ["a", "b", "c"].map((id) => ({
+      id, name: id, kind: "competency" as const, governingAttribute: "forza" as const
+    }));
+    expect(() => createCharacterFromAllocation({
+      id: "hero-2", name: "Troppe competenze", attributes: baseAttributes, skills: initialCompetencies
+    })).toThrow("Alla creazione scegli da 1 a 2 competenze.");
+  });
+
   it("rifiuta una distribuzione con punti non spesi", () => {
     expect(() => createCharacterFromAllocation({
       id: "hero-1",
