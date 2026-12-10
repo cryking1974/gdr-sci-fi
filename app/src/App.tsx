@@ -2,14 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ATTRIBUTE_KEYS,
   CHARACTER_CREATION_RULES,
-  addSkill,
   createCharacterFromAllocation,
   COMPETENCY_CATALOG,
   getSuggestedCompetencies,
   type AttributeKey,
   type Attributes,
-  type Character,
-  type CompetencyDefinition
+  type Character
 } from "../../motore/src/index";
 import {
   createArchiveBackup,
@@ -42,7 +40,6 @@ export default function App() {
   const [creatorStep, setCreatorStep] = useState<"attributes" | "competencies">("attributes");
   const [name, setName] = useState("");
   const [allocation, setAllocation] = useState<Attributes>(freshAllocation);
-  const [catalogFilter, setCatalogFilter] = useState("Tutte");
   const [creationCatalogFilter, setCreationCatalogFilter] = useState("Tutte");
   const [selectedCompetencyIds, setSelectedCompetencyIds] = useState<string[]>([]);
   const [message, setMessage] = useState("Archivio locale pronto");
@@ -81,6 +78,14 @@ export default function App() {
     }));
   }
 
+  function toggleInitialCompetency(id: string) {
+    setSelectedCompetencyIds((current) => {
+      if (current.includes(id)) return current.filter((entry) => entry !== id);
+      if (current.length >= CHARACTER_CREATION_RULES.maximumInitialCompetencies) return current;
+      return [...current, id];
+    });
+  }
+
   function changeAllocation(key: AttributeKey, delta: number) {
     setAllocation((current) => {
       const nextValue = current[key] + delta;
@@ -95,7 +100,7 @@ export default function App() {
 
   function createNewCharacter(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!allocationValid || !name.trim()) return;
+    if (!allocationValid || !name.trim() || selectedCompetencyIds.length < 1 || selectedCompetencyIds.length > 2) return;
     try {
       const next = createCharacterFromAllocation({
         id: crypto.randomUUID(),
@@ -124,38 +129,7 @@ export default function App() {
     }
   }
 
-  const suggestedCompetencies = useMemo(
-    () => character ? getSuggestedCompetencies(character.attributes) : [],
-    [character]
-  );
-  const availableCompetencies = useMemo(
-    () => COMPETENCY_CATALOG.filter((entry) =>
-      !character?.skills.some((skill) => skill.catalogId === entry.id)
-    ),
-    [character]
-  );
-  const catalogAreas = ["Tutte", ...Array.from(new Set(COMPETENCY_CATALOG.map((entry) => entry.area)))];
-  const filteredCompetencies = availableCompetencies.filter(
-    (entry) => catalogFilter === "Tutte" || entry.area === catalogFilter
-  );
-
-  function acquireCompetency(competency: CompetencyDefinition) {
-    if (!character) return;
-    try {
-      updateArchiveCharacter(addSkill(character, {
-        id: crypto.randomUUID(),
-        catalogId: competency.id,
-        name: competency.name,
-        kind: "competency",
-        governingAttribute: competency.governingAttribute
-      }));
-      setMessage(`Competenza acquisita: ${competency.name}`);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Errore nell'acquisizione");
-    }
-  }
-
-  function selectCharacter(id: string) {
+    function selectCharacter(id: string) {
     setArchive((current) => ({ ...current, activeCharacterId: id }));
     setShowCreator(false);
     setMessage("Personaggio selezionato");
@@ -370,21 +344,21 @@ export default function App() {
             <div>
               <p className="eyebrow">CREAZIONE PERSONAGGIO · PASSO 2 DI 3</p>
               <h2>Scegli le competenze</h2>
-              <p className="helper">Le proposte si basano sui tuoi attributi migliori. Puoi scegliere anche competenze fuori dai suggerimenti.</p>
+              <p className="helper">Scegli soltanto una o due competenze iniziali. Le altre potranno essere sviluppate con la progressione del personaggio.</p>
             </div>
             <button type="button" className="back-step-button" onClick={() => setCreatorStep("attributes")}>← Caratteristiche</button>
           </div>
           <section className="creation-competencies">
             <div className="section-heading competency-heading">
               <div><p className="eyebrow">SCELTE CONSIGLIATE</p><h2>In base ai tuoi attributi</h2></div>
-              <span className="count-badge">{selectedCompetencyIds.length} scelte</span>
+              <span className="count-badge">{selectedCompetencyIds.length} / 2</span>
             </div>
             <div className="competency-grid">
               {creationSuggestions.map((entry) => (
                 <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card suggested selected" : "competency-card suggested"} key={entry.id}>
                   <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]} · {allocation[entry.governingAttribute]}</b></div>
                   <strong>{entry.name}</strong><p>{entry.description}</p>
-                  <button type="button" className="secondary-button" onClick={() => setSelectedCompetencyIds((current) => current.includes(entry.id) ? current.filter((id) => id !== entry.id) : [...current, entry.id])}>
+                  <button type="button" className="secondary-button" onClick={() => toggleInitialCompetency(entry.id)} disabled={!selectedCompetencyIds.includes(entry.id) && selectedCompetencyIds.length >= 2}>
                     {selectedCompetencyIds.includes(entry.id) ? "✓ Selezionata" : "+ Seleziona"}
                   </button>
                 </article>
@@ -400,7 +374,7 @@ export default function App() {
                   <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card selected" : "competency-card"} key={entry.id}>
                     <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]}</b></div>
                     <strong>{entry.name}</strong><p>{entry.description}</p>
-                    <button type="button" className="secondary-button" onClick={() => setSelectedCompetencyIds((current) => current.includes(entry.id) ? current.filter((id) => id !== entry.id) : [...current, entry.id])}>
+                    <button type="button" className="secondary-button" onClick={() => toggleInitialCompetency(entry.id)} disabled={!selectedCompetencyIds.includes(entry.id) && selectedCompetencyIds.length >= 2}>
                       {selectedCompetencyIds.includes(entry.id) ? "✓ Selezionata" : "+ Seleziona"}
                     </button>
                   </article>
@@ -408,105 +382,47 @@ export default function App() {
               </div>
             </div>
           </section>
-          <button type="submit" className="primary-button">Crea personaggio <span aria-hidden="true">→</span></button>
+          <p className="step-validation-hint">{selectedCompetencyIds.length === 0 ? "Seleziona almeno una competenza per continuare." : selectedCompetencyIds.length === 1 ? "Puoi confermare con una competenza oppure sceglierne una seconda." : "Hai raggiunto il limite di due competenze iniziali."}</p>
+          <button type="submit" className="primary-button" disabled={selectedCompetencyIds.length === 0}>Conferma e crea la scheda <span aria-hidden="true">→</span></button>
         </form>
       )}
 
       {character && !showCreator && (
-        <>
-          <div className="section-heading"><div><p className="eyebrow">PASSO 3 DI 3</p><h2>Scheda personaggio</h2></div></div>
-          <section className="panel character-panel">
-            <div className="character-head">
-              <div className="avatar">{character.name.trim().slice(0, 1).toUpperCase()}</div>
-              <div className="character-title">
-                <p className="eyebrow">PERSONAGGIO ATTIVO</p>
-                <h2>{character.name}</h2>
-                <span className="character-id">ID · {character.id}</span>
-              </div>
-              <span className="saved-pill"><i/> LOCALE</span>
-            </div>
-            <div className="section-heading attributes-heading">
-              <div><p className="eyebrow">CARATTERISTICHE</p><h2>Attributi base</h2></div>
-              <span className="muted-note">Scheda persistente</span>
-            </div>
-            <div className="attribute-grid">
-              {ATTRIBUTE_KEYS.map((key) => (
-                <div className="attribute-card" key={key}>
-                  <span>{ATTRIBUTE_LABELS[key]}</span>
-                  <strong className="attribute-value">{character.attributes[key]}</strong>
-                </div>
-              ))}
-            </div>
+        <section className="dossier">
+          <div className="dossier-topline"><div><p className="eyebrow">PERSONAL CHARACTER DOSSIER</p><h2>Scheda personaggio</h2></div><span className="dossier-version">PROFILE · LV 01</span></div>
+          <div className="dossier-grid">
+            <aside className="dossier-column dossier-left">
+              <section className="dossier-card identity-card">
+                <div className="dossier-card-title"><span>01</span> IDENTITÀ</div>
+                <div className="dossier-identity"><div className="dossier-avatar"><span>{character.name.trim().slice(0,1).toUpperCase()}</span><small>RITRATTO</small></div><div className="dossier-name"><h3>{character.name}</h3><span>Operativo indipendente</span><small>ID · {character.id.slice(0,8).toUpperCase()}</small></div></div>
+                <div className="dossier-data-row"><span>Livello</span><b>01</b></div><div className="dossier-data-row"><span>Stato</span><b className="neon-text">Pronto</b></div>
+              </section>
+              <section className="dossier-card"><div className="dossier-card-title"><span>02</span> ATTRIBUTI</div>
+                <div className="dossier-stats">{ATTRIBUTE_KEYS.map((key) => <div className="dossier-stat" key={key}><span>{ATTRIBUTE_LABELS[key]}</span><div className="stat-track"><i style={{width:`${Math.min(100, character.attributes[key] / CHARACTER_CREATION_RULES.maximumAtCreation * 100)}%`}}/></div><b>{character.attributes[key]}</b></div>)}</div>
+              </section>
+              <section className="dossier-card"><div className="dossier-card-title"><span>03</span> PROFILO</div><p className="dossier-placeholder">Storia personale, origine, motivazioni e tratti caratteriali verranno definiti nei prossimi passaggi della creazione.</p></section>
+            </aside>
+            <section className="dossier-center">
+              <div className="dossier-portrait"><div className="portrait-orbit orbit-one"/><div className="portrait-orbit orbit-two"/><div className="portrait-emblem">{character.name.trim().slice(0,1).toUpperCase()}</div><span className="portrait-caption">IDENTITÀ VISIVA DA DEFINIRE</span><span className="portrait-corner corner-a"/><span className="portrait-corner corner-b"/></div>
+              <section className="dossier-card core-card"><div className="dossier-card-title"><span>04</span> SINTESI OPERATIVA</div><p>Profilo di livello 1. Le caratteristiche e le competenze iniziali definiscono il punto di partenza dell'avventura.</p><div className="core-tags"><span>NUOVO PERSONAGGIO</span><span>ARCHIVIO LOCALE</span></div></section>
+            </section>
+            <aside className="dossier-column dossier-right">
+              <section className="dossier-card"><div className="dossier-card-title"><span>05</span> COMPETENZE INIZIALI</div>
+                <div className="dossier-competencies">{character.skills.filter((skill) => skill.kind === "competency").map((skill) => <div className="dossier-competency" key={skill.id}><span className="competency-glyph">✧</span><div><b>{skill.name}</b><small>Attributo guida · {ATTRIBUTE_LABELS[skill.governingAttribute]}</small></div><strong>01</strong></div>)}</div>
+                <p className="dossier-footnote">Le prossime competenze si potranno sviluppare con la progressione e i passaggi di livello.</p>
+              </section>
+              <section className="dossier-card"><div className="dossier-card-title"><span>06</span> EQUIPAGGIAMENTO</div><div className="dossier-empty-row"><b>Nessun equipaggiamento</b><small>Armi, armature e oggetti saranno definiti nello scenario.</small></div></section>
+              <section className="dossier-card"><div className="dossier-card-title"><span>07</span> PROGRESSIONE</div><div className="dossier-data-row"><span>Esperienza</span><b>0 XP</b></div><div className="dossier-data-row"><span>Prossimo livello</span><b>Da definire</b></div></section>
+              <section className="dossier-card"><div className="dossier-card-title"><span>08</span> RELAZIONI E DIARIO</div><p className="dossier-placeholder">Incontri, alleati, avversari e diario di avventura compariranno qui.</p></section>
+            </aside>
+          </div>
+          <section className="scenario-launch"><div className="scenario-heading"><div><p className="eyebrow">PROSSIMO PASSAGGIO</p><h2>Seleziona uno scenario</h2><p>La scheda è pronta. L'avventura inizierà scegliendo un mondo e il relativo capitolo.</p></div><span className="scenario-symbol">⌘</span></div>
+            <div className="scenario-options">
+              <article className="scenario-option free"><span className="scenario-status">PRIMO CAPITOLO · GRATUITO</span><h3>Scenario gratuito</h3><p>Il primo capitolo sarà disponibile gratuitamente quando verrà pubblicato il primo pacchetto narrativo.</p><button type="button" disabled>In preparazione</button></article>
+              <article className="scenario-option premium"><span className="scenario-status">CONTENUTI PREMIUM</span><h3>Altri mondi e avventure</h3><p>Gli scenari aggiuntivi saranno acquistabili singolarmente. Prezzo previsto: 2,99 € ciascuno.</p><button type="button" disabled>Catalogo in arrivo</button></article>
+            </div><p className="scenario-disclaimer">La selezione e l'acquisto degli scenari non sono ancora attivi: qui verranno collegati il catalogo dei capitoli e il sistema di acquisto.</p>
           </section>
-
-          <section className="panel skills-panel">
-            <div className="section-heading">
-              <div><p className="eyebrow">CAPACITÀ DEL PERSONAGGIO</p><h2>Abilità e competenze</h2></div>
-              <span className="count-badge">{character.skills.length}</span>
-            </div>
-            {character.skills.length === 0 ? (
-              <div className="empty-state"><span className="empty-icon">✳</span>
-                <p>Nessuna abilità o competenza inserita.</p>
-                <small>Il catalogo verrà collegato in un incremento successivo.</small>
-              </div>
-            ) : (
-              <div className="skill-list">
-                {character.skills.map((skill) => (
-                  <article className="skill-row" key={skill.id}>
-                    <div className="skill-symbol">{skill.kind === "ability" ? "A" : "C"}</div>
-                    <div className="skill-info"><strong>{skill.name}</strong>
-                      <span>{skill.kind === "ability" ? "Abilità" : "Competenza"}</span></div>
-                    <div className="skill-attribute"><small>Attributo principale</small>
-                      <b>{ATTRIBUTE_LABELS[skill.governingAttribute]}</b></div>
-                  </article>
-                ))}
-              </div>
-            )}
-            <div className="competency-picker">
-              <div className="section-heading competency-heading">
-                <div>
-                  <p className="eyebrow">SCELTE CONSIGLIATE</p>
-                  <h3>In base ai tuoi attributi</h3>
-                  <p className="helper">In evidenza le competenze collegate ai due attributi più alti. Le altre restano disponibili.</p>
-                </div>
-              </div>
-              <div className="competency-grid">
-                {suggestedCompetencies.filter((entry) => !character.skills.some((skill) => skill.catalogId === entry.id)).map((entry) => (
-                  <article className="competency-card suggested" key={entry.id}>
-                    <div className="competency-card-top">
-                      <span>{entry.area}</span>
-                      <b>{ATTRIBUTE_LABELS[entry.governingAttribute]} · {character.attributes[entry.governingAttribute]}</b>
-                    </div>
-                    <strong>{entry.name}</strong>
-                    <p>{entry.description}</p>
-                    <button type="button" className="secondary-button" onClick={() => acquireCompetency(entry)}>+ Acquisisci</button>
-                  </article>
-                ))}
-              </div>
-              <div className="catalog-browser">
-                <div className="section-heading">
-                  <div><p className="eyebrow">CATALOGO COMPLETO</p><h3>Tutte le competenze</h3></div>
-                  <span className="count-badge">{availableCompetencies.length}</span>
-                </div>
-                <label className="field-label" htmlFor="competency-area">Filtra per area</label>
-                <select id="competency-area" className="catalog-filter" value={catalogFilter} onChange={(event) => setCatalogFilter(event.target.value)}>
-                  {catalogAreas.map((area) => <option value={area} key={area}>{area}</option>)}
-                </select>
-                <div className="competency-grid">
-                  {filteredCompetencies.map((entry) => (
-                    <article className="competency-card" key={entry.id}>
-                      <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]}</b></div>
-                      <strong>{entry.name}</strong>
-                      <p>{entry.description}</p>
-                      <button type="button" className="secondary-button" onClick={() => acquireCompetency(entry)}>+ Acquisisci</button>
-                    </article>
-                  ))}
-                  {filteredCompetencies.length === 0 && <p className="catalog-empty">Non ci sono altre competenze in quest'area.</p>}
-                </div>
-              </div>
-            </div>
-          </section>
-        </>
+        </section>
       )}
 
       <footer className="footer">
