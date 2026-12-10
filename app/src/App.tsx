@@ -4,10 +4,12 @@ import {
   CHARACTER_CREATION_RULES,
   addSkill,
   createCharacterFromAllocation,
+  COMPETENCY_CATALOG,
+  getSuggestedCompetencies,
   type AttributeKey,
   type Attributes,
   type Character,
-  type SkillKind
+  type CompetencyDefinition
 } from "../../motore/src/index";
 import {
   createArchiveBackup,
@@ -39,9 +41,7 @@ export default function App() {
   const [showCreator, setShowCreator] = useState(false);
   const [name, setName] = useState("");
   const [allocation, setAllocation] = useState<Attributes>(freshAllocation);
-  const [skillName, setSkillName] = useState("");
-  const [skillKind, setSkillKind] = useState<SkillKind>("competency");
-  const [skillAttribute, setSkillAttribute] = useState<AttributeKey>("intelligenza");
+  const [catalogFilter, setCatalogFilter] = useState("Tutte");
   const [message, setMessage] = useState("Archivio locale pronto");
   const importInput = useRef<HTMLInputElement>(null);
 
@@ -108,20 +108,34 @@ export default function App() {
     }
   }
 
-  function addNewSkill(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!character || !skillName.trim()) return;
+  const suggestedCompetencies = useMemo(
+    () => character ? getSuggestedCompetencies(character.attributes) : [],
+    [character]
+  );
+  const availableCompetencies = useMemo(
+    () => COMPETENCY_CATALOG.filter((entry) =>
+      !character?.skills.some((skill) => skill.catalogId === entry.id)
+    ),
+    [character]
+  );
+  const catalogAreas = ["Tutte", ...Array.from(new Set(COMPETENCY_CATALOG.map((entry) => entry.area)))];
+  const filteredCompetencies = availableCompetencies.filter(
+    (entry) => catalogFilter === "Tutte" || entry.area === catalogFilter
+  );
+
+  function acquireCompetency(competency: CompetencyDefinition) {
+    if (!character) return;
     try {
       updateArchiveCharacter(addSkill(character, {
         id: crypto.randomUUID(),
-        name: skillName.trim(),
-        kind: skillKind,
-        governingAttribute: skillAttribute
+        catalogId: competency.id,
+        name: competency.name,
+        kind: "competency",
+        governingAttribute: competency.governingAttribute
       }));
-      setSkillName("");
-      setMessage("Abilità o competenza aggiunta");
+      setMessage(`Competenza acquisita: ${competency.name}`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Errore nell'aggiunta");
+      setMessage(error instanceof Error ? error.message : "Errore nell'acquisizione");
     }
   }
 
@@ -379,24 +393,49 @@ export default function App() {
                 ))}
               </div>
             )}
-            <form className="skill-form" onSubmit={addNewSkill}>
-              <label className="field-label" htmlFor="skill-name">Aggiungi capacità (strumento provvisorio)</label>
-              <input id="skill-name" className="text-input" value={skillName}
-                onChange={(event) => setSkillName(event.target.value)} placeholder="Es. Ingegneria" required/>
-              <div className="form-row">
-                <label><span className="field-label">Tipo</span>
-                  <select value={skillKind} onChange={(event) => setSkillKind(event.target.value as SkillKind)}>
-                    <option value="competency">Competenza</option><option value="ability">Abilità</option>
-                  </select>
-                </label>
-                <label><span className="field-label">Attributo principale</span>
-                  <select value={skillAttribute} onChange={(event) => setSkillAttribute(event.target.value as AttributeKey)}>
-                    {ATTRIBUTE_KEYS.map((key) => <option value={key} key={key}>{ATTRIBUTE_LABELS[key]}</option>)}
-                  </select>
-                </label>
+            <div className="competency-picker">
+              <div className="section-heading competency-heading">
+                <div>
+                  <p className="eyebrow">SCELTE CONSIGLIATE</p>
+                  <h3>In base ai tuoi attributi</h3>
+                  <p className="helper">In evidenza le competenze collegate ai due attributi più alti. Le altre restano disponibili.</p>
+                </div>
               </div>
-              <button className="secondary-button" type="submit" disabled={!skillName.trim()}>+ Aggiungi alla scheda</button>
-            </form>
+              <div className="competency-grid">
+                {suggestedCompetencies.filter((entry) => !character.skills.some((skill) => skill.catalogId === entry.id)).map((entry) => (
+                  <article className="competency-card suggested" key={entry.id}>
+                    <div className="competency-card-top">
+                      <span>{entry.area}</span>
+                      <b>{ATTRIBUTE_LABELS[entry.governingAttribute]} · {character.attributes[entry.governingAttribute]}</b>
+                    </div>
+                    <strong>{entry.name}</strong>
+                    <p>{entry.description}</p>
+                    <button type="button" className="secondary-button" onClick={() => acquireCompetency(entry)}>+ Acquisisci</button>
+                  </article>
+                ))}
+              </div>
+              <div className="catalog-browser">
+                <div className="section-heading">
+                  <div><p className="eyebrow">CATALOGO COMPLETO</p><h3>Tutte le competenze</h3></div>
+                  <span className="count-badge">{availableCompetencies.length}</span>
+                </div>
+                <label className="field-label" htmlFor="competency-area">Filtra per area</label>
+                <select id="competency-area" className="catalog-filter" value={catalogFilter} onChange={(event) => setCatalogFilter(event.target.value)}>
+                  {catalogAreas.map((area) => <option value={area} key={area}>{area}</option>)}
+                </select>
+                <div className="competency-grid">
+                  {filteredCompetencies.map((entry) => (
+                    <article className="competency-card" key={entry.id}>
+                      <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]}</b></div>
+                      <strong>{entry.name}</strong>
+                      <p>{entry.description}</p>
+                      <button type="button" className="secondary-button" onClick={() => acquireCompetency(entry)}>+ Acquisisci</button>
+                    </article>
+                  ))}
+                  {filteredCompetencies.length === 0 && <p className="catalog-empty">Non ci sono altre competenze in quest'area.</p>}
+                </div>
+              </div>
+            </div>
           </section>
         </>
       )}
