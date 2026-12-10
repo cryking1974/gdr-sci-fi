@@ -399,7 +399,7 @@ export default function App() {
             </section>
             <aside className="dossier-column dossier-right">
               <section className="dossier-card"><div className="dossier-card-title"><span>05</span> COMPETENZE INIZIALI</div>
-                <div className="dossier-competencies">{character.skills.filter((skill) => skill.kind === "competency").map((skill) => <div className="dossier-competency" key={skill.id}><span className="competency-glyph">✧</span><div><b>{skill.name}</b><small>Attributo guida · {ATTRIBUTE_LABELS[skill.governingAttribute]}</small></div><strong>01</strong></div>)}</div>
+                <div className="dossier-competencies">{character.skills.filter((skill) => skill.kind === "competency").map((skill) => <div className="dossier-competency" key={skill.id}><span className="competency-glyph">✧</span><div><b>{skill.name}</b><small>Attributo guida · {ATTRIBUTE_LABELS[skill.governingAttribute]}</small></div><strong>START</strong></div>)}</div>
                 <p className="dossier-footnote">Le prossime competenze si potranno sviluppare con la progressione e i passaggi di livello.</p>
               </section>
               <section className="dossier-card"><div className="dossier-card-title"><span>06</span> EQUIPAGGIAMENTO</div><div className="dossier-empty-row"><b>Nessun equipaggiamento</b><small>Armi, armature e oggetti saranno definiti nello scenario.</small></div></section>
