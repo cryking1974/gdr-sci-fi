@@ -113,7 +113,7 @@ export default function App() {
           <span className="brand-mark">G</span>
           <span>GDR <b>SCI-FI</b></span>
         </a>
-        <span className="build-tag">PROTOTIPO · MOTORE RPG 0.2</span>
+        <span className="build-tag">PROTOTIPO · MOTORE RPG 0.2.1</span>
       </header>
 
       <section className="intro">
