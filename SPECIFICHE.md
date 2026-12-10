@@ -183,6 +183,18 @@ Il portale pubblico e l'applicazione di gioco dovranno condividere lo stesso sis
 
 La struttura grafica e le tecnologie del portale restano da progettare. Le sezioni elencate sono requisiti funzionali approvati, non funzionalità già implementate.
 
+### 8.10 Primo concept visivo del logo
+
+È stato generato un primo concept visivo del marchio GDR SCI-FI sulla base della direzione approvata.
+
+Il concept interpreta il portale dimensionale come un anello luminoso che racchiude scorci di universi differenti, attraversato da una frattura energetica. Il nome GDR SCI-FI è collocato in primo piano. La composizione utilizza accenti viola, blu, ciano e oro su fondo spaziale scuro.
+
+Il concept è un riferimento creativo iniziale, non ancora il pacchetto definitivo del marchio. Restano da progettare e verificare:
+- Versione semplificata per favicon e icona dell'app.
+- Versione compatta e orizzontale per l'intestazione del sito.
+- Leggibilità a dimensioni ridotte e su sfondi chiari/scuri.
+- File grafici finali e loro integrazione nel portale.
+
 ### 8.9 Direzione del logo
 
 È approvata la proposta di identità del logo GDR SCI-FI:
@@ -263,4 +275,4 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
 | Portale pubblico e sezioni informative | Definiti a livello funzionale |\n| Accesso dalla homepage e aree riservate | Definiti a livello funzionale |\n| Dettaglio grafico della schermata catalogo | Da progettare |
-| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato; dettagli da progettare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
+| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato; dettagli da progettare |\n| Primo concept visivo del logo | Generato come riferimento creativo; varianti e integrazione da completare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
