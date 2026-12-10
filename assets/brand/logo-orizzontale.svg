@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
+<title id="title">GDR SCI-FI</title>
+<defs><linearGradient id="r"><stop stop-color="#e7bd63"/><stop offset=".48" stop-color="#a46cff"/><stop offset="1" stop-color="#42d9f4"/></linearGradient><radialGradient id="bg"><stop stop-color="#201442"/><stop offset="1" stop-color="#050816"/></radialGradient><filter id="g"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+<circle cx="155" cy="150" r="105" fill="none" stroke="url(#r)" stroke-width="13" filter="url(#g)"/><circle cx="155" cy="150" r="78" fill="#17143c" stroke="#6c76d9" stroke-width="3"/>
+<path d="M155 40 136 120 174 150 137 190 160 260" fill="none" stroke="#e8e5ff" stroke-width="9" filter="url(#g)"/>
+<path d="M95 155Q155 70 215 155Q155 230 95 155Z" fill="none" stroke="#42d9f4" stroke-width="4"/>
+<text x="300" y="172" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="5" fill="#f4f5ff">GDR SCI-FI</text>
+<path d="M304 205H1080" stroke="url(#r)" stroke-width="5" filter="url(#g)"/>
+<text x="307" y="250" font-family="Arial, Helvetica, sans-serif" font-size="23" letter-spacing="7" fill="#b9c3e8">INFINITE WORLDS · DIFFERENT ADVENTURES</text>
+</svg>
