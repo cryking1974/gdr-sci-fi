@@ -39,6 +39,7 @@ function freshAllocation(): Attributes {
 export default function App() {
   const [archive, setArchive] = useState<CharacterArchive>(() => loadArchive());
   const [showCreator, setShowCreator] = useState(false);
+  const [creatorStep, setCreatorStep] = useState<"presentation" | "details">("presentation");
   const [name, setName] = useState("");
   const [allocation, setAllocation] = useState<Attributes>(freshAllocation);
   const [catalogFilter, setCatalogFilter] = useState("Tutte");
@@ -305,6 +306,7 @@ export default function App() {
 
         <button type="button" className="primary-button new-character-button" onClick={() => {
           setShowCreator((current) => !current);
+          setCreatorStep("presentation");
           setName("");
           setAllocation(freshAllocation());
           setSelectedCompetencyIds([]);
@@ -314,14 +316,79 @@ export default function App() {
         </button>
       </section>
 
-      {showCreator && (
+      {showCreator && creatorStep === "presentation" && (
+        <section className="panel sheet-intro-panel">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">CREAZIONE PERSONAGGIO · PASSO 1 DI 5</p>
+              <h2>Questa sarà la tua scheda</h2>
+              <p className="lead sheet-intro-copy">Prima di costruire il personaggio, ecco il dossier che lo accompagnerà durante le avventure. Le sezioni sono già qui: alcune si compileranno adesso, altre durante il gioco.</p>
+            </div>
+            <span className="step-number">01 / 05</span>
+          </div>
+
+          <div className="character-sheet-preview">
+            <div className="preview-identity">
+              <div className="preview-portrait"><span>?</span><small>RITRATTO</small></div>
+              <div className="preview-identity-copy">
+                <p className="eyebrow">DOSSIER PERSONAGGIO</p>
+                <h3>Nome non assegnato</h3>
+                <p>Identità, origine e dettagli personali</p>
+                <span className="preview-status">IN CREAZIONE</span>
+              </div>
+              <div className="preview-level"><small>LIVELLO</small><strong>—</strong></div>
+            </div>
+
+            <div className="preview-section">
+              <div className="preview-section-title"><span>01</span><h3>Attributi</h3><small>Caratteristiche fondamentali</small></div>
+              <div className="preview-attributes">
+                {ATTRIBUTE_KEYS.map((key) => <div className="preview-attribute" key={key}><span>{ATTRIBUTE_LABELS[key]}</span><strong>—</strong></div>)}
+              </div>
+            </div>
+
+            <div className="preview-two-columns">
+              <div className="preview-section">
+                <div className="preview-section-title"><span>02</span><h3>Abilità e competenze</h3></div>
+                <div className="preview-placeholder"><b>Ancora da definire</b><small>Capacità, specializzazioni e progressi</small></div>
+              </div>
+              <div className="preview-section">
+                <div className="preview-section-title"><span>03</span><h3>Equipaggiamento</h3></div>
+                <div className="preview-placeholder"><b>Ancora da definire</b><small>Armature, abiti e oggetti indossati</small></div>
+              </div>
+              <div className="preview-section">
+                <div className="preview-section-title"><span>04</span><h3>Armi</h3></div>
+                <div className="preview-placeholder"><b>Nessuna arma registrata</b><small>Armi disponibili e relative caratteristiche</small></div>
+              </div>
+              <div className="preview-section">
+                <div className="preview-section-title"><span>05</span><h3>Inventario</h3></div>
+                <div className="preview-placeholder"><b>Inventario vuoto</b><small>Oggetti, risorse e reperti raccolti</small></div>
+              </div>
+              <div className="preview-section">
+                <div className="preview-section-title"><span>06</span><h3>Progressione</h3></div>
+                <div className="preview-placeholder"><b>In attesa di avventure</b><small>Esperienza, avanzamenti e traguardi</small></div>
+              </div>
+              <div className="preview-section">
+                <div className="preview-section-title"><span>07</span><h3>Missioni e diario</h3></div>
+                <div className="preview-placeholder"><b>Nessuna missione attiva</b><small>Obiettivi, eventi e appunti della storia</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="sheet-intro-footer">
+            <p>Questa è l'anteprima della struttura prevista. Le sezioni non ancora sviluppate sono mostrate come segnaposto, non come funzioni già disponibili.</p>
+            <button type="button" className="primary-button" onClick={() => setCreatorStep("details")}>Inizia a creare il personaggio <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      )}
+
+      {showCreator && creatorStep === "details" && (
         <section className="panel create-panel">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">NUOVO PERSONAGGIO</p>
-              <h2>Distribuzione attributi</h2>
+              <p className="eyebrow">CREAZIONE PERSONAGGIO · PASSO 2 DI 5</p>
+              <h2>Identità e caratteristiche</h2>
             </div>
-            <span className="step-number">01</span>
+            <button type="button" className="back-step-button" onClick={() => setCreatorStep("presentation")}>← Scheda</button>
           </div>
           <form onSubmit={createNewCharacter}>
             <label className="field-label" htmlFor="character-name">Nome del personaggio</label>
