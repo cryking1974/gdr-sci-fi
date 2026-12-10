@@ -190,7 +190,9 @@ Questa proposta rende concreto il modello e costituisce la base per la revisione
 
 ## 15. Suggerimenti in base agli attributi — decisione confermata
 
-- Il sistema mette in evidenza le competenze associate ai due attributi con il punteggio più alto.
+- Durante la creazione e nella scheda, il sistema mette in evidenza le competenze associate ai due attributi con il punteggio più alto.
+- Durante la distribuzione dei punti, i suggerimenti si aggiornano dinamicamente.
+- Il giocatore può selezionare le competenze iniziali prima di creare il personaggio.
 - Ordina prima le competenze dell'attributo con valore maggiore.
 - In caso di parità al secondo posto include tutti gli attributi a pari valore.
 - Tutte le altre competenze restano consultabili e selezionabili.
