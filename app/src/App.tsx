@@ -69,16 +69,7 @@ export default function App() {
     creationCatalogFilter === "Tutte" || entry.area === creationCatalogFilter
   );
 
-  function updateArchiveCharacter(updated: Character) {
-    setArchive((current) => ({
-      ...current,
-      characters: current.characters.map((item) =>
-        item.id === updated.id ? updated : item
-      )
-    }));
-  }
-
-  function toggleInitialCompetency(id: string) {
+    function toggleInitialCompetency(id: string) {
     setSelectedCompetencyIds((current) => {
       if (current.includes(id)) return current.filter((entry) => entry !== id);
       if (current.length >= CHARACTER_CREATION_RULES.maximumInitialCompetencies) return current;
@@ -224,7 +215,7 @@ export default function App() {
           <span className="brand-mark">G</span>
           <span>GDR <b>SCI-FI</b></span>
         </a>
-        <span className="build-tag">ALPHA · CREAZIONE 0.5</span>
+        <span className="build-tag">ALPHA · DOSSIER 0.6</span>
       </header>
 
       <section className="intro">
