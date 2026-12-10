@@ -436,3 +436,18 @@ Le voci già presenti nei salvataggi dovranno essere conservate durante la futur
 
 Catalogo universale definitivo, attributi di riferimento, progressione, vantaggio tecnico delle competenze native, specializzazioni, requisiti delle azioni, formule di prova e bilanciamento restano da definire. Gli esempi e i numeri riportati in `COMPETENZE.md` non costituiscono regole approvate.
 
+
+
+## 18. Suggerimenti delle competenze in base agli attributi — regola canonica
+
+Il prototipo propone in evidenza le competenze associate ai **due attributi con il punteggio più alto** del personaggio.
+
+- Le competenze collegate all'attributo più alto vengono mostrate prima.
+- Seguono quelle collegate al secondo attributo più alto.
+- Se più attributi sono a pari punteggio con il secondo posto, vengono inclusi tutti.
+- Le competenze non suggerite restano disponibili nel catalogo completo e possono essere acquisite liberamente.
+- La scelta spetta sempre al giocatore: un attributo alto non concede automaticamente una competenza.
+- Selezionando una competenza, il motore associa automaticamente l'attributo di riferimento definito nel catalogo.
+- Una competenza già acquisita non può essere aggiunta una seconda volta dal catalogo.
+
+La regola determina esclusivamente l'ordine dei suggerimenti. Non assegna livelli, bonus, requisiti o vantaggi numerici. Il catalogo v0.1 è una base iniziale revisionabile, non una lista immutabile.
