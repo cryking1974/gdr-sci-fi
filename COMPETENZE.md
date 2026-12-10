@@ -186,3 +186,16 @@ Le decisioni confermate dal Game Designer sono requisiti. Le proposte tecniche e
 
 Questa proposta rende concreto il modello e costituisce la base per la revisione del Game Designer. **Le singole aree, competenze, associazioni agli attributi e specializzazioni non sono ancora approvate.** Non implementare il catalogo prima della revisione.
 
+
+
+## 15. Suggerimenti in base agli attributi — decisione confermata
+
+- Il sistema mette in evidenza le competenze associate ai due attributi con il punteggio più alto.
+- Ordina prima le competenze dell'attributo con valore maggiore.
+- In caso di parità al secondo posto include tutti gli attributi a pari valore.
+- Tutte le altre competenze restano consultabili e selezionabili.
+- Il giocatore decide quali competenze acquisire; gli attributi non assegnano competenze automaticamente.
+- L'attributo di riferimento viene compilato automaticamente dal catalogo.
+- Le competenze già presenti non vengono proposte nuovamente.
+
+La regola è approvata per il prototipo. Non introduce livelli, bonus o formule di prova. Il catalogo resta una base v0.1 aperta a revisioni e ampliamenti.
