@@ -42,6 +42,8 @@ export default function App() {
   const [name, setName] = useState("");
   const [allocation, setAllocation] = useState<Attributes>(freshAllocation);
   const [catalogFilter, setCatalogFilter] = useState("Tutte");
+  const [creationCatalogFilter, setCreationCatalogFilter] = useState("Tutte");
+  const [selectedCompetencyIds, setSelectedCompetencyIds] = useState<string[]>([]);
   const [message, setMessage] = useState("Archivio locale pronto");
   const importInput = useRef<HTMLInputElement>(null);
 
@@ -63,6 +65,11 @@ export default function App() {
   );
   const remainingPoints = CHARACTER_CREATION_RULES.totalPoints - spentPoints;
   const allocationValid = remainingPoints === 0;
+  const creationSuggestions = getSuggestedCompetencies(allocation);
+  const creationCatalogAreas = ["Tutte", ...Array.from(new Set(COMPETENCY_CATALOG.map((entry) => entry.area)))];
+  const creationCatalog = COMPETENCY_CATALOG.filter((entry) =>
+    creationCatalogFilter === "Tutte" || entry.area === creationCatalogFilter
+  );
 
   function updateArchiveCharacter(updated: Character) {
     setArchive((current) => ({
@@ -92,7 +99,14 @@ export default function App() {
       const next = createCharacterFromAllocation({
         id: crypto.randomUUID(),
         name,
-        attributes: allocation
+        attributes: allocation,
+        skills: COMPETENCY_CATALOG.filter((entry) => selectedCompetencyIds.includes(entry.id)).map((entry) => ({
+          id: crypto.randomUUID(),
+          catalogId: entry.id,
+          name: entry.name,
+          kind: "competency" as const,
+          governingAttribute: entry.governingAttribute
+        }))
       });
       setArchive((current) => ({
         schemaVersion: 1,
@@ -101,6 +115,7 @@ export default function App() {
       }));
       setName("");
       setAllocation(freshAllocation());
+      setSelectedCompetencyIds([]);
       setShowCreator(false);
       setMessage("Personaggio creato e aggiunto all'archivio");
     } catch (error) {
@@ -292,6 +307,8 @@ export default function App() {
           setShowCreator((current) => !current);
           setName("");
           setAllocation(freshAllocation());
+          setSelectedCompetencyIds([]);
+          setCreationCatalogFilter("Tutte");
         }}>
           {showCreator ? "Chiudi creazione" : "+ Nuovo personaggio"}
         </button>
@@ -339,6 +356,43 @@ export default function App() {
               ))}
             </div>
             <p className="helper">Regole provvisorie: {CHARACTER_CREATION_RULES.totalPoints} punti totali, minimo {CHARACTER_CREATION_RULES.minimumPerAttribute} e massimo {CHARACTER_CREATION_RULES.maximumAtCreation} per attributo alla creazione.</p>
+
+            <section className="creation-competencies">
+              <div className="section-heading competency-heading">
+                <div><p className="eyebrow">IDENTITÀ DEL PERSONAGGIO</p><h2>Scegli le competenze iniziali</h2>
+                  <p className="helper">Le proposte cambiano mentre distribuisci i punti. Puoi scegliere anche competenze fuori dai suggerimenti.</p></div>
+                <span className="count-badge">{selectedCompetencyIds.length} scelte</span>
+              </div>
+              <p className="field-label">Suggerite dai tuoi attributi migliori</p>
+              <div className="competency-grid">
+                {creationSuggestions.map((entry) => (
+                  <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card suggested selected" : "competency-card suggested"} key={entry.id}>
+                    <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]} · {allocation[entry.governingAttribute]}</b></div>
+                    <strong>{entry.name}</strong><p>{entry.description}</p>
+                    <button type="button" className="secondary-button" onClick={() => setSelectedCompetencyIds((current) => current.includes(entry.id) ? current.filter((id) => id !== entry.id) : [...current, entry.id])}>
+                      {selectedCompetencyIds.includes(entry.id) ? "✓ Selezionata" : "+ Seleziona"}
+                    </button>
+                  </article>
+                ))}
+              </div>
+              <div className="catalog-browser">
+                <p className="field-label">Oppure esplora tutto il catalogo</p>
+                <select className="catalog-filter" aria-label="Filtra competenze iniziali per area" value={creationCatalogFilter} onChange={(event) => setCreationCatalogFilter(event.target.value)}>
+                  {creationCatalogAreas.map((area) => <option value={area} key={area}>{area}</option>)}
+                </select>
+                <div className="competency-grid">
+                  {creationCatalog.filter((entry) => !creationSuggestions.some((suggested) => suggested.id === entry.id)).map((entry) => (
+                    <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card selected" : "competency-card"} key={entry.id}>
+                      <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]}</b></div>
+                      <strong>{entry.name}</strong><p>{entry.description}</p>
+                      <button type="button" className="secondary-button" onClick={() => setSelectedCompetencyIds((current) => current.includes(entry.id) ? current.filter((id) => id !== entry.id) : [...current, entry.id])}>
+                        {selectedCompetencyIds.includes(entry.id) ? "✓ Selezionata" : "+ Seleziona"}
+                      </button>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
             <button className="primary-button" type="submit" disabled={!name.trim() || !allocationValid}>Crea personaggio <span aria-hidden="true">→</span></button>
           </form>
         </section>
