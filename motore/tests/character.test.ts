@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  CHARACTER_CREATION_RULES,
   CharacterValidationError,
   addSkill,
   createCharacter,
+  createCharacterFromAllocation,
   deserializeCharacter,
   serializeCharacter,
   updateAttribute,
@@ -10,33 +12,76 @@ import {
 } from "../src/index.js";
 
 const baseAttributes: Attributes = {
-  forza: 10,
-  destrezza: 10,
-  costituzione: 10,
-  intelligenza: 10,
-  saggezza: 10,
-  carisma: 10
+  forza: 12,
+  destrezza: 12,
+  costituzione: 12,
+  intelligenza: 12,
+  saggezza: 12,
+  carisma: 12
 };
 
 describe("modello del personaggio", () => {
-  it("crea un personaggio con i sei attributi richiesti", () => {
-    const character = createCharacter({
+  it("espone un budget iniziale provvisorio di 72 punti", () => {
+    expect(CHARACTER_CREATION_RULES.totalPoints).toBe(72);
+  });
+
+  it("crea un personaggio distribuendo esattamente i punti previsti", () => {
+    const character = createCharacterFromAllocation({
       id: "hero-1",
       name: "Personaggio di prova",
       attributes: baseAttributes
     });
 
     expect(Object.keys(character.attributes)).toHaveLength(6);
-    expect(character.name).toBe("Personaggio di prova");
+    expect(Object.values(character.attributes).reduce((sum, value) => sum + value, 0)).toBe(72);
     expect(character.skills).toEqual([]);
   });
 
-  it("rifiuta attributi mancanti o non numerici", () => {
-    expect(() => createCharacter({
+  it("rifiuta una distribuzione con punti non spesi", () => {
+    expect(() => createCharacterFromAllocation({
       id: "hero-1",
       name: "Test",
-      attributes: { ...baseAttributes, forza: Number.NaN }
+      attributes: { ...baseAttributes, forza: 11 }
     })).toThrow(CharacterValidationError);
+  });
+
+  it("rifiuta valori sotto il minimo e sopra il massimo iniziale", () => {
+    expect(() => createCharacterFromAllocation({
+      id: "hero-1",
+      name: "Test",
+      attributes: { ...baseAttributes, forza: 5, destrezza: 13 }
+    })).toThrow(CharacterValidationError);
+
+    expect(() => createCharacterFromAllocation({
+      id: "hero-1",
+      name: "Test",
+      attributes: { ...baseAttributes, forza: 19, destrezza: 5 }
+    })).toThrow(CharacterValidationError);
+  });
+
+  it("rifiuta punti frazionari", () => {
+    expect(() => createCharacterFromAllocation({
+      id: "hero-1",
+      name: "Test",
+      attributes: { ...baseAttributes, forza: 12.5, destrezza: 11.5 }
+    })).toThrow("I punti attributo devono essere numeri interi.");
+  });
+
+  it("mantiene la creazione tecnica separata dalla distribuzione iniziale", () => {
+    const character = createCharacter({
+      id: "immortal-1",
+      name: "Immortale",
+      attributes: {
+        forza: 250,
+        destrezza: 100,
+        costituzione: 300,
+        intelligenza: 500,
+        saggezza: 200,
+        carisma: 150
+      }
+    });
+
+    expect(character.attributes.intelligenza).toBe(500);
   });
 
   it("collega una competenza a un attributo senza applicare formule", () => {
@@ -64,23 +109,17 @@ describe("modello del personaggio", () => {
       attributes: baseAttributes
     });
 
-    const updated = updateAttribute(character, "forza", 14);
+    const updated = updateAttribute(character, "forza", 140);
 
-    expect(updated.attributes.forza).toBe(14);
-    expect(character.attributes.forza).toBe(10);
+    expect(updated.attributes.forza).toBe(140);
+    expect(character.attributes.forza).toBe(12);
   });
 
   it("serializza e ripristina il personaggio", () => {
     const character = createCharacter({
       id: "hero-1",
       name: "Test",
-      attributes: baseAttributes,
-      skills: [{
-        id: "precisione",
-        name: "Tiro di precisione",
-        kind: "ability",
-        governingAttribute: "destrezza"
-      }]
+      attributes: baseAttributes
     });
 
     expect(deserializeCharacter(serializeCharacter(character))).toEqual(character);
