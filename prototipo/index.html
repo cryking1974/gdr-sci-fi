@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10101b">
+<title>GDR SCI-FI · Prototipo scheda personaggio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b13;--panel:#151522;--panel2:#1d1d2c;--line:#303047;--text:#f2f0fa;--muted:#a6a2b8;--violet:#a78bfa;--cyan:#67e8f9;--gold:#f2c879;--green:#86efac}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292044 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(1100px,100%);margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}.brand{font-size:.8rem;letter-spacing:.18em;color:var(--cyan);font-weight:800}.tag{border:1px solid #6d5aa4;color:#d9ccff;padding:5px 10px;border-radius:99px;font-size:.75rem}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:8px 0}.intro{color:var(--muted);max-width:720px;margin:10px 0 24px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{background:linear-gradient(145deg,#191927,#12121d);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 40px #0003}.panel h2{font-size:1.05rem;margin:0 0 5px}.sub{color:var(--muted);font-size:.85rem;margin:0 0 18px}.identity{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}label{display:block;color:var(--muted);font-size:.78rem;margin-bottom:6px}input,select{width:100%;background:#0d0d17;border:1px solid var(--line);color:var(--text);padding:11px 12px;border-radius:10px;font:inherit}input:focus,select:focus{outline:2px solid var(--violet);outline-offset:2px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--panel2);border:1px solid #303047;border-radius:12px;padding:12px}.statline{display:flex;justify-content:space-between;align-items:center;gap:10px}.stat strong{font-size:.95rem}.stat input{width:76px;text-align:center;padding:7px}.hint{font-size:.72rem;color:var(--muted);margin-top:5px}.skill{display:grid;grid-template-columns:1fr 80px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #2a293c}.skill:last-child{border:0}.skill small{display:block;color:var(--muted);font-size:.75rem}.skill input{text-align:center;padding:7px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#28243b;color:var(--text);font:inherit;cursor:pointer}button.primary{background:linear-gradient(100deg,#7654c8,#4b72ad);border:0;font-weight:700}button:hover{filter:brightness(1.15)}.status{font-size:.8rem;color:var(--green);min-height:1.3em;margin-top:12px}.notice{margin-top:18px;border-left:3px solid var(--gold);padding:10px 13px;background:#f2c8790d;color:#d8d1c1;font-size:.82rem}.footer{margin-top:24px;color:var(--muted);font-size:.78rem}.footer a{color:var(--cyan)}@media(max-width:760px){.grid{grid-template-columns:1fr}.identity{grid-template-columns:1fr}.panel{padding:16px}}@media(max-width:380px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand">GDR SCI-FI · LABORATORIO</div><span class="tag">PROTOTIPO · NON VERSIONE DEFINITIVA</span></header>
+<h1>Scheda personaggio</h1>
+<p class="intro">Il primo piccolo pezzo giocabile del motore RPG. Qui possiamo modificare un personaggio, provare gli attributi comuni e vedere come convivono con competenze specifiche dell'ambientazione.</p>
+<div class="grid">
+<section class="panel">
+<h2>Identità</h2><p class="sub">Dati dimostrativi, modificabili.</p>
+<div class="identity">
+<div><label for="name">Nome personaggio</label><input id="name" value="Esploratore" maxlength="40"></div>
+<div><label for="genre">Ambientazione di esempio</label><select id="genre"><option value="sci-fi">Sci-fi</option><option value="western">Western</option><option value="avventura">Avventura</option><option value="fantasy">Fantasy</option></select></div>
+</div>
+<h2>Attributi universali</h2><p class="sub">I sei attributi base concordati. I valori iniziali sono soltanto segnaposto.</p>
+<div class="stats" id="stats">
+<div class="stat"><div class="statline"><strong>Forza</strong><input type="number" min="0" max="100" value="10" aria-label="Forza"></div><div class="hint">Potenza fisica</div></div>
+<div class="stat"><div class="statline"><strong>Destrezza</strong><input type="number" min="0" max="100" value="10" aria-label="Destrezza"></div><div class="hint">Agilità e precisione</div></div>
+<div class="stat"><div class="statline"><strong>Costituzione</strong><input type="number" min="0" max="100" value="10" aria-label="Costituzione"></div><div class="hint">Resistenza fisica</div></div>
+<div class="stat"><div class="statline"><strong>Intelligenza</strong><input type="number" min="0" max="100" value="10" aria-label="Intelligenza"></div><div class="hint">Conoscenza e ragionamento</div></div>
+<div class="stat"><div class="statline"><strong>Saggezza</strong><input type="number" min="0" max="100" value="10" aria-label="Saggezza"></div><div class="hint">Percezione e giudizio</div></div>
+<div class="stat"><div class="statline"><strong>Carisma</strong><input type="number" min="0" max="100" value="10" aria-label="Carisma"></div><div class="hint">Influenza e presenza</div></div>
+</div>
+<div class="actions"><button class="primary" id="save">Salva scheda</button><button id="reset">Ripristina esempio</button></div><div class="status" id="status" role="status" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>Abilità e competenze</h2><p class="sub">Esempi diversi in base all'ambientazione selezionata. I livelli sono provvisori.</p>
+<div id="skills"></div>
+<div class="notice"><strong>Nota di progettazione:</strong> attributi e abilità sono già rappresentati separatamente. La relazione matematica tra loro, le prove e i valori definitivi non è ancora stata decisa.</div>
+</section>
+</div>
+<p class="footer">Prototipo locale dimostrativo. I dati vengono salvati in questo browser, non sul cloud. <a href="../MOTORE_RPG.md">Consulta le specifiche del motore RPG</a>.</p>
+</main>
+<script>
+const examples={
+ "sci-fi":[["Ingegneria","Intelligenza"],["Sistemi AI","Intelligenza"],["Pilotaggio","Destrezza"],["Diagnostica tecnica","Intelligenza"]],
+ "western":[["Tiro di precisione","Destrezza"],["Uso dei fucili","Destrezza"],["Sopravvivenza","Saggezza"],["Cavalcare","Destrezza"]],
+ "avventura":[["Navigazione","Saggezza"],["Topografia","Intelligenza"],["Orientamento","Saggezza"],["Arrampicata","Forza"]],
+ "fantasy":[["Benedizione","Saggezza"],["Scacciare non morti","Saggezza"],["Individuare trappole","Saggezza"],["Conoscenza arcana","Intelligenza"]]
+};
+const $=id=>document.getElementById(id);
+function renderSkills(values={}){
+ const genre=$("genre").value;
+ $("skills").innerHTML="";
+ examples[genre].forEach(([name,attribute],i)=>{
+  const row=document.createElement("div");row.className="skill";
+  const label=document.createElement("div");label.textContent=name;
+  const meta=document.createElement("small");meta.textContent="Attributo associato (provvisorio): "+attribute;label.appendChild(meta);
+  const input=document.createElement("input");input.type="number";input.min="0";input.max="100";input.value=values[name]??1;input.setAttribute("aria-label","Livello "+name);input.dataset.skill=name;
+  row.append(label,input);$("skills").appendChild(row);
+ });
+}
+function snapshot(){return {name:$("name").value,genre:$("genre").value,stats:[...$("stats").querySelectorAll("input")].map(x=>x.value),skills:Object.fromEntries([...$("skills").querySelectorAll("input")].map(x=>[x.dataset.skill,x.value]))};}
+function restore(data){
+ $("name").value=data.name??"Esploratore";$("genre").value=data.genre??"sci-fi";
+ [...$("stats").querySelectorAll("input")].forEach((x,i)=>x.value=data.stats?.[i]??10);
+ renderSkills(data.skills??{});
+}
+$("genre").addEventListener("change",()=>renderSkills());
+$("save").addEventListener("click",()=>{localStorage.setItem("gdr-sci-fi-prototype-sheet",JSON.stringify(snapshot()));$("status").textContent="Scheda salvata in questo browser.";});
+$("reset").addEventListener("click",()=>{localStorage.removeItem("gdr-sci-fi-prototype-sheet");restore({});$("status").textContent="Esempio ripristinato.";});
+renderSkills();
+try{const saved=localStorage.getItem("gdr-sci-fi-prototype-sheet");if(saved)restore(JSON.parse(saved));}catch(e){$("status").textContent="Salvataggio locale non disponibile in questo browser.";}
+</script>
+</body></html>
