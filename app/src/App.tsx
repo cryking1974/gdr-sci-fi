@@ -4,7 +4,6 @@ import {
   CHARACTER_CREATION_RULES,
   createCharacterFromAllocation,
   COMPETENCY_CATALOG,
-  getSuggestedCompetencies,
   type AttributeKey,
   type Attributes,
   type Character
@@ -64,7 +63,7 @@ export default function App() {
   );
   const remainingPoints = CHARACTER_CREATION_RULES.totalPoints - spentPoints;
   const allocationValid = remainingPoints === 0;
-  const creationSuggestions = getSuggestedCompetencies(allocation);
+  const creationSuggestions = COMPETENCY_CATALOG.slice(0, 5);
   const creationCatalogAreas = ["Tutte", ...Array.from(new Set(COMPETENCY_CATALOG.map((entry) => entry.area)))];
   const creationCatalog = COMPETENCY_CATALOG.filter((entry) =>
     creationCatalogFilter === "Tutte" || entry.area === creationCatalogFilter
@@ -92,7 +91,7 @@ export default function App() {
 
   function createNewCharacter(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!allocationValid || !name.trim() || selectedCompetencyIds.length < 1 || selectedCompetencyIds.length > 2) return;
+    if (!allocationValid || !name.trim() || selectedCompetencyIds.length !== 1) return;
     try {
       const next = createCharacterFromAllocation({
         id: crypto.randomUUID(),
@@ -103,7 +102,7 @@ export default function App() {
           catalogId: entry.id,
           name: entry.name,
           kind: "competency" as const,
-          governingAttribute: entry.governingAttribute
+          origin: "starting" as const
         }))
       });
       setArchive((current) => ({
@@ -224,7 +223,7 @@ export default function App() {
         {showDossier && character && !showCreator ? <button type="button" className="small-button return-archive-button" onClick={() => setShowDossier(false)}>← Torna all'archivio</button> : <span className="build-tag">ALPHA · DOSSIER 0.7</span>}
       </header>
 
-      {!showDossier && <section className="intro">
+      {!showDossier && !showCreator && <section className="intro">
         <p className="eyebrow">IL TUO VIAGGIO COMINCIA QUI</p>
         <h1>Archivio <span>personaggi</span></h1>
         <p className="lead">
@@ -233,7 +232,7 @@ export default function App() {
         </p>
       </section>}
 
-      {!showDossier && <section className="panel archive-panel">
+      {!showDossier && !showCreator && <section className="panel archive-panel">
         <div className="section-heading">
           <div>
             <p className="eyebrow">I TUOI SALVATAGGI</p>
@@ -291,7 +290,7 @@ export default function App() {
         <section className="panel create-panel">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">CREAZIONE PERSONAGGIO · PASSO 1 DI 3</p>
+              <p className="eyebrow">NUOVO PERSONAGGIO · PASSO 1 DI 3</p>
               <h2>Distribuisci le caratteristiche</h2>
               <p className="helper">Ogni attributo parte da {CHARACTER_CREATION_RULES.minimumPerAttribute}. Distribuisci tutti i punti disponibili per proseguire.</p>
             </div>
@@ -339,23 +338,23 @@ export default function App() {
         <form className="panel create-panel" onSubmit={createNewCharacter}>
           <div className="section-heading">
             <div>
-              <p className="eyebrow">CREAZIONE PERSONAGGIO · PASSO 2 DI 3</p>
-              <h2>Scegli le competenze</h2>
-              <p className="helper">Scegli soltanto una o due competenze iniziali. Le altre potranno essere sviluppate con la progressione del personaggio.</p>
+              <p className="eyebrow">NUOVO PERSONAGGIO · PASSO 2 DI 3</p>
+              <h2>Scegli una competenza</h2>
+              <p className="helper">Scegli una sola capacità che caratterizza il personaggio all'inizio della sua storia.</p>
             </div>
             <button type="button" className="back-step-button" onClick={() => setCreatorStep("attributes")}>← Caratteristiche</button>
           </div>
           <section className="creation-competencies">
             <div className="section-heading competency-heading">
-              <div><p className="eyebrow">SCELTE CONSIGLIATE</p><h2>In base ai tuoi attributi</h2></div>
-              <span className="count-badge">{selectedCompetencyIds.length} / 2</span>
+              <div><p className="eyebrow">PROPOSTA INIZIALE</p><h2>Da dove comincia il personaggio</h2></div>
+              <span className="count-badge">{selectedCompetencyIds.length} / 1</span>
             </div>
             <div className="competency-grid">
               {creationSuggestions.map((entry) => (
                 <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card suggested selected" : "competency-card suggested"} key={entry.id}>
-                  <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]} · {allocation[entry.governingAttribute]}</b></div>
+                  <div className="competency-card-top"><span>{entry.area}</span><b>Competenza iniziale</b></div>
                   <strong>{entry.name}</strong><p>{entry.description}</p>
-                  <button type="button" className="secondary-button" onClick={() => toggleInitialCompetency(entry.id)} disabled={!selectedCompetencyIds.includes(entry.id) && selectedCompetencyIds.length >= 2}>
+                  <button type="button" className="secondary-button" onClick={() => toggleInitialCompetency(entry.id)} disabled={!selectedCompetencyIds.includes(entry.id) && selectedCompetencyIds.length >= 1}>
                     {selectedCompetencyIds.includes(entry.id) ? "✓ Selezionata" : "+ Seleziona"}
                   </button>
                 </article>
@@ -369,9 +368,9 @@ export default function App() {
               <div className="competency-grid">
                 {creationCatalog.filter((entry) => !creationSuggestions.some((suggested) => suggested.id === entry.id)).map((entry) => (
                   <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card selected" : "competency-card"} key={entry.id}>
-                    <div className="competency-card-top"><span>{entry.area}</span><b>{ATTRIBUTE_LABELS[entry.governingAttribute]}</b></div>
+                    <div className="competency-card-top"><span>{entry.area}</span><b>Catalogo</b></div>
                     <strong>{entry.name}</strong><p>{entry.description}</p>
-                    <button type="button" className="secondary-button" onClick={() => toggleInitialCompetency(entry.id)} disabled={!selectedCompetencyIds.includes(entry.id) && selectedCompetencyIds.length >= 2}>
+                    <button type="button" className="secondary-button" onClick={() => toggleInitialCompetency(entry.id)} disabled={!selectedCompetencyIds.includes(entry.id) && selectedCompetencyIds.length >= 1}>
                       {selectedCompetencyIds.includes(entry.id) ? "✓ Selezionata" : "+ Seleziona"}
                     </button>
                   </article>
@@ -379,8 +378,8 @@ export default function App() {
               </div>
             </div>
           </section>
-          <p className="step-validation-hint">{selectedCompetencyIds.length === 0 ? "Seleziona almeno una competenza per continuare." : selectedCompetencyIds.length === 1 ? "Puoi confermare con una competenza oppure sceglierne una seconda." : "Hai raggiunto il limite di due competenze iniziali."}</p>
-          <button type="submit" className="primary-button" disabled={selectedCompetencyIds.length === 0}>Conferma e crea la scheda <span aria-hidden="true">→</span></button>
+          <p className="step-validation-hint">{selectedCompetencyIds.length === 0 ? "Seleziona una competenza per continuare." : "Competenza iniziale selezionata. Le altre potranno essere sviluppate durante il gioco."}</p>
+          <button type="submit" className="primary-button" disabled={selectedCompetencyIds.length === 0}>Conferma competenza e crea la scheda <span aria-hidden="true">→</span></button>
         </form>
       )}
 
@@ -405,7 +404,7 @@ export default function App() {
             </section>
             <aside className="dossier-column dossier-right">
               <section className="dossier-card"><div className="dossier-card-title"><span>05</span> COMPETENZE INIZIALI</div>
-                <div className="dossier-competencies">{character.skills.filter((skill) => skill.kind === "competency").map((skill) => <div className="dossier-competency" key={skill.id}><span className="competency-glyph">✧</span><div><b>{skill.name}</b><small>Attributo guida · {ATTRIBUTE_LABELS[skill.governingAttribute]}</small></div><strong>START</strong></div>)}</div>
+                <div className="dossier-competencies">{character.skills.filter((skill) => skill.kind === "competency").map((skill) => <div className="dossier-competency" key={skill.id}><span className="competency-glyph">✧</span><div><b>{skill.name}</b><small>(Competenza iniziale, non nativa e indipendente dagli attributi)</small></div><strong>INIZIALE</strong></div>)}</div>
                 <p className="dossier-footnote">Le competenze iniziali identificano ciò che il personaggio sa fare. In questa versione sono descrittive: livelli, bonus e requisiti che ne determinano gli effetti saranno definiti nel sistema di gioco e nella progressione.</p>
               </section>
               <section className="dossier-card"><div className="dossier-card-title"><span>06</span> EQUIPAGGIAMENTO</div><div className="dossier-empty-row"><b>Nessun equipaggiamento</b><small>Armi, armature e oggetti saranno definiti nello scenario.</small></div></section>
