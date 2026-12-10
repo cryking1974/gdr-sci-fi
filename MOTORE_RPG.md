@@ -440,7 +440,7 @@ Catalogo universale definitivo, attributi di riferimento, progressione, vantaggi
 
 ## 18. Suggerimenti delle competenze in base agli attributi — regola canonica
 
-Il prototipo propone in evidenza le competenze associate ai **due attributi con il punteggio più alto** del personaggio.
+Durante la creazione e nella scheda del personaggio, il prototipo propone in evidenza le competenze associate ai **due attributi con il punteggio più alto**. Le proposte durante la creazione si aggiornano mentre il giocatore distribuisce i punti.
 
 - Le competenze collegate all'attributo più alto vengono mostrate prima.
 - Seguono quelle collegate al secondo attributo più alto.
