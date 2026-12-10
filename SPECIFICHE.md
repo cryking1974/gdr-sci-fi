@@ -501,3 +501,14 @@ La scelta conferma i tre livelli con requisiti contestuali di competenze e strum
 - Requisiti, condizioni, probabilità e conseguenze precise restano da progettare insieme al sistema delle prove.
 
 La scelta conferma l'esistenza del rischio critico. Non sono ancora approvate probabilità, formule o una tabella universale delle conseguenze.
+
+
+## 30. Sistema delle prove — dado d20 — decisione confermata
+
+- Le prove usano un singolo dado a venti facce (**d20**) confrontato con una difficoltà.
+- Il risultato del dado, gli eventuali modificatori e la difficoltà determinano l'esito.
+- Il sistema deve poter distinguere successo, fallimento ordinario e fallimento critico.
+- Le formule dei modificatori, la scala delle difficoltà, le soglie critiche e il rapporto numerico tra attributi e competenze restano da definire.
+- Non tutte le azioni richiedono una prova: le azioni automatiche o impossibili per mancanza di requisiti vengono gestite senza un tiro casuale.
+
+La scelta conferma il dado d20 come base del sistema, non una formula numerica completa.
