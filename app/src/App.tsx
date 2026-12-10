@@ -40,7 +40,7 @@ export default function App() {
   const [creatorStep, setCreatorStep] = useState<"attributes" | "competencies">("attributes");
   const [name, setName] = useState("");
   const [allocation, setAllocation] = useState<Attributes>(freshAllocation);
-  const [creationCatalogFilter, setCreationCatalogFilter] = useState("Tutte");
+  const [creationCatalogFilter, setCreationCatalogFilter] = useState("");
   const [selectedCompetencyIds, setSelectedCompetencyIds] = useState<string[]>([]);
   const [message, setMessage] = useState("Archivio locale pronto");
   const importInput = useRef<HTMLInputElement>(null);
@@ -58,8 +58,8 @@ export default function App() {
   }, [archive]);
 
   useEffect(() => {
-    if (showCreator) window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [showCreator, creatorStep]);
+    if (showCreator || showDossier) window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [showCreator, showDossier, creatorStep]);
 
   const spentPoints = useMemo(
     () => ATTRIBUTE_KEYS.reduce((sum, key) => sum + allocation[key], 0),
@@ -67,11 +67,10 @@ export default function App() {
   );
   const remainingPoints = CHARACTER_CREATION_RULES.totalPoints - spentPoints;
   const allocationValid = remainingPoints === 0;
-  const creationSuggestions = COMPETENCY_CATALOG.slice(0, 5);
-  const creationCatalogAreas = ["Tutte", ...Array.from(new Set(COMPETENCY_CATALOG.map((entry) => entry.area)))];
-  const creationCatalog = COMPETENCY_CATALOG.filter((entry) =>
-    creationCatalogFilter === "Tutte" || entry.area === creationCatalogFilter
-  );
+  const creationCatalogAreas = Array.from(new Set(COMPETENCY_CATALOG.map((entry) => entry.area)));
+  const creationCatalog = creationCatalogFilter
+    ? COMPETENCY_CATALOG.filter((entry) => entry.area === creationCatalogFilter)
+    : [];
 
     function toggleInitialCompetency(id: string) {
     setSelectedCompetencyIds((current) => {
@@ -284,7 +283,7 @@ export default function App() {
           setName("");
           setAllocation(freshAllocation());
           setSelectedCompetencyIds([]);
-          setCreationCatalogFilter("Tutte");
+          setCreationCatalogFilter("");
         }}>
           {showCreator ? "Annulla creazione" : "+ CREA NUOVO PERSONAGGIO"}
         </button>
@@ -350,39 +349,37 @@ export default function App() {
           </div>
           <section className="creation-competencies">
             <div className="section-heading competency-heading">
-              <div><p className="eyebrow">PROPOSTA INIZIALE</p><h2>Da dove comincia il personaggio</h2></div>
+              <div><p className="eyebrow">CATALOGO CONTROLLATO</p><h2>Esplora le competenze</h2></div>
               <span className="count-badge">{selectedCompetencyIds.length} / 1</span>
             </div>
-            <div className="competency-grid">
-              {creationSuggestions.map((entry) => (
-                <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card suggested selected" : "competency-card suggested"} key={entry.id}>
-                  <div className="competency-card-top"><span>{entry.area}</span><b>Competenza iniziale</b></div>
-                  <strong>{entry.name}</strong><p>{entry.description}</p>
-                  <button type="button" className="secondary-button" onClick={() => toggleInitialCompetency(entry.id)} disabled={!selectedCompetencyIds.includes(entry.id) && selectedCompetencyIds.length >= 1}>
-                    {selectedCompetencyIds.includes(entry.id) ? "✓ Selezionata" : "+ Seleziona"}
-                  </button>
-                </article>
-              ))}
-            </div>
+            <p className="competency-origin-note"><strong>Alternative non native.</strong> Le voci qui sotto non sono talenti innati e non concedono bonus automatici. Scegline una: diventerà la competenza iniziale del personaggio, cioè posseduta dall'inizio della partita.</p>
             <div className="catalog-browser">
-              <p className="field-label">Oppure esplora tutto il catalogo</p>
-              <select className="catalog-filter" aria-label="Filtra competenze iniziali per area" value={creationCatalogFilter} onChange={(event) => setCreationCatalogFilter(event.target.value)}>
+              <label className="field-label" htmlFor="competency-area-filter">Seleziona un'area per visualizzare le alternative</label>
+              <select id="competency-area-filter" className="catalog-filter" aria-label="Filtra competenze per area" value={creationCatalogFilter} onChange={(event) => setCreationCatalogFilter(event.target.value)}>
+                <option value="">Scegli un'area...</option>
                 {creationCatalogAreas.map((area) => <option value={area} key={area}>{area}</option>)}
               </select>
-              <div className="competency-grid">
-                {creationCatalog.filter((entry) => !creationSuggestions.some((suggested) => suggested.id === entry.id)).map((entry) => (
-                  <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card selected" : "competency-card"} key={entry.id}>
-                    <div className="competency-card-top"><span>{entry.area}</span><b>Catalogo</b></div>
-                    <strong>{entry.name}</strong><p>{entry.description}</p>
-                    <button type="button" className="secondary-button" onClick={() => toggleInitialCompetency(entry.id)} disabled={!selectedCompetencyIds.includes(entry.id) && selectedCompetencyIds.length >= 1}>
-                      {selectedCompetencyIds.includes(entry.id) ? "✓ Selezionata" : "+ Seleziona"}
-                    </button>
-                  </article>
-                ))}
-              </div>
+              {!creationCatalogFilter ? (
+                <div className="competency-empty-prompt">Nessuna competenza visualizzata. Seleziona un'area per consultare le alternative disponibili.</div>
+              ) : (
+                <>
+                  <div className="competency-results-heading"><span>{creationCatalogFilter}</span><small>{creationCatalog.length} alternative non native</small></div>
+                  <div className="competency-grid">
+                    {creationCatalog.map((entry) => (
+                      <article className={selectedCompetencyIds.includes(entry.id) ? "competency-card selected" : "competency-card"} key={entry.id}>
+                        <div className="competency-card-top"><span>{entry.area}</span><b>Alternativa · non nativa</b></div>
+                        <strong>{entry.name}</strong><p>{entry.description}</p>
+                        <button type="button" className="secondary-button" onClick={() => toggleInitialCompetency(entry.id)} disabled={!selectedCompetencyIds.includes(entry.id) && selectedCompetencyIds.length >= 1}>
+                          {selectedCompetencyIds.includes(entry.id) ? "✓ Scelta iniziale" : "Scegli come iniziale"}
+                        </button>
+                      </article>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
           </section>
-          <p className="step-validation-hint">{selectedCompetencyIds.length === 0 ? "Seleziona una competenza per continuare." : "Competenza iniziale selezionata. Le altre potranno essere sviluppate durante il gioco."}</p>
+          <p className="step-validation-hint">{selectedCompetencyIds.length === 0 ? "Seleziona una competenza dal catalogo per continuare." : "Scelta registrata: questa sarà la competenza posseduta dall’inizio, senza essere considerata innata."}</p>
           <button type="submit" className="primary-button" disabled={selectedCompetencyIds.length === 0}>Conferma competenza e crea la scheda <span aria-hidden="true">→</span></button>
         </form>
       )}
