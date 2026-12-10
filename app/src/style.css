@@ -191,3 +191,8 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none; }
 .catalog-filter{width:100%;margin:0 0 14px;padding:11px 12px;border:1px solid #38304e;border-radius:9px;background:#100f1b;color:#fff}
 .catalog-empty{color:#918ba3;font-size:11px}
 @media(max-width:640px){.competency-grid{grid-template-columns:1fr}}
+
+.creation-competencies{margin:26px 0 22px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.creation-competencies .section-heading h2{font-size:19px}
+.competency-card.selected{border-color:#67e8c2;box-shadow:inset 0 0 0 1px #67e8c233}
+.competency-card.selected .secondary-button{background:#194239;border-color:#397a68;color:#a8f0d8}
