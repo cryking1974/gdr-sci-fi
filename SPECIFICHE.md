@@ -1,0 +1,116 @@
+# GDR SCI-FI — Specifiche di progetto
+
+> Documento vivo delle decisioni concordate. Aggiornare questo file quando una scelta viene confermata o modificata.
+>
+> Stato: progettazione. **Non avviare ancora una partita né considerare implementate le funzionalità descritte.**
+
+## 1. Obiettivo
+
+Realizzare una piattaforma GDR grafica-testuale utilizzabile da smartphone e desktop. Il progetto comprenderà un motore riutilizzabile e avventure/contenuti separati. La prima avventura in progettazione è **Ombre sul Castello**.
+
+## 2. Piattaforme e distribuzione
+
+- Interfaccia responsive per smartphone, tablet e desktop.
+- Applicazione web installabile come PWA.
+- Modalità offline prevista.
+- La disponibilità offline dovrà comprendere almeno l'accesso ai contenuti già scaricati e ai salvataggi locali; le operazioni cloud verranno sincronizzate quando la connessione torna disponibile.
+
+### Stack proposto, da confermare
+
+- React
+- TypeScript
+- Vite
+- CSS responsive
+- PWA
+
+Questa è una proposta architetturale, non una decisione definitiva finché non viene approvata esplicitamente.
+
+## 3. Account e autenticazione
+
+- L'autenticazione è obbligatoria per giocare.
+- Metodi di accesso richiesti: **Apple** e **Google**.
+- Lo stesso profilo di gioco deve poter collegare entrambi i provider.
+- L'accesso tramite Apple o Google deve condurre allo stesso profilo quando i provider sono stati collegati.
+- Evitare la creazione involontaria di profili duplicati durante il collegamento.
+- Non consentire di scollegare un provider se ciò lascia il profilo senza un metodo di accesso funzionante.
+
+## 4. Profilo giocatore
+
+Ogni profilo deve prevedere:
+
+- Caricamento di una foto avatar.
+- Nome giocatore pubblico.
+- ID univoco generato automaticamente e non modificabile.
+- Impostazioni personali.
+
+## 5. Impostazioni
+
+Le impostazioni saranno organizzate in sei categorie:
+
+1. **Grafica:** tema, luminosità e dimensioni degli elementi.
+2. **Audio:** musica, effetti sonori e volume.
+3. **Lingua:** lingua dell'interfaccia e dei contenuti.
+4. **Accessibilità:** caratteri, contrasto e leggibilità.
+5. **Notifiche:** aggiornamenti, sincronizzazione e comunicazioni.
+6. **Privacy:** visibilità del profilo e gestione dei dati.
+
+Le preferenze dovranno essere associate all'account e sincronizzate tra dispositivi.
+
+## 6. Salvataggi e sincronizzazione
+
+- Salvataggi locali sul dispositivo.
+- Salvataggi cloud associati all'account.
+- Sincronizzazione tra smartphone e desktop.
+- Modalità offline.
+- Le modifiche effettuate offline dovranno essere messe in coda e sincronizzate al ritorno della connessione.
+- Definire in fase di progettazione una strategia esplicita per risolvere i conflitti tra salvataggi modificati su dispositivi diversi.
+- Non dare per scontata la sincronizzazione riuscita: mostrare lo stato e gli eventuali errori.
+
+## 7. Architettura funzionale proposta
+
+Separare il motore di gioco dall'interfaccia e dai contenuti delle singole avventure. Moduli inizialmente previsti:
+
+- **Engine:** stato della partita e regole.
+- **Narrative:** stanze, descrizioni e dialoghi.
+- **Inventory:** oggetti e combinazioni.
+- **Characters:** personaggi e relazioni.
+- **Exploration:** stanze, porte, mappe e percorsi.
+- **Save System:** persistenza locale e cloud.
+- **UI:** interfaccia responsive.
+- **Account/Profile:** autenticazione, profilo e preferenze.
+
+La struttura definitiva dei moduli sarà stabilita prima dell'implementazione.
+
+## 8. Prima avventura: Ombre sul Castello
+
+Decisioni già concordate:
+
+- **Dialoghi:** risposte a scelta multipla (scelta A).
+- **Porte:** alcune richiedono oggetti precisi; altre ammettono alternative rischiose (scelta C).
+- Non iniziare la partita durante la fase di progettazione.
+
+I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancora definiti restano da progettare.
+
+## 9. Metodo di lavoro
+
+- Procedere per incrementi piccoli e verificabili.
+- Tenere documentazione e codice versionati su GitHub.
+- Separare progettazione, implementazione e test.
+- Non segnare una funzione come completata finché non è stata implementata e verificata.
+- Aggiornare questo documento quando vengono approvate nuove decisioni.
+
+## 10. Stato attuale
+
+| Area | Stato |
+|---|---|
+| Obiettivo e piattaforme | Definiti |
+| Account Apple e Google | Requisito definito |
+| Collegamento provider allo stesso profilo | Definito |
+| Profilo giocatore | Definito |
+| Categorie impostazioni | Definite |
+| Salvataggi locali e cloud | Definiti |
+| Modalità offline | Definita |
+| Strategia conflitti di sincronizzazione | Da progettare |
+| Stack tecnologico | Proposto, da confermare |
+| Schermata principale | Da progettare |
+| Implementazione | Non iniziata |
