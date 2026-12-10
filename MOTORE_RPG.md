@@ -478,3 +478,40 @@ La gestione dei personaggi e la creazione seguono questo ordine, senza schermate
 ### Stato dell'interfaccia
 
 Il prototipo implementa archivio, distribuzione attributi, scelta obbligatoria di 1-2 competenze e scheda dossier. La scheda include un'anteprima strutturata di identità, attributi, competenze, equipaggiamento, progressione, relazioni e diario. Le sezioni non ancora supportate sono segnaposto espliciti. Il pannello scenari è una cornice visiva: catalogo, caricamento capitoli, licenze e acquisti restano da implementare. L'archivio locale supporta selezione/visualizzazione scheda, eliminazione, importazione ed esportazione JSON. Login e sincronizzazione cloud restano futuri.
+
+
+## 20. Navigazione tra archivio e scheda — decisione e implementazione
+
+- L'archivio locale è la schermata principale dell'applicazione.
+- L'azione di creazione è etichettata **"Crea nuovo personaggio"**, non "ADD".
+- Selezionando un personaggio dall'archivio si apre la sua scheda in una schermata dedicata; l'archivio non rimane contemporaneamente sotto la scheda.
+- Dalla scheda è disponibile il comando **"Torna all'archivio"**.
+- Non è previsto un comando "Logoff" perché il prototipo non ha ancora autenticazione o sessione utente. Il ritorno all'archivio è la navigazione corretta per questa fase.
+- Creazione e duplicazione aprono direttamente la scheda del personaggio risultante.
+- Eliminando l'unico personaggio attivo si ritorna all'archivio.
+
+## 21. Valenza attuale delle competenze nel prototipo
+
+Le competenze selezionate alla creazione hanno attualmente valore **descrittivo e di identità del personaggio**, non producono ancora effetti meccanici.
+
+Il prototipo registra:
+- identificativo stabile della competenza nel catalogo;
+- nome e descrizione;
+- attributo guida associato;
+- selezione iniziale del giocatore.
+
+Non sono ancora implementati:
+- livello numerico della competenza;
+- differenza meccanica tra competenza nativa e acquisita;
+- bonus alle prove o ai danni;
+- requisiti minimi per azioni;
+- avanzamento, addestramento e specializzazioni;
+- collegamento operativo a combattimento, esplorazione, dialoghi o uso dei dispositivi.
+
+Pertanto l'attributo guida è per ora un riferimento classificatorio e non genera automaticamente un bonus. Le competenze non devono essere presentate come se già modificassero le probabilità di successo.
+
+### Direzione di progettazione
+
+La competenza dovrà diventare una capacità effettivamente utilizzata dalle azioni di gioco: ogni azione pertinente potrà dichiarare se richiede una competenza, quale livello minimo serve e come la competenza interagisce con attributo, equipaggiamento e difficoltà. I valori e le formule sono ancora da progettare e approvare.
+
+Le competenze iniziali rappresentano il nucleo distintivo del personaggio. Le ulteriori competenze saranno ottenute attraverso la progressione, secondo regole ancora da definire.
