@@ -128,12 +128,14 @@ Ogni capitolo avrà una propria scheda con:
 
 - Il **primo capitolo** della piattaforma è gratuito.
 - **Tutti i capitoli successivi sono a pagamento**.
+- Il prezzo standard deciso per ogni capitolo a pagamento è **2,99 €**.
 - Non sono previsti capitoli premium gratuiti nel modello attuale.
-- Ogni capitolo a pagamento è acquistabile separatamente.
+- Ogni capitolo a pagamento è acquistabile separatamente, senza abbonamento obbligatorio.
+- Il prezzo standard è uguale per tutti i generi e capitoli, salvo una futura decisione esplicita che modifichi questa regola.
 - L'acquisto è associato all'account del giocatore, non al singolo dispositivo.
 - Il giocatore può riscaricare su dispositivi compatibili i capitoli già acquistati senza doverli ricomprare.
 - Dopo l'acquisto e il download, il capitolo può essere utilizzato offline; eventuali verifiche periodiche della licenza e i limiti imposti dal negozio/piattaforma dovranno essere definiti nella progettazione tecnica e commerciale.
-- Prezzi, valuta, imposte, rimborsi, provider di pagamento e regole specifiche degli store sono **da definire**.
+- Il prezzo mostrato all'utente, le imposte, i rimborsi, il provider di pagamento e le regole specifiche degli store dovranno essere definiti prima dell'implementazione commerciale.
 - La libreria deve distinguere chiaramente capitoli gratuiti, acquistati e non ancora acquistati.
 
 ### 8.4 Installazione e utilizzo
@@ -185,7 +187,8 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Generi delle avventure | Elenco iniziale definito e aperto |
 | Struttura del catalogo | Definita a livello funzionale |
 | Modello commerciale | Primo capitolo gratuito, tutti gli altri a pagamento |
-| Prezzi e sistema di pagamento | Da definire |
+| Prezzo standard dei capitoli premium | 2,99 € |
+| Prezzi e sistema di pagamento | Prezzo base definito, implementazione e aspetti fiscali/store da progettare |
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
 | Dettaglio grafico della schermata catalogo | Da progettare |
