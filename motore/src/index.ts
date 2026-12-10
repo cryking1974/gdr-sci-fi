@@ -1,11 +1,14 @@
 export {
   ATTRIBUTE_KEYS,
+  CHARACTER_CREATION_RULES,
   CharacterValidationError,
   addSkill,
   createCharacter,
+  createCharacterFromAllocation,
   deserializeCharacter,
   serializeCharacter,
-  updateAttribute
+  updateAttribute,
+  validateCharacterAllocation
 } from "./character.js";
 
 export type {
