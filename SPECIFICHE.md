@@ -470,3 +470,23 @@ La scelta conferma il modello misto: regola semplice per le interazioni ordinari
 - Le conversazioni possono essere interrotte; le conseguenze dell'interruzione dipendono dal contenuto e dallo stato della scena.
 
 La distinzione tra dialogo ordinario e azione dialogica speciale è confermata. I costi e gli esiti delle singole opzioni restano da definire nei contenuti.
+
+
+## 28. Ricerche ed esami durante l'esplorazione — decisione confermata
+
+Le ricerche ambientali sono articolate in tre livelli:
+
+1. **Osservazione:** gratuita; mostra gli elementi evidenti senza rivelare automaticamente segreti.
+2. **Esame:** costa normalmente un impulso; analizza un elemento specifico dell'ambiente.
+3. **Ricerca approfondita:** azione complessa con durata definita caso per caso; può richiedere più impulsi.
+
+### Requisiti e risultati
+
+- Alcuni risultati possono richiedere una competenza specifica, un livello minimo o uno strumento adeguato.
+- I requisiti dipendono dall'elemento esaminato e dal risultato che si intende ottenere.
+- Il Game Designer definisce quali informazioni, oggetti e segreti sono presenti e le condizioni per scoprirli.
+- Il motore gestisce i tentativi, i requisiti e le conseguenze senza inventare contenuti o risultati.
+- Le ricerche ripetute sulla stessa fonte non devono generare all'infinito oggetti o informazioni già ottenuti.
+- Il dettaglio delle formule, delle probabilità e dei costi resta da definire.
+
+La scelta conferma i tre livelli con requisiti contestuali di competenze e strumenti.
