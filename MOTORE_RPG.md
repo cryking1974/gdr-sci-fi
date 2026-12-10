@@ -440,17 +440,7 @@ Catalogo universale definitivo, attributi di riferimento, progressione, vantaggi
 
 ## 18. Suggerimenti delle competenze in base agli attributi — regola canonica
 
-Durante la creazione e nella scheda del personaggio, il prototipo propone in evidenza le competenze associate ai **due attributi con il punteggio più alto**. Le proposte durante la creazione si aggiornano mentre il giocatore distribuisce i punti.
-
-- Le competenze collegate all'attributo più alto vengono mostrate prima.
-- Seguono quelle collegate al secondo attributo più alto.
-- Se più attributi sono a pari punteggio con il secondo posto, vengono inclusi tutti.
-- Le competenze non suggerite restano disponibili nel catalogo completo e possono essere acquisite liberamente.
-- La scelta spetta sempre al giocatore: un attributo alto non concede automaticamente una competenza.
-- Selezionando una competenza, il motore associa automaticamente l'attributo di riferimento definito nel catalogo.
-- Una competenza già acquisita non può essere aggiunta una seconda volta dal catalogo.
-
-La regola determina esclusivamente l'ordine dei suggerimenti. Non assegna livelli, bonus, requisiti o vantaggi numerici. Il catalogo v0.1 è una base iniziale revisionabile, non una lista immutabile.
+**Regola superata dalle decisioni successive:** i suggerimenti non dipendono più dagli attributi. La proposta iniziale è un gruppo editoriale fisso tratto dal catalogo e viene mostrata prima del catalogo completo. Gli attributi non assegnano, ordinano o modificano le competenze.
 
 
 
@@ -462,7 +452,7 @@ La gestione dei personaggi e la creazione seguono questo ordine, senza schermate
 
 1. **Archivio personaggi:** elenco dei personaggi locali, comando ADD PERSONAGGIO, accesso/visualizzazione della scheda, eliminazione e importazione. L'importazione e l'archivio cloud collegati al login saranno ampliati in futuro.
 2. **Attribuzione caratteristiche:** tutti e sei gli attributi partono dal valore minimo 6. Il giocatore distribuisce i punti disponibili. Il comando OK per confermare le caratteristiche compare soltanto quando il budget è stato distribuito interamente. Non è possibile passare alle competenze prima della conferma.
-3. **Scelta competenze:** dopo la conferma degli attributi, vengono mostrate le competenze suggerite in base agli attributi migliori e il catalogo completo. Alla creazione il giocatore deve scegliere almeno una e non più di due competenze.
+3. **Scelta competenze:** dopo la conferma degli attributi, vengono mostrate le competenze suggerite in base agli attributi migliori e il catalogo completo. Alla creazione il giocatore deve scegliere esattamente una competenza.
 4. **Scheda personaggio:** dopo la conferma delle competenze viene creato e salvato il personaggio; la scheda dossier diventa la schermata di consultazione e gestione.
 5. **Scelta scenario:** dalla scheda il giocatore passa al catalogo delle avventure. Il primo capitolo è previsto gratuito; gli altri capitoli sono previsti acquistabili singolarmente. La selezione, i pacchetti narrativi e gli acquisti non sono ancora implementati.
 
@@ -471,7 +461,8 @@ La gestione dei personaggi e la creazione seguono questo ordine, senza schermate
 - La scheda non viene mostrata come schermata introduttiva prima della creazione: viene visualizzata dopo il completamento dei passaggi.
 - Dalla selezione delle competenze è possibile tornare alle caratteristiche senza perdere i valori distribuiti.
 - La selezione delle competenze non è automatica: i suggerimenti assistono il giocatore, che mantiene la scelta.
-- Alla creazione il limite è di una o due competenze. Le competenze successive si sviluppano tramite progressione e passaggi di livello; non si offre acquisizione illimitata dalla scheda.
+- Alla creazione si sceglie esattamente una competenza. Le competenze successive si sviluppano tramite progressione e passaggi di livello; non si offre acquisizione illimitata dalla scheda.
+- La competenza scelta alla creazione è una competenza iniziale, non nativa. La distinzione nativa/acquisita precedentemente ipotizzata è da rivedere e non va applicata automaticamente.
 - Il personaggio viene aggiunto all'archivio solo al completamento della selezione delle competenze.
 - Se il giocatore chiude la creazione prima della conferma finale, il personaggio non viene aggiunto all'archivio.
 
@@ -515,3 +506,18 @@ Pertanto l'attributo guida è per ora un riferimento classificatorio e non gener
 La competenza dovrà diventare una capacità effettivamente utilizzata dalle azioni di gioco: ogni azione pertinente potrà dichiarare se richiede una competenza, quale livello minimo serve e come la competenza interagisce con attributo, equipaggiamento e difficoltà. I valori e le formule sono ancora da progettare e approvare.
 
 Le competenze iniziali rappresentano il nucleo distintivo del personaggio. Le ulteriori competenze saranno ottenute attraverso la progressione, secondo regole ancora da definire.
+
+
+## 22. Revisione competenze iniziali — decisioni più recenti
+
+Le decisioni di questa sezione prevalgono sulle formulazioni precedenti in caso di conflitto.
+
+- Alla creazione si sceglie **una sola competenza**.
+- La schermata competenze mostra in alto una **proposta iniziale fissa**, indipendente dai valori degli attributi, seguita dal catalogo completo.
+- Il giocatore può scegliere la proposta oppure esplorare il catalogo.
+- Le competenze non sono collegate agli attributi: non hanno un attributo guida obbligatorio e gli attributi non determinano suggerimenti, bonus o modificatori sulle competenze.
+- La competenza scelta in creazione è classificata come **iniziale**, non nativa. Il termine indica soltanto che è presente dall'inizio della partita; non implica un vantaggio speciale.
+- Le competenze acquisite successivamente saranno registrate come acquisite. La distinzione meccanica tra competenza iniziale e acquisita non è ancora definita e non va inventata.
+- Il flusso di creazione è composto da schermate separate: archivio, distribuzione attributi, scelta competenza, scheda personaggio.
+
+Il vecchio campo governingAttribute, presente in alcuni salvataggi, è mantenuto solo per compatibilità con i dati legacy e non ha più significato meccanico nel nuovo modello.
