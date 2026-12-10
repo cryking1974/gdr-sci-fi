@@ -314,3 +314,6 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none; }
 .scenario-disclaimer{margin:11px 0 0;color:#728ba4;font-size:8px;line-height:1.5}
 @media(max-width:850px){.dossier-grid{grid-template-columns:1fr 1fr}.dossier-center{grid-column:1/-1;grid-row:1}.dossier-portrait{min-height:260px}.dossier-left{grid-column:1}.dossier-right{grid-column:2}}
 @media(max-width:560px){.dossier{padding:12px}.dossier-grid{grid-template-columns:1fr}.dossier-center,.dossier-left,.dossier-right{grid-column:1}.dossier-center{grid-row:1}.dossier-portrait{min-height:235px}.scenario-options{grid-template-columns:1fr}.dossier-topline h2{font-size:18px}.dossier-version{font-size:7px}}
+
+.return-archive-button{border-color:#4b6a8a;background:rgba(15,35,55,.8);color:#c6e8ff;padding:9px 14px;border-radius:8px;font-size:11px;font-weight:700}
+.return-archive-button:hover{border-color:var(--cyan);color:#fff}
