@@ -20,7 +20,7 @@ I seguenti sistemi sono stati indicati esplicitamente come parte fondamentale de
 - La scheda deve rappresentare le caratteristiche e lo stato del personaggio.
 - Deve essere collegata agli altri sistemi: equipaggiamento, armi, oggetti, combattimento e progressione.
 
-**Da definire:** attributi e statistiche, risorse, condizioni, abilità, layout della scheda e modalità di modifica.
+**Modello approvato:** sistema ibrido composto da attributi numerici, abilità e competenze.\n\n**Ancora da definire:** quali attributi saranno presenti, come saranno calcolati e utilizzati, quali abilità e competenze esisteranno, come si svilupperanno, quali risorse e condizioni saranno tracciate, e come sarà organizzata e modificata la scheda.
 
 ### 2.2 Armature, abiti ed equipaggiamento
 
@@ -111,7 +111,7 @@ Di conseguenza, la progettazione del motore RPG dovrà chiarire quali sistemi so
 
 Le seguenti aree richiedono una progettazione condivisa prima di poter essere considerate specifiche definitive:
 
-1. Modello del personaggio: attributi, statistiche, risorse, condizioni e abilità.
+1. Dettaglio del modello ibrido del personaggio: elenco degli attributi numerici, abilità, competenze, risorse, condizioni e relative regole.
 2. Struttura e funzionamento della scheda personaggio.
 3. Slot, categorie e regole dell'equipaggiamento.
 4. Tipi di armi e relative regole.
@@ -131,7 +131,7 @@ Le seguenti aree richiedono una progettazione condivisa prima di poter essere co
 
 | Elemento | Stato | Nota |
 |---|---|---|
-| Presenza di una scheda personaggio interattiva | Confermato | Dettagli da progettare |
+| Presenza di una scheda personaggio interattiva | Confermato | Modello ibrido approvato; dettagli da progettare |\n| Modello del personaggio ibrido (attributi numerici + abilità + competenze) | Confermato | Elenchi e regole da definire |
 | Armature e abiti | Confermato | Regole e slot da progettare |
 | Armi | Confermato | Categorie e statistiche da progettare |
 | Oggetti | Confermato | Funzioni e regole da progettare |
