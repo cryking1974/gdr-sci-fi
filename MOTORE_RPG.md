@@ -131,7 +131,7 @@ Le seguenti aree richiedono una progettazione condivisa prima di poter essere co
 
 | Elemento | Stato | Nota |
 |---|---|---|
-| Presenza di una scheda personaggio interattiva | Confermato | Modello ibrido approvato; dettagli da progettare |\n| Modello del personaggio ibrido (attributi numerici + abilità + competenze) | Confermato | Elenchi e regole da definire |
+| Presenza di una scheda personaggio interattiva | Confermato | Modello ibrido approvato; dettagli da progettare |\n| Modello del personaggio ibrido (attributi numerici + abilità + competenze) | Confermato | Struttura generale approvata |\n| Sei attributi di base condivisi tra i generi | Confermato | Forza, Destrezza, Costituzione, Intelligenza, Saggezza, Carisma; valori e regole da definire |\n| Abilità e competenze specifiche del genere/ambientazione | Confermato | Esempi forniti; cataloghi e classificazione da definire |
 | Armature e abiti | Confermato | Regole e slot da progettare |
 | Armi | Confermato | Categorie e statistiche da progettare |
 | Oggetti | Confermato | Funzioni e regole da progettare |
