@@ -183,6 +183,19 @@ Il portale pubblico e l'applicazione di gioco dovranno condividere lo stesso sis
 
 La struttura grafica e le tecnologie del portale restano da progettare. Le sezioni elencate sono requisiti funzionali approvati, non funzionalità già implementate.
 
+### 8.7 Identità grafica del portale
+
+È stato scelto lo stile **C — Multiverso** per il portale pubblico GDR SCI-FI.
+
+Principi visivi approvati:
+- Base grafica scura e contemporanea.
+- Colori e accenti distintivi per rappresentare i diversi generi e universi narrativi.
+- Immaginario visivo basato sulla varietà dei mondi e sul loro collegamento attraverso un unico portale.
+- Identità coerente tra homepage, catalogo, schede delle avventure e sezioni informative.
+- La grafica dovrà mantenere leggibilità e accessibilità su smartphone e desktop.
+
+La palette precisa, la tipografia, il logo e i dettagli dei componenti restano da definire. Questa scelta riguarda la direzione artistica, non costituisce ancora un'interfaccia implementata.
+
 ## 9. Prima avventura: Ombre sul Castello
 
 Decisioni già concordate:
@@ -222,4 +235,4 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
 | Portale pubblico e sezioni informative | Definiti a livello funzionale |\n| Accesso dalla homepage e aree riservate | Definiti a livello funzionale |\n| Dettaglio grafico della schermata catalogo | Da progettare |
-| Struttura grafica e tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
+| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
