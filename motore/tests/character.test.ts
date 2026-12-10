@@ -29,12 +29,13 @@ describe("modello del personaggio", () => {
     const character = createCharacterFromAllocation({
       id: "hero-1",
       name: "Personaggio di prova",
-      attributes: baseAttributes
+      attributes: baseAttributes,
+      skills: [{ id: "skill-1", name: "Percezione", kind: "competency", governingAttribute: "saggezza" }]
     });
 
     expect(Object.keys(character.attributes)).toHaveLength(6);
     expect(Object.values(character.attributes).reduce((sum, value) => sum + value, 0)).toBe(72);
-    expect(character.skills).toEqual([]);
+    expect(character.skills).toHaveLength(1);
   });
 
   it("richiede da una a due competenze iniziali", () => {
