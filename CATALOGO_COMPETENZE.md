@@ -19,74 +19,74 @@ Le aree sono raggruppamenti editoriali e di interfaccia. Non sono attributi, liv
 
 ## 2. Prima proposta di aree e competenze
 
-Gli attributi indicati sono il riferimento principale suggerito per ciascuna competenza. Non costituiscono ancora una regola di calcolo. Le specializzazioni riportate sono esempi per illustrare l'adattamento, non elenchi definitivi.
+Le competenze non sono associate agli attributi. Le specializzazioni riportate sono esempi per illustrare l'adattamento, non elenchi definitivi.
 
 ### 2.1 Combattimento
 
-| ID proposto | Competenza universale | Attributo di riferimento proposto | Esempi di specializzazione |
+| ID proposto | Competenza universale | Esempi di specializzazione |
 |---|---|---|---|
-| `combat.melee` | Combattimento corpo a corpo | Forza | Lame, armi contundenti, lotta |
-| `combat.ranged` | Combattimento a distanza | Destrezza | Archi, armi da fuoco, armi energetiche |
+| `combat.melee` | Combattimento corpo a corpo | Lame, armi contundenti, lotta |
+| `combat.ranged` | Combattimento a distanza | Archi, armi da fuoco, armi energetiche |
 
 La competenza non concede automaticamente armi o equipaggiamento. Le singole azioni di combattimento, le manovre e i requisiti saranno definiti separatamente.
 
 ### 2.2 Movimento e agilità
 
-| ID proposto | Competenza universale | Attributo di riferimento proposto | Esempi di specializzazione |
+| ID proposto | Competenza universale | Esempi di specializzazione |
 |---|---|---|---|
-| `movement.athletics` | Atletica | Forza | Arrampicata, salto, nuoto |
-| `movement.stealth` | Furtività | Destrezza | Nascondersi, movimento silenzioso, mimetizzazione |
-| `movement.manual-dexterity` | Destrezza manuale | Destrezza | Borseggio, giochi di prestigio, manipolazione fine |
+| `movement.athletics` | Atletica | Arrampicata, salto, nuoto |
+| `movement.stealth` | Furtività | Nascondersi, movimento silenzioso, mimetizzazione |
+| `movement.manual-dexterity` | Destrezza manuale | Borseggio, giochi di prestigio, manipolazione fine |
 
 ### 2.3 Percezione e investigazione
 
-| ID proposto | Competenza universale | Attributo di riferimento proposto | Esempi di specializzazione |
+| ID proposto | Competenza universale | Esempi di specializzazione |
 |---|---|---|---|
-| `insight.perception` | Percezione | Saggezza | Vista, udito, ricerca di dettagli sensoriali |
-| `insight.investigation` | Investigazione | Intelligenza | Analisi di scene, ricerca di indizi, ricostruzione |
-| `insight.intuition` | Intuito | Saggezza | Valutare intenzioni, cogliere incongruenze, leggere situazioni |
+| `insight.perception` | Percezione | Vista, udito, ricerca di dettagli sensoriali |
+| `insight.investigation` | Investigazione | Analisi di scene, ricerca di indizi, ricostruzione |
+| `insight.intuition` | Intuito | Valutare intenzioni, cogliere incongruenze, leggere situazioni |
 
 Percezione riguarda ciò che viene notato attraverso i sensi; investigazione riguarda l'analisi metodica di informazioni e indizi; intuito riguarda valutazioni immediate e non necessariamente dimostrabili. La distinzione dovrà essere mantenuta nei contenuti per evitare sovrapposizioni.
 
 ### 2.4 Esplorazione e sopravvivenza
 
-| ID proposto | Competenza universale | Attributo di riferimento proposto | Esempi di specializzazione |
+| ID proposto | Competenza universale | Esempi di specializzazione |
 |---|---|---|---|
-| `exploration.navigation` | Orientamento | Saggezza | Navigazione terrestre, marittima, spaziale |
-| `exploration.survival` | Sopravvivenza | Saggezza | Sopravvivenza in natura, ambienti estremi, ambienti ostili |
-| `exploration.tracking` | Tracciamento | Saggezza | Tracce animali, piste umane, individuazione di passaggi |
+| `exploration.navigation` | Orientamento | Navigazione terrestre, marittima, spaziale |
+| `exploration.survival` | Sopravvivenza | Sopravvivenza in natura, ambienti estremi, ambienti ostili |
+| `exploration.tracking` | Tracciamento | Tracce animali, piste umane, individuazione di passaggi |
 
 ### 2.5 Relazioni e interazione sociale
 
-| ID proposto | Competenza universale | Attributo di riferimento proposto | Esempi di specializzazione |
+| ID proposto | Competenza universale | Esempi di specializzazione |
 |---|---|---|---|
-| `social.persuasion` | Persuasione | Carisma | Negoziazione, diplomazia, comando persuasivo |
-| `social.deception` | Inganno | Carisma | Menzogna, travestimento sociale, dissimulazione |
-| `social.intimidation` | Intimidazione | Carisma | Minaccia, pressione, presenza intimidatoria |
-| `social.empathy` | Empatia | Saggezza | Comprensione emotiva, ascolto, lettura delle reazioni |
+| `social.persuasion` | Persuasione | Negoziazione, diplomazia, comando persuasivo |
+| `social.deception` | Inganno | Menzogna, travestimento sociale, dissimulazione |
+| `social.intimidation` | Intimidazione | Minaccia, pressione, presenza intimidatoria |
+| `social.empathy` | Empatia | Comprensione emotiva, ascolto, lettura delle reazioni |
 
 ### 2.6 Conoscenza e medicina
 
-| ID proposto | Competenza universale | Attributo di riferimento proposto | Esempi di specializzazione |
+| ID proposto | Competenza universale | Esempi di specializzazione |
 |---|---|---|---|
-| `knowledge.general` | Conoscenze | Intelligenza | Storia, scienze, cultura, tecnologia, occulto |
-| `knowledge.medicine` | Medicina | Intelligenza | Primo soccorso, diagnosi, chirurgia, medicina aliena |
-| `knowledge.research` | Ricerca e analisi | Intelligenza | Analisi documentale, laboratorio, decifrazione |
+| `knowledge.general` | Conoscenze | Storia, scienze, cultura, tecnologia, occulto |
+| `knowledge.medicine` | Medicina | Primo soccorso, diagnosi, chirurgia, medicina aliena |
+| `knowledge.research` | Ricerca e analisi | Analisi documentale, laboratorio, decifrazione |
 
 ### 2.7 Tecnica e dispositivi
 
-| ID proposto | Competenza universale | Attributo di riferimento proposto | Esempi di specializzazione |
+| ID proposto | Competenza universale | Esempi di specializzazione |
 |---|---|---|---|
-| `technical.repair` | Riparazione | Intelligenza | Meccanica, elettronica, sistemi energetici |
-| `technical.lockpicking` | Scassinare | Destrezza | Serrature meccaniche, serrature di precisione, sistemi di chiusura |
-| `technical.operation` | Uso di dispositivi | Intelligenza | Strumenti scientifici, terminali, apparati di comunicazione |
-| `technical.piloting` | Conduzione e pilotaggio | Destrezza | Cavalcature, veicoli terrestri, imbarcazioni, velivoli, astronavi |
+| `technical.repair` | Riparazione | Meccanica, elettronica, sistemi energetici |
+| `technical.lockpicking` | Scassinare | Serrature meccaniche, serrature di precisione, sistemi di chiusura |
+| `technical.operation` | Uso di dispositivi | Strumenti scientifici, terminali, apparati di comunicazione |
+| `technical.piloting` | Conduzione e pilotaggio | Cavalcature, veicoli terrestri, imbarcazioni, velivoli, astronavi |
 
 ### 2.8 Costruzione e produzione
 
-| ID proposto | Competenza universale | Attributo di riferimento proposto | Esempi di specializzazione |
+| ID proposto | Competenza universale | Esempi di specializzazione |
 |---|---|---|---|
-| `craft.crafting` | Artigianato | Intelligenza | Falegnameria, metallurgia, sartoria, costruzione di oggetti |
+| `craft.crafting` | Artigianato | Falegnameria, metallurgia, sartoria, costruzione di oggetti |
 
 ## 3. Riepilogo quantitativo della proposta
 
@@ -94,7 +94,7 @@ La proposta contiene:
 
 - 8 aree editoriali;
 - 23 competenze universali;
-- 6 attributi di riferimento già presenti nel modello del personaggio.
+- nessuna associazione strutturale con gli attributi del personaggio.
 
 Questi numeri descrivono questa bozza e non sono limiti strutturali del motore.
 
@@ -126,14 +126,19 @@ Prima di congelare il catalogo occorre verificare con il Game Designer:
 2. Se le 23 competenze coprono le azioni ricorrenti senza creare doppioni.
 3. Se manca una capacità universale importante.
 4. Se alcune competenze devono essere unite o separate.
-5. Se gli attributi di riferimento proposti sono coerenti.
+5. Se il catalogo copre le capacità necessarie senza legarle agli attributi.
 6. Se una competenza deve essere universale o appartenere soltanto a una specifica ambientazione.
 
 ## 6. Stato
 
 - La struttura a nucleo universale e specializzazioni per ambientazione è una decisione confermata.
 - Il catalogo v0.1 è adottato come base iniziale del prototipo, senza congelarne la composizione.
-- Il motore usa le voci per suggerire competenze in base ai due attributi più alti; tutte le voci restano selezionabili.
+- Il prototipo mostra una proposta editoriale fissa prima del catalogo completo; la proposta non dipende dagli attributi.
 - Nessuna delle 23 competenze, dei relativi attributi o delle specializzazioni esemplificative è ancora approvata singolarmente.
 - Nessun livello, costo, bonus, formula o requisito è definito qui.
 - Le 22 voci e le associazioni agli attributi restano revisionabili dal Game Designer.
+
+
+## 7. Revisione della selezione iniziale
+
+Nel prototipo il giocatore sceglie una sola competenza iniziale. La proposta mostrata in cima alla schermata è una selezione editoriale fissa di voci del catalogo, non una raccomandazione calcolata sui punteggi degli attributi. La scelta non attribuisce la qualifica di competenza nativa.
