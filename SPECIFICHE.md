@@ -183,6 +183,16 @@ Il portale pubblico e l'applicazione di gioco dovranno condividere lo stesso sis
 
 La struttura grafica e le tecnologie del portale restano da progettare. Le sezioni elencate sono requisiti funzionali approvati, non funzionalità già implementate.
 
+### 8.11 Prime varianti operative del marchio
+
+Sono state create e caricate nel repository le prime tre varianti vettoriali SVG del marchio, nella cartella `assets/brand/`:
+
+- `logo-principale.svg`: composizione principale con portale multiverso e nome GDR SCI-FI.
+- `logo-orizzontale.svg`: versione compatta orizzontale per intestazioni e spazi ridotti.
+- `icona-app.svg`: simbolo quadrato semplificato per l'icona dell'applicazione.
+
+Questi file sono asset reali versionati nel repository e possono essere visualizzati e riutilizzati. Sono prime versioni vettoriali operative, da sottoporre a revisione grafica e test di leggibilità prima dell'uso definitivo in produzione. Il concept illustrato completo resta un riferimento artistico distinto dalle varianti SVG semplificate.
+
 ### 8.10 Primo concept visivo del logo
 
 È stato generato un primo concept visivo del marchio GDR SCI-FI sulla base della direzione approvata.
@@ -275,4 +285,4 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
 | Portale pubblico e sezioni informative | Definiti a livello funzionale |\n| Accesso dalla homepage e aree riservate | Definiti a livello funzionale |\n| Dettaglio grafico della schermata catalogo | Da progettare |
-| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato; dettagli da progettare |\n| Primo concept visivo del logo | Generato come riferimento creativo; varianti e integrazione da completare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
+| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato; dettagli da progettare |\n| Primo concept visivo del logo | Generato come riferimento creativo |\n| Varianti operative del marchio | Tre SVG caricati in assets/brand; revisione e integrazione da completare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
