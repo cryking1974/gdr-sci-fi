@@ -419,7 +419,7 @@ La progettazione del catalogo e delle regole delle competenze è registrata nel 
 
 - Il sistema adotta un **nucleo universale di competenze con specializzazioni per ambientazione**.
 - Le competenze possono essere ottenute alla creazione del personaggio oppure acquisite durante il gioco.
-- Le competenze native, ottenute in creazione, devono essere più potenti delle corrispondenti competenze acquisite.
+- La competenza scelta in creazione è iniziale, ma non nativa. Non è stato deciso alcun vantaggio meccanico legato alla provenienza.
 - Ogni competenza possiede un livello numerico.
 - Le fasce descrittive associate ai livelli hanno funzione esclusivamente scenica e non producono modificatori.
 - Alcune azioni richiedono il possesso di una competenza e un livello minimo. Requisiti ed effetti sono definiti per singola azione.
@@ -434,7 +434,7 @@ Le voci già presenti nei salvataggi dovranno essere conservate durante la futur
 
 ### Aspetti ancora da progettare
 
-Catalogo universale definitivo, attributi di riferimento, progressione, vantaggio tecnico delle competenze native, specializzazioni, requisiti delle azioni, formule di prova e bilanciamento restano da definire. Gli esempi e i numeri riportati in `COMPETENZE.md` non costituiscono regole approvate.
+Catalogo universale definitivo, progressione, eventuali differenze tra competenze iniziali e acquisite, specializzazioni, requisiti delle azioni, formule di prova e bilanciamento restano da definire. Gli esempi e i numeri riportati in `COMPETENZE.md` non costituiscono regole approvate.
 
 
 
@@ -493,17 +493,17 @@ Il prototipo registra:
 
 Non sono ancora implementati:
 - livello numerico della competenza;
-- differenza meccanica tra competenza nativa e acquisita;
+- eventuali differenze meccaniche tra competenza iniziale e acquisita;
 - bonus alle prove o ai danni;
 - requisiti minimi per azioni;
 - avanzamento, addestramento e specializzazioni;
 - collegamento operativo a combattimento, esplorazione, dialoghi o uso dei dispositivi.
 
-Pertanto l'attributo guida è per ora un riferimento classificatorio e non genera automaticamente un bonus. Le competenze non devono essere presentate come se già modificassero le probabilità di successo.
+Le competenze non sono collegate agli attributi. Non hanno un attributo guida e non ricevono bonus automatici. Non devono essere presentate come se già modificassero le probabilità di successo.
 
 ### Direzione di progettazione
 
-La competenza dovrà diventare una capacità effettivamente utilizzata dalle azioni di gioco: ogni azione pertinente potrà dichiarare se richiede una competenza, quale livello minimo serve e come la competenza interagisce con attributo, equipaggiamento e difficoltà. I valori e le formule sono ancora da progettare e approvare.
+La competenza dovrà diventare una capacità effettivamente utilizzata dalle azioni di gioco: ogni azione pertinente potrà dichiarare se richiede una competenza, quale livello minimo serve e come la competenza interagisce con azione, equipaggiamento e difficoltà. I valori e le formule sono ancora da progettare e approvare.
 
 Le competenze iniziali rappresentano il nucleo distintivo del personaggio. Le ulteriori competenze saranno ottenute attraverso la progressione, secondo regole ancora da definire.
 
