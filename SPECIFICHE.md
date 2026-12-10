@@ -58,6 +58,37 @@ Le impostazioni saranno organizzate in sei categorie:
 
 Le preferenze dovranno essere associate all'account e sincronizzate tra dispositivi.
 
+### 5.1 Gestione multilingua e traduzione AI
+
+È approvato il principio di usare un sistema di intelligenza artificiale come traduttore predefinito per i contenuti narrativi che non dispongono ancora di una traduzione ufficiale. La traduzione AI non sostituisce né cancella il testo originale.
+
+**Rilevamento e preferenze linguistiche**
+- Al primo accesso, il sistema rileva le lingue preferite dichiarate dal browser o dal dispositivo e seleziona la prima lingua supportata disponibile.
+- La lingua scelta manualmente dal giocatore ha sempre la precedenza sul rilevamento automatico.
+- La preferenza linguistica viene salvata nel profilo e sincronizzata tra dispositivi.
+- La lingua dell'interfaccia e quella dei contenuti narrativi sono preferenze distinte: il giocatore può, ad esempio, usare i menu in italiano e leggere un capitolo in inglese.
+- La posizione geografica o l'indirizzo IP non devono determinare automaticamente la lingua.
+
+**Traduzione dei capitoli**
+- Ogni capitolo conserva una versione originale identificata dalla relativa lingua.
+- Quando manca una traduzione nella lingua richiesta, il sistema può richiedere una traduzione AI e conservarla come versione localizzata del capitolo.
+- La traduzione viene generata e salvata una volta per versione del contenuto, non a ogni apertura o visualizzazione; le versioni già generate possono essere riutilizzate e incluse nei download offline.
+- Ogni capitolo dichiara le lingue disponibili e lo stato della relativa traduzione.
+- Il giocatore deve poter consultare la lingua originale, anche quando è disponibile una traduzione.
+
+**Coerenza e controlli**
+- Ogni capitolo deve avere un glossario coerente per nomi propri, luoghi, personaggi, oggetti, abilità e termini ricorrenti.
+- La traduzione deve preservare struttura, scelte, identificativi, variabili, condizioni, segnaposto e riferimenti tecnici. Questi elementi non devono essere tradotti o alterati.
+- I controlli automatici devono verificare completezza e coerenza dei riferimenti narrativi e di gioco, con attenzione particolare a enigmi, indizi, oggetti, porte e conseguenze delle scelte.
+- I controlli automatici riducono il rischio di errori ma non garantiscono una traduzione perfetta. I contenuti sensibili per la giocabilità devono poter essere sottoposti a revisione umana prima della pubblicazione.
+
+**Stato delle traduzioni**
+- **Ufficiale:** traduzione revisionata e approvata.
+- **AI verificata:** traduzione generata dall'AI e passata attraverso i controlli automatici previsti; non equivale a una revisione umana.
+- **Non disponibile:** traduzione non ancora pronta; resta accessibile la lingua originale.
+
+Il fornitore e il modello AI, i costi, le politiche di trattamento dei testi, i limiti di utilizzo, la gestione degli errori e il flusso di revisione editoriale saranno definiti nella progettazione tecnica. Questa decisione definisce il comportamento desiderato, non indica che il sistema di traduzione sia già implementato.
+
 ## 6. Salvataggi e sincronizzazione
 
 - Salvataggi locali sul dispositivo.
@@ -290,7 +321,7 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Account Apple e Google | Requisito definito |
 | Collegamento provider allo stesso profilo | Definito |
 | Profilo giocatore | Definito |
-| Categorie impostazioni | Definite |
+| Categorie impostazioni | Definite |\n| Rilevamento lingua e preferenze separate per interfaccia/contenuti | Definiti a livello funzionale |\n| Traduzione AI dei capitoli, glossario e controlli di coerenza | Decisi a livello funzionale; implementazione da progettare |
 | Salvataggi locali e cloud | Definiti |
 | Modalità offline | Definita |
 | Motore indipendente dai capitoli | Definito come principio architetturale |
