@@ -201,3 +201,10 @@ Questa proposta rende concreto il modello e costituisce la base per la revisione
 - Le competenze già presenti non vengono proposte nuovamente.
 
 La regola è approvata per il prototipo. Non introduce livelli, bonus o formule di prova. Il catalogo resta una base v0.1 aperta a revisioni e ampliamenti.
+
+
+## 16. Limite delle competenze iniziali — decisione confermata
+
+Alla creazione il personaggio sceglie **almeno una e al massimo due competenze** dal catalogo controllato. La selezione è volontaria: i suggerimenti basati sugli attributi non assegnano competenze automaticamente.
+
+Le altre competenze non possono essere aggiunte liberamente dalla scheda dopo la creazione. Saranno sviluppate attraverso le regole di progressione e i passaggi di livello, ancora da progettare. Il motore applica il limite di 1-2 competenze nella funzione di creazione iniziale; le vecchie schede importate e i personaggi esistenti non vengono cancellati.
