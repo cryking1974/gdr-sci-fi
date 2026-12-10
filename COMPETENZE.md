@@ -34,23 +34,23 @@ Le aree e le competenze costituiscono il nucleo comune. Le specializzazioni sono
 
 L'esempio descrive la struttura, non un catalogo approvato né regole di combattimento definitive.
 
-## 3. Competenze native e acquisite
+## 3. Competenze iniziali e competenze acquisite
 
-Una competenza può essere ottenuta in due modi:
+La competenza scelta durante la creazione è **iniziale, ma non nativa**. "Iniziale" indica soltanto che il personaggio la possiede dall'inizio della partita. Non implica talento innato, superiorità o bonus speciale.
 
-- **Nativa:** deriva dalla creazione del personaggio. A parità di condizioni deve essere più potente della corrispondente competenza acquisita.
-- **Acquisita:** viene ottenuta durante il gioco, per esempio tramite esperienza o addestramento. Deve rimanere meno potente della corrispondente competenza nativa.
+Le competenze potranno essere acquisite anche durante il gioco, attraverso meccanismi di progressione ancora da progettare.
 
-L'origine della competenza è quindi un dato persistente del personaggio e non una semplice etichetta descrittiva.
+### Decisione aggiornata
 
-### Decisione confermata
-
-La competenza nativa deve avere un vantaggio effettivo rispetto a quella acquisita, anche quando il livello numerico visualizzato è uguale.
+La precedente ipotesi secondo cui le competenze native dovessero essere più potenti di quelle acquisite è sospesa e non va implementata. Non consideriamo la competenza iniziale come una categoria nativa.
 
 ### Da definire
 
-Non è ancora deciso come rappresentare tecnicamente tale vantaggio. Restano aperte le alternative tra progressioni differenti, bonus di efficacia o altro modello. Non sono approvati moltiplicatori, bonus fissi, tetti o formule.
+- Come si acquisiscono nuove competenze durante il gioco.
+- Se esistano differenze meccaniche tra competenze possedute dall'inizio e competenze apprese successivamente.
+- Come vengono gestiti livelli, addestramento e progressione.
 
+Nessun bonus o vantaggio è attualmente associato alla provenienza iniziale.
 ## 4. Livello numerico e fascia descrittiva
 
 Ogni competenza possiede un **livello numerico**, utilizzato dalle regole per verificare requisiti e determinare gli effetti.
@@ -81,21 +81,16 @@ Questi esempi chiariscono che livello della competenza, soglia dell'azione ed ef
 
 Non tutte le azioni richiedono necessariamente una specializzazione. Alcune azioni possono pretendere una competenza e un determinato grado/livello. Il requisito è definito per singola azione.
 
-## 6. Attributi
+## 6. Indipendenza dagli attributi
 
-Le competenze restano collegate al modello dei sei attributi universali già approvati:
+Le competenze sono **indipendenti dai sei attributi** del personaggio.
 
-- Forza
-- Destrezza
-- Costituzione
-- Intelligenza
-- Saggezza
-- Carisma
+- Nessuna competenza possiede un attributo guida obbligatorio.
+- I valori di Forza, Destrezza, Costituzione, Intelligenza, Saggezza e Carisma non determinano quali competenze vengono proposte.
+- Gli attributi non assegnano bonus automatici alle competenze.
+- Le competenze non vengono ordinate o filtrate in base ai valori degli attributi.
 
-Ogni competenza potrà indicare un attributo principale di riferimento. Le associazioni proposte in precedenza sono esempi e non un elenco definitivo.
-
-È ancora da definire se e come una singola azione possa usare un attributo differente da quello normalmente associato alla competenza, nonché le formule di risoluzione delle prove.
-
+L'eventuale interazione tra attributi e risoluzione di una specifica azione potrà essere progettata in futuro, ma non costituisce un legame permanente tra competenza e attributo e richiederà una decisione esplicita.
 ## 7. Separazione tra competenza, specializzazione, azione ed equipaggiamento
 
 - La **competenza** rappresenta una capacità del personaggio.
@@ -115,7 +110,7 @@ Si applica la decisione già registrata nel documento del motore sulla compatibi
 - adattata;
 - non disponibile.
 
-Un adattamento non deve cancellare o sovrascrivere la definizione originale, l'origine nativa/acquisita o i progressi permanenti. Una specializzazione appresa in un mondo non conferisce automaticamente una specializzazione diversa in un altro.
+Un adattamento non deve cancellare o sovrascrivere la definizione originale, la provenienza iniziale/acquisita o i progressi permanenti. Una specializzazione appresa in un mondo non conferisce automaticamente una specializzazione diversa in un altro.
 
 ## 9. Catalogo controllato e strumenti editoriali
 
@@ -129,13 +124,13 @@ Il futuro modello dovrà poter rappresentare almeno:
 
 - identificativo stabile della competenza;
 - identificativo e definizione della competenza;
-- origine: nativa o acquisita;
+- provenienza: iniziale o acquisita;
 - livello numerico;
 - fascia descrittiva derivata o memorizzata secondo la futura scelta tecnica;
 - specializzazioni possedute e relativa ambientazione;
 - identificativi delle azioni;
 - requisiti di competenza/livello/specializzazione delle azioni;
-- attributo di riferimento;
+- eventuali parametri richiesti da una singola azione, senza associare stabilmente la competenza a un attributo;
 - progressi persistenti e versione dello schema.
 
 Gli identificativi tecnici non devono dipendere dalle etichette tradotte. Le traduzioni possono cambiare il testo mostrato senza modificare l'identità della competenza.
@@ -152,7 +147,7 @@ Le voci già presenti nei salvataggi non devono essere cancellate automaticament
 
 - Catalogo con nucleo universale e specializzazioni per ambientazione (opzione B).
 - Competenze ottenibili sia alla creazione sia durante il gioco.
-- Le competenze native sono più potenti delle competenze acquisite.
+- La competenza scelta alla creazione è iniziale, ma non nativa; non le è attribuito alcun vantaggio speciale.
 - Ogni competenza ha un livello numerico.
 - Le fasce descrittive sono soltanto sceniche e non modificano le regole.
 - Alcune azioni richiedono una competenza specifica e un livello minimo.
@@ -162,8 +157,8 @@ Le voci già presenti nei salvataggi non devono essere cancellate automaticament
 ### Da definire
 
 - Elenco definitivo delle aree e delle competenze universali.
-- Attributo di riferimento per ciascuna competenza.
-- Metodo tecnico con cui le competenze native risultano più potenti.
+- Eventuale interazione tra attributi e singole azioni, senza legame strutturale competenza-attributo.
+- Eventuali differenze tra competenze iniziali e acquisite, se necessarie.
 - Livello iniziale, livelli minimi/massimi e progressione.
 - Intervalli delle fasce descrittive.
 - Metodo di acquisizione, costi, addestramento e avanzamento.
@@ -208,3 +203,13 @@ La regola è approvata per il prototipo. Non introduce livelli, bonus o formule 
 Alla creazione il personaggio sceglie **almeno una e al massimo due competenze** dal catalogo controllato. La selezione è volontaria: i suggerimenti basati sugli attributi non assegnano competenze automaticamente.
 
 Le altre competenze non possono essere aggiunte liberamente dalla scheda dopo la creazione. Saranno sviluppate attraverso le regole di progressione e i passaggi di livello, ancora da progettare. Il motore applica il limite di 1-2 competenze nella funzione di creazione iniziale; le vecchie schede importate e i personaggi esistenti non vengono cancellati.
+
+
+## 17. Scelta iniziale e presentazione nel prototipo
+
+- Alla creazione il giocatore sceglie **esattamente una competenza**.
+- La schermata mostra prima una proposta iniziale editoriale fissa, non calcolata sugli attributi.
+- Subito dopo è disponibile il catalogo completo, con filtro per area.
+- La competenza scelta viene registrata con provenienza "starting".
+- La competenza iniziale non è nativa e non riceve bonus o vantaggi automatici.
+- Le competenze non sono collegate agli attributi. Il vecchio attributo guida eventualmente presente nei salvataggi è un dato legacy, conservato solo per compatibilità e ignorato dalle nuove regole.
