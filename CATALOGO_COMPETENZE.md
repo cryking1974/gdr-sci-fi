@@ -93,7 +93,7 @@ Percezione riguarda ciò che viene notato attraverso i sensi; investigazione rig
 La proposta contiene:
 
 - 8 aree editoriali;
-- 22 competenze universali;
+- 23 competenze universali;
 - 6 attributi di riferimento già presenti nel modello del personaggio.
 
 Questi numeri descrivono questa bozza e non sono limiti strutturali del motore.
@@ -123,7 +123,7 @@ Le capacità speciali con effetti propri, come poteri, benedizioni, rigenerazion
 Prima di congelare il catalogo occorre verificare con il Game Designer:
 
 1. Se le otto aree sono chiare e sufficientemente distinte.
-2. Se le 22 competenze coprono le azioni ricorrenti senza creare doppioni.
+2. Se le 23 competenze coprono le azioni ricorrenti senza creare doppioni.
 3. Se manca una capacità universale importante.
 4. Se alcune competenze devono essere unite o separate.
 5. Se gli attributi di riferimento proposti sono coerenti.
@@ -134,6 +134,6 @@ Prima di congelare il catalogo occorre verificare con il Game Designer:
 - La struttura a nucleo universale e specializzazioni per ambientazione è una decisione confermata.
 - Il catalogo v0.1 è adottato come base iniziale del prototipo, senza congelarne la composizione.
 - Il motore usa le voci per suggerire competenze in base ai due attributi più alti; tutte le voci restano selezionabili.
-- Nessuna delle 22 competenze, dei relativi attributi o delle specializzazioni esemplificative è ancora approvata singolarmente.
+- Nessuna delle 23 competenze, dei relativi attributi o delle specializzazioni esemplificative è ancora approvata singolarmente.
 - Nessun livello, costo, bonus, formula o requisito è definito qui.
 - Le 22 voci e le associazioni agli attributi restano revisionabili dal Game Designer.
