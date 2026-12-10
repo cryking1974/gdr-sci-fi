@@ -23,7 +23,7 @@ export const CHARACTER_CREATION_RULES = {
   minimumPerAttribute: 6,
   maximumAtCreation: 18,
   minimumInitialCompetencies: 1,
-  maximumInitialCompetencies: 2
+  maximumInitialCompetencies: 1
 } as const;
 
 export type SkillKind = "ability" | "competency";
@@ -32,8 +32,11 @@ export interface CharacterSkill {
   id: string;
   name: string;
   kind: SkillKind;
-  governingAttribute: AttributeKey;
+  /** Attributo guida legacy, mantenuto solo per compatibilità con vecchi salvataggi. */
+  governingAttribute?: AttributeKey;
   catalogId?: string;
+  /** Provenienza della competenza: scelta iniziale o acquisita durante il gioco. */
+  origin?: "starting" | "acquired";
 }
 
 export interface Character {
@@ -134,10 +137,13 @@ function validateSkills(value: unknown): asserts value is CharacterSkill[] {
       throw new CharacterValidationError("Il tipo deve essere ability oppure competency.");
     }
 
-    if (!isAttributeKey(candidate.governingAttribute)) {
-      throw new CharacterValidationError("L'attributo principale indicato non è valido.");
+    if (candidate.governingAttribute !== undefined && !isAttributeKey(candidate.governingAttribute)) {
+      throw new CharacterValidationError("L'attributo guida legacy indicato non è valido.");
     }
     if (candidate.catalogId !== undefined) requireText(candidate.catalogId, "Identificativo competenza");
+    if (candidate.origin !== undefined && candidate.origin !== "starting" && candidate.origin !== "acquired") {
+      throw new CharacterValidationError("La provenienza della competenza non è valida.");
+    }
   }
 }
 
