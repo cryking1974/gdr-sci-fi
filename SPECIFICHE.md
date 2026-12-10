@@ -420,3 +420,14 @@ Questa sezione registra la direzione tecnica raccomandata e le alternative consi
 - Come l'esplorazione si interrompe e passa al combattimento.
 
 Questa sezione registra la direzione approvata e separa le proposte ancora da confermare. Non descrive funzionalità già implementate.
+
+
+## 24. Tempo reattivo durante l'esplorazione — decisione confermata
+
+- Durante l'esplorazione il mondo è **reattivo**.
+- Ogni movimento del personaggio fa avanzare il tempo di gioco.
+- Pattuglie, nemici, trappole temporizzate ed eventi ambientali possono reagire all'avanzamento del tempo e alle azioni del giocatore.
+- Le consultazioni dell'interfaccia, come aprire la mappa o leggere la scheda, non consumano tempo di gioco.
+- Il dettaglio di quali altre azioni consumano tempo, la durata dei turni esplorativi e le regole specifiche di reazione restano da definire.
+
+Questa decisione definisce il principio del mondo reattivo, non le singole logiche di nemici, pattuglie o trappole.
