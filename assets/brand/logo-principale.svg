@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">GDR SCI-FI</title><desc id="desc">Portale dimensionale multiverso con frattura luminosa e universi differenti.</desc>
+<defs>
+ <radialGradient id="space"><stop stop-color="#24144b"/><stop offset=".58" stop-color="#090d20"/><stop offset="1" stop-color="#03050d"/></radialGradient>
+ <linearGradient id="ring"><stop stop-color="#f0c66c"/><stop offset=".28" stop-color="#a56cff"/><stop offset=".62" stop-color="#43d8f4"/><stop offset="1" stop-color="#f2b95c"/></linearGradient>
+ <linearGradient id="rift"><stop stop-color="#a45bff"/><stop offset=".48" stop-color="#f6e8ff"/><stop offset="1" stop-color="#42dfff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="portal"><circle cx="600" cy="365" r="270"/></clipPath>
+</defs>
+<rect width="1200" height="800" rx="34" fill="url(#space)"/>
+<g fill="#d9e8ff" opacity=".8"><circle cx="110" cy="100" r="2"/><circle cx="250" cy="210" r="2"/><circle cx="1030" cy="130" r="2"/><circle cx="940" cy="660" r="2"/><circle cx="180" cy="620" r="2"/><circle cx="1080" cy="470" r="2"/></g>
+<g clip-path="url(#portal)">
+ <rect x="320" y="85" width="560" height="560" fill="#11152b"/>
+ <path d="M320 85H600V365H320Z" fill="#38215d"/><path d="M600 85H880V365H600Z" fill="#123d5c"/><path d="M320 365H600V645H320Z" fill="#451b36"/><path d="M600 365H880V645H600Z" fill="#124b5a"/>
+ <path d="M340 350 470 210 530 350Z" fill="#171326" stroke="#b48bff" stroke-width="5"/><path d="M365 345 470 230 505 345Z" fill="#0b0c1a"/>
+ <path d="M650 345 690 210 735 345M690 345 760 170 825 345" fill="none" stroke="#6adfff" stroke-width="8"/>
+ <path d="M650 545 690 450 740 545 790 475 860 600H620Z" fill="#071b26" stroke="#37c9d5" stroke-width="4"/>
+ <path d="M350 570 430 450 510 570Z" fill="#180d20" stroke="#d65b77" stroke-width="4"/>
+ <circle cx="600" cy="365" r="130" fill="#1c1450" stroke="#a56cff" stroke-width="8"/>
+ <path d="M500 390Q600 230 700 390Q600 520 500 390Z" fill="none" stroke="#4cdbff" stroke-width="5" filter="url(#glow)"/>
+ <path d="M590 70 550 260 625 320 560 440 640 520 600 665" fill="none" stroke="url(#rift)" stroke-width="15" filter="url(#glow)"/>
+</g>
+<circle cx="600" cy="365" r="286" fill="none" stroke="url(#ring)" stroke-width="20" filter="url(#glow)"/>
+<circle cx="600" cy="365" r="306" fill="none" stroke="#d8c5ff" stroke-opacity=".45" stroke-width="2"/>
+<path d="M600 42 624 82 600 112 576 82Z M600 618 624 658 600 688 576 658Z" fill="#e9c879" stroke="#fff0bd" stroke-width="3"/>
+<rect x="95" y="340" width="1010" height="122" rx="14" fill="#050814" fill-opacity=".72"/>
+<text x="600" y="425" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="94" font-weight="800" letter-spacing="8" fill="#f3f5ff" stroke="#7d83a6" stroke-width="1.5" paint-order="stroke">GDR SCI-FI</text>
+<path d="M130 454H1070" stroke="url(#ring)" stroke-width="3" filter="url(#glow)"/>
+</svg>
