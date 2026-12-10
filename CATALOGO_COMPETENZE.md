@@ -2,7 +2,7 @@
 
 > Versione di lavoro 0.1. Proposta editoriale per il Game Designer.
 >
-> Questo documento organizza una prima proposta concreta di aree e competenze universali. **Non è ancora un catalogo approvato né implementato nel motore.** Gli identificativi sono proposti per la progettazione e potranno essere consolidati prima del rilascio del catalogo stabile. Gli attributi sono riferimenti suggeriti, non formule di prova approvate.
+> Questo documento organizza una prima proposta concreta di aree e competenze universali. **È collegato al prototipo come base iniziale, ma non è un catalogo definitivo.** Gli identificativi sono proposti per la progettazione e potranno essere consolidati prima del rilascio del catalogo stabile. Gli attributi sono riferimenti suggeriti, non formule di prova approvate.
 
 ## 1. Criteri del catalogo
 
@@ -132,7 +132,8 @@ Prima di congelare il catalogo occorre verificare con il Game Designer:
 ## 6. Stato
 
 - La struttura a nucleo universale e specializzazioni per ambientazione è una decisione confermata.
-- Questo primo catalogo è una proposta concreta da revisionare.
+- Il catalogo v0.1 è adottato come base iniziale del prototipo, senza congelarne la composizione.
+- Il motore usa le voci per suggerire competenze in base ai due attributi più alti; tutte le voci restano selezionabili.
 - Nessuna delle 22 competenze, dei relativi attributi o delle specializzazioni esemplificative è ancora approvata singolarmente.
 - Nessun livello, costo, bonus, formula o requisito è definito qui.
-- Non implementare il catalogo nel codice finché il Game Designer non ne conferma la composizione e le correzioni.
+- Le 22 voci e le associazioni agli attributi restano revisionabili dal Game Designer.
