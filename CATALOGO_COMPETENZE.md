@@ -141,4 +141,6 @@ Prima di congelare il catalogo occorre verificare con il Game Designer:
 
 ## 7. Revisione della selezione iniziale
 
-Nel prototipo il giocatore sceglie una sola competenza iniziale. La proposta mostrata in cima alla schermata è una selezione editoriale fissa di voci del catalogo, non una raccomandazione calcolata sui punteggi degli attributi. La scelta non attribuisce la qualifica di competenza nativa.
+Nel prototipo il giocatore sceglie una sola competenza iniziale. Il catalogo non viene mostrato integralmente all'apertura: la sezione delle alternative resta vuota finché il giocatore non seleziona un'area nel filtro. Dopo la selezione vengono mostrate soltanto le competenze di quell'area, ciascuna marcata chiaramente come **Alternativa · non nativa**.
+
+La dicitura chiarisce che non si tratta di talenti innati e che non sono previsti bonus automatici. Se il giocatore ne seleziona una, quella diventa la competenza posseduta dall'inizio della partita e viene registrata con provenienza "starting". La proposta iniziale fissa delle prime cinque voci è stata rimossa dall'interfaccia.
