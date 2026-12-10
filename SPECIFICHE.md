@@ -447,3 +447,15 @@ Questa decisione definisce il principio del mondo reattivo, non le singole logic
 - Se la mappa grande può essere annotata dal giocatore.
 - Se indizi, scansioni o strumenti possono rivelare porzioni di mappa non ancora visitate.
 - La rappresentazione di piani, livelli e collegamenti verticali.
+
+
+## 26. Costi temporali delle interazioni — decisione confermata
+
+- Il sistema usa impulsi temporali durante l'esplorazione reattiva.
+- Le azioni semplici e concrete costano normalmente **un impulso**.
+- Le azioni complesse hanno una durata definita caso per caso dall'autore dell'avventura.
+- Le consultazioni dell'interfaccia e delle informazioni già disponibili non consumano impulsi.
+- Un tentativo fallito può comunque consumare tempo; il comportamento preciso dipende dal tipo di azione e dalle condizioni definite per quell'azione.
+- Il costo delle singole azioni, la gestione dei dialoghi e delle ricerche approfondite devono essere specificati nei contenuti o nelle regole pertinenti.
+
+La scelta conferma il modello misto: regola semplice per le interazioni ordinarie, durata esplicita per quelle complesse.
