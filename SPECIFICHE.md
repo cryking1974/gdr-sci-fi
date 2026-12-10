@@ -121,18 +121,31 @@ Ogni capitolo avrà una propria scheda con:
 - Versione del capitolo e compatibilità con il motore.
 - Stato: disponibile, non installato, in download, installato o aggiornamento disponibile.
 - Indicazione chiara della disponibilità offline.
-- Azione contestuale: **Scarica**, **Avvia**, **Aggiorna** o **Rimuovi**.
+- Prezzo e stato di acquisto.
+- Azione contestuale: **Acquista**, **Scarica**, **Avvia**, **Aggiorna** o **Rimuovi**.
 
-### 8.3 Installazione e utilizzo
+### 8.3 Modello commerciale e proprietà degli acquisti
+
+- Il **primo capitolo** della piattaforma è gratuito.
+- **Tutti i capitoli successivi sono a pagamento**.
+- Non sono previsti capitoli premium gratuiti nel modello attuale.
+- Ogni capitolo a pagamento è acquistabile separatamente.
+- L'acquisto è associato all'account del giocatore, non al singolo dispositivo.
+- Il giocatore può riscaricare su dispositivi compatibili i capitoli già acquistati senza doverli ricomprare.
+- Dopo l'acquisto e il download, il capitolo può essere utilizzato offline; eventuali verifiche periodiche della licenza e i limiti imposti dal negozio/piattaforma dovranno essere definiti nella progettazione tecnica e commerciale.
+- Prezzi, valuta, imposte, rimborsi, provider di pagamento e regole specifiche degli store sono **da definire**.
+- La libreria deve distinguere chiaramente capitoli gratuiti, acquistati e non ancora acquistati.
+
+### 8.4 Installazione e utilizzo
 
 - Il giocatore scarica soltanto i capitoli che desidera.
 - Il download mostra avanzamento, dimensione e possibilità di annullamento.
-- Un capitolo installato può essere avviato anche senza connessione, nei limiti dei contenuti già scaricati.
+- Un capitolo installato può essere avviato anche senza connessione, nei limiti dei contenuti già scaricati e delle regole di licenza applicabili.
 - La rimozione di un capitolo non deve cancellare automaticamente i salvataggi del giocatore.
 - Gli aggiornamenti devono indicare versione e modifiche rilevanti.
 - Se un aggiornamento è necessario per la compatibilità, il gioco deve spiegarlo prima di impedire l'avvio.
 
-### 8.4 Adattamento ai dispositivi
+### 8.5 Adattamento ai dispositivi
 
 - **Smartphone:** navigazione verticale, schede a tutta larghezza o griglia compatta, comandi touch ampi.
 - **Desktop:** griglia di copertine più ampia, filtri laterali e maggiori informazioni visibili.
@@ -171,6 +184,8 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Capitoli separati e scaricabili | Definiti come requisito |
 | Generi delle avventure | Elenco iniziale definito e aperto |
 | Struttura del catalogo | Definita a livello funzionale |
+| Modello commerciale | Primo capitolo gratuito, tutti gli altri a pagamento |
+| Prezzi e sistema di pagamento | Da definire |
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
 | Dettaglio grafico della schermata catalogo | Da progettare |
