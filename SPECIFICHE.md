@@ -183,6 +183,23 @@ Il portale pubblico e l'applicazione di gioco dovranno condividere lo stesso sis
 
 La struttura grafica e le tecnologie del portale restano da progettare. Le sezioni elencate sono requisiti funzionali approvati, non funzionalità già implementate.
 
+### 8.8 Palette cromatica dei generi
+
+È approvata una prima palette distintiva per identificare visivamente i generi nel catalogo e nelle relative schede:
+
+| Genere | Colori distintivi |
+|---|---|
+| Fantasy | Oro e viola |
+| Sci-fi classica | Blu e ciano |
+| Sci-fi preistorica | Verde e ambra |
+| Urban thriller | Rosso e antracite |
+| Giallo | Giallo e nero |
+| Avventure marine | Turchese e blu profondo |
+
+I colori dei generi saranno accenti riconoscibili applicati a copertine, badge, elementi di navigazione e dettagli delle schede, mantenendo una base scura e un'identità comune al portale. Non dovranno compromettere contrasto, leggibilità o accessibilità.
+
+La palette è una direzione cromatica approvata; tonalità esatte, codici colore e regole d'uso saranno definiti durante la progettazione dell'interfaccia.
+
 ### 8.7 Identità grafica del portale
 
 È stato scelto lo stile **C — Multiverso** per il portale pubblico GDR SCI-FI.
@@ -235,4 +252,4 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
 | Portale pubblico e sezioni informative | Definiti a livello funzionale |\n| Accesso dalla homepage e aree riservate | Definiti a livello funzionale |\n| Dettaglio grafico della schermata catalogo | Da progettare |
-| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
+| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione | Non iniziata |
