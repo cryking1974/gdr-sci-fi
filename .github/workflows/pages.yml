@@ -1,4 +1,4 @@
-name: Pubblica il portale GDR SCI-FI
+name: Pubblica portale e applicazione GDR SCI-FI
 
 on:
   push:
@@ -6,6 +6,8 @@ on:
     paths:
       - "index.html"
       - "assets/**"
+      - "app/**"
+      - "motore/src/**"
       - ".nojekyll"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -25,14 +27,31 @@ jobs:
     steps:
       - name: Scarica il repository
         uses: actions/checkout@v4
+      - name: Configura Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Configura GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: false
-      - name: Prepara il sito statico
+      - name: Installa dipendenze dell'app
+        working-directory: app
+        run: npm install
+      - name: Compila applicazione
+        working-directory: app
+        run: npm run build
+      - name: Prepara portale e applicazione
+        run: |
+          mkdir -p _site/app
+          cp index.html _site/index.html
+          if [ -d assets ]; then cp -R assets _site/assets; fi
+          cp -R app/dist/. _site/app/
+          touch _site/.nojekyll
+      - name: Carica il sito
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
   deploy:
     environment:
       name: github-pages
