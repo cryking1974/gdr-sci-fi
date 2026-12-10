@@ -8,6 +8,8 @@
 
 Realizzare una piattaforma GDR grafica-testuale utilizzabile da smartphone e desktop. Il progetto comprenderà un motore riutilizzabile e avventure/contenuti separati. La prima avventura in progettazione è **Ombre sul Castello**.
 
+La piattaforma è pensata per ospitare capitoli di generi diversi, non un solo universo narrativo.
+
 ## 2. Piattaforme e distribuzione
 
 - Interfaccia responsive per smartphone, tablet e desktop.
@@ -78,10 +80,26 @@ Separare il motore di gioco dall'interfaccia e dai contenuti delle singole avven
 - **Save System:** persistenza locale e cloud.
 - **UI:** interfaccia responsive.
 - **Account/Profile:** autenticazione, profilo e preferenze.
+- **Chapter Loader/Catalog:** catalogo, download, installazione, aggiornamento e rimozione dei capitoli.
 
-La struttura definitiva dei moduli sarà stabilita prima dell'implementazione.
+Il motore deve essere indipendente dai singoli capitoli. I capitoli saranno pacchetti di contenuti separati, caricabili e aggiornabili individualmente. Il giocatore potrà scaricare soltanto quelli che desidera e usarli offline dopo il download.
 
-## 8. Prima avventura: Ombre sul Castello
+Ogni capitolo dichiarerà i propri metadati e requisiti di compatibilità con la versione del motore. I contenuti narrativi e le risorse saranno separati dal codice centrale. Eventuali meccaniche esclusive dovranno usare estensioni controllate e interfacce definite dal motore, senza introdurre codice arbitrario non verificato nei pacchetti.
+
+## 8. Generi e catalogo delle avventure
+
+La piattaforma dovrà poter ospitare capitoli appartenenti a generi e ambientazioni differenti, tra cui:
+
+- **Fantasy:** castelli, magia, creature, dungeon e regni.
+- **Sci-fi classica:** astronavi, civiltà aliene ed esplorazione spaziale.
+- **Sci-fi preistorica:** mondi primordiali, creature gigantesche e tecnologia perduta.
+- **Urban thriller:** città contemporanee, criminalità e cospirazioni.
+- **Giallo:** indizi, interrogatori, sospetti e deduzioni.
+- **Avventure marine:** navi, isole, pirati, tesori e tempeste.
+
+L'elenco è aperto: nuovi generi e ambientazioni potranno essere aggiunti senza modificare il nucleo del motore.
+
+## 9. Prima avventura: Ombre sul Castello
 
 Decisioni già concordate:
 
@@ -91,7 +109,7 @@ Decisioni già concordate:
 
 I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancora definiti restano da progettare.
 
-## 9. Metodo di lavoro
+## 10. Metodo di lavoro
 
 - Procedere per incrementi piccoli e verificabili.
 - Tenere documentazione e codice versionati su GitHub.
@@ -99,7 +117,7 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 - Non segnare una funzione come completata finché non è stata implementata e verificata.
 - Aggiornare questo documento quando vengono approvate nuove decisioni.
 
-## 10. Stato attuale
+## 11. Stato attuale
 
 | Area | Stato |
 |---|---|
@@ -110,7 +128,10 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Categorie impostazioni | Definite |
 | Salvataggi locali e cloud | Definiti |
 | Modalità offline | Definita |
+| Motore indipendente dai capitoli | Definito come principio architetturale |
+| Capitoli separati e scaricabili | Definiti come requisito |
+| Generi delle avventure | Elenco iniziale definito e aperto |
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
-| Schermata principale | Da progettare |
+| Schermata principale e catalogo capitoli | Da progettare |
 | Implementazione | Non iniziata |
