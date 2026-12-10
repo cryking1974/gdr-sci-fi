@@ -244,3 +244,5 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none; }
  .preview-two-columns .preview-section:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
  .preview-two-columns .preview-section:last-child{border-bottom:0}
 }
+
+.step-validation-hint{margin:12px 0 0;padding:11px 13px;border-left:2px solid #8e75d4;background:rgba(142,117,212,.08);color:#aaa0bf;font-size:11px;line-height:1.5}
