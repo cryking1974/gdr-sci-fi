@@ -289,7 +289,7 @@ export default function App() {
                   <span className="archive-avatar">{item.name.trim().slice(0, 1).toUpperCase()}</span>
                   <span className="archive-name">
                     <strong>{item.name}</strong>
-                    <small>{item.id === character?.id ? "Personaggio attivo" : "Personaggio salvato"} · For {item.attributes.forza} · Int {item.attributes.intelligenza}</small>
+                    <small>Visualizza scheda · For {item.attributes.forza} · Int {item.attributes.intelligenza}</small>
                   </span>
                   {item.id === character?.id && <span className="active-mark">ATTIVO</span>}
                 </button>
