@@ -239,3 +239,28 @@ L'obiettivo è condividere regole, dati e comportamento del gioco, evitando di m
 
 La presente sezione documenta la direzione tecnica raccomandata e le alternative considerate. È una **proposta tecnica da confermare**, non una scelta definitiva dello stack né una dichiarazione di funzionalità già implementate. Prima dell'adozione andranno verificati requisiti aggiornati, costi, licenze, sicurezza e vincoli degli store.
 
+## 12. Primo incremento implementato — modello personaggio
+
+È stato aggiunto nel repository il primo nucleo eseguibile del motore, nella cartella `motore/`.
+
+### Codice presente
+
+- Modello TypeScript del personaggio con i sei attributi base concordati.
+- Struttura per abilità e competenze, ciascuna collegata a un attributo principale.
+- Funzioni per creare un personaggio, aggiornare un attributo in modo immutabile e aggiungere un'abilità/competenza.
+- Validazione dei dati e identificativi duplicati.
+- Serializzazione e ripristino JSON con versione dello schema.
+- Test automatici con Vitest.
+- Workflow GitHub Actions per eseguire controllo tipi e test.
+
+### Limiti espliciti di questo incremento
+
+- Non sono definiti valori iniziali o intervalli ammessi per gli attributi.
+- Non sono definite formule, bonus, punteggi o progressione delle abilità.
+- Le associazioni agli attributi sono metadati: non applicano ancora calcoli.
+- La serializzazione JSON consente esportazione e ripristino, ma non equivale ancora a salvataggio automatico locale o sincronizzazione cloud.
+- Non è ancora presente l'interfaccia React del personaggio.
+
+### Verifica
+
+Il codice e i test sono stati aggiunti al repository. L'esito effettivo del workflow automatico dovrà essere controllato prima di dichiarare superata la verifica.
