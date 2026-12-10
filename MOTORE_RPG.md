@@ -377,3 +377,35 @@ Le regole di crescita, i costi per aumentare gli attributi, i livelli e le fasce
 ### Stato
 
 La distribuzione tramite punti è una scelta confermata. I valori 72 / minimo 6 / massimo iniziale 18 sono provvisori e richiedono una successiva verifica di bilanciamento con il Game Designer.
+
+
+## 16. Archivio locale multi-personaggio — incremento implementato
+
+L'interfaccia non è più limitata a un singolo personaggio salvato. È stato introdotto un archivio locale nel browser.
+
+### Funzioni implementate
+
+- Creazione di più personaggi indipendenti.
+- Selezione del personaggio attivo dall'archivio.
+- Duplicazione di un personaggio, inclusi attributi e capacità, con nuovi identificativi.
+- Eliminazione indipendente di un personaggio, con richiesta di conferma.
+- Esportazione dell'intero archivio in un file JSON.
+- Importazione di un backup JSON nell'archivio corrente.
+- Gestione dei conflitti di identificativo durante l'importazione, generando un nuovo ID quando necessario.
+
+### Migrazione del salvataggio precedente
+
+Al primo avvio della nuova versione, se non esiste ancora un archivio multiplo ma è presente il vecchio salvataggio singolo, il personaggio viene caricato automaticamente come primo elemento dell'archivio.
+
+La vecchia chiave di salvataggio non viene cancellata durante la migrazione, così da non eliminare subito la copia precedente.
+
+### Limiti
+
+- I dati restano locali al browser e al dispositivo: non c'è ancora sincronizzazione cloud.
+- Cancellazione dei dati del browser o cambio dispositivo può rendere necessario il ripristino da backup.
+- Il backup JSON è una copia esportata dall'utente; non è un servizio di backup automatico remoto.
+- L'importazione aggiunge i personaggi al contenuto già presente, non lo sostituisce.
+
+### Stato
+
+Archivio multi-personaggio, selezione, duplicazione, eliminazione e backup JSON sono implementati nell'interfaccia. La build automatica deve essere verificata prima di dichiarare completato il controllo.
