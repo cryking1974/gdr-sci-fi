@@ -110,9 +110,9 @@ Esempio: `combat.ranged` è universale; Archi, Armi da fuoco e Armi energetiche 
 
 Una competenza non coincide con ogni singola azione possibile. Per esempio, `technical.lockpicking` è la competenza; aprire una serratura di difficoltà 5 è un'azione con una soglia richiesta. Il livello e gli effetti dell'esempio non sono definiti in questo documento.
 
-### Competenza e attributo
+### Competenza e attributi
 
-L'attributo di riferimento suggerisce quale caratteristica è normalmente associata alla competenza. Non è ancora deciso se un'azione specifica possa richiedere un attributo diverso, né come l'attributo entri nella risoluzione.
+Le competenze non hanno un attributo guida. Gli attributi del personaggio non determinano la scelta, la proposta o il valore delle competenze. Eventuali interazioni in una specifica azione saranno progettate separatamente.
 
 ### Competenza e abilità speciale
 
