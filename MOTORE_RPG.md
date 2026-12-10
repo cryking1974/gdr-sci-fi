@@ -453,31 +453,26 @@ Durante la creazione e nella scheda del personaggio, il prototipo propone in evi
 La regola determina esclusivamente l'ordine dei suggerimenti. Non assegna livelli, bonus, requisiti o vantaggi numerici. Il catalogo v0.1 è una base iniziale revisionabile, non una lista immutabile.
 
 
-## 19. Creazione guidata — presentazione iniziale della scheda
 
-### Decisione confermata
+## 19. Flusso canonico di creazione e gestione dei personaggi
 
-La creazione del personaggio inizia con una schermata di presentazione che mostra in anteprima la scheda completa che accompagnerà il personaggio durante il gioco.
+### Sequenza confermata dal Game Designer
 
-La scheda di anteprima è vuota ma già organizzata nelle sue sezioni principali:
-- identità e ritratto;
-- attributi;
-- abilità e competenze;
-- equipaggiamento;
-- armi;
-- inventario;
-- progressione;
-- missioni e diario.
+La gestione dei personaggi e la creazione seguono questo ordine, senza schermate introduttive intermedie:
 
-Le sezioni non ancora supportate dal prototipo devono essere indicate chiaramente come segnaposto o contenuti futuri. La presentazione non deve far credere che tali sistemi siano già implementati.
+1. **Archivio personaggi:** elenco dei personaggi locali, comando ADD PERSONAGGIO, accesso/visualizzazione della scheda, eliminazione e importazione. L'importazione e l'archivio cloud collegati al login saranno ampliati in futuro.
+2. **Attribuzione caratteristiche:** tutti e sei gli attributi partono dal valore minimo 6. Il giocatore distribuisce i punti disponibili. Il comando OK per confermare le caratteristiche compare soltanto quando il budget è stato distribuito interamente. Non è possibile passare alle competenze prima della conferma.
+3. **Scelta competenze:** dopo la conferma degli attributi, vengono mostrate le competenze suggerite in base agli attributi migliori e il catalogo completo. Il giocatore seleziona le competenze iniziali.
+4. **Scheda personaggio:** dopo la conferma delle competenze viene creato e salvato il personaggio; la scheda completa diventa la schermata di consultazione e gestione.
 
-Dalla presentazione il giocatore avvia il percorso di creazione. Il flusso sarà suddiviso in passaggi distinti, da progettare e completare progressivamente.
+### Regole di navigazione
 
-### Primo incremento implementato
+- La scheda non viene mostrata come schermata introduttiva prima della creazione: viene visualizzata dopo il completamento dei passaggi.
+- Dalla selezione delle competenze è possibile tornare alle caratteristiche senza perdere i valori distribuiti.
+- La selezione delle competenze non è automatica: i suggerimenti assistono il giocatore, che mantiene la scelta.
+- Il personaggio viene aggiunto all'archivio solo al completamento della selezione delle competenze.
+- Se il giocatore chiude la creazione prima della conferma finale, il personaggio non viene aggiunto all'archivio.
 
-- L'azione "Nuovo personaggio" apre la presentazione della scheda.
-- La schermata mostra la struttura complessiva della scheda vuota.
-- Il comando "Inizia a creare il personaggio" porta alla schermata di inserimento già esistente.
-- La schermata successiva è identificata come passo 2; il percorso completo resta da sviluppare.
+### Stato dell'interfaccia
 
-La struttura grafica della scheda è una prima versione e potrà essere raffinata durante i successivi collaudi.
+Il prototipo è stato riorganizzato per seguire questa sequenza. L'archivio locale già supporta selezione/visualizzazione scheda, eliminazione, importazione ed esportazione JSON. L'importazione tramite account e la sincronizzazione cloud restano future.
