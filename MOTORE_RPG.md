@@ -451,3 +451,33 @@ Durante la creazione e nella scheda del personaggio, il prototipo propone in evi
 - Una competenza già acquisita non può essere aggiunta una seconda volta dal catalogo.
 
 La regola determina esclusivamente l'ordine dei suggerimenti. Non assegna livelli, bonus, requisiti o vantaggi numerici. Il catalogo v0.1 è una base iniziale revisionabile, non una lista immutabile.
+
+
+## 19. Creazione guidata — presentazione iniziale della scheda
+
+### Decisione confermata
+
+La creazione del personaggio inizia con una schermata di presentazione che mostra in anteprima la scheda completa che accompagnerà il personaggio durante il gioco.
+
+La scheda di anteprima è vuota ma già organizzata nelle sue sezioni principali:
+- identità e ritratto;
+- attributi;
+- abilità e competenze;
+- equipaggiamento;
+- armi;
+- inventario;
+- progressione;
+- missioni e diario.
+
+Le sezioni non ancora supportate dal prototipo devono essere indicate chiaramente come segnaposto o contenuti futuri. La presentazione non deve far credere che tali sistemi siano già implementati.
+
+Dalla presentazione il giocatore avvia il percorso di creazione. Il flusso sarà suddiviso in passaggi distinti, da progettare e completare progressivamente.
+
+### Primo incremento implementato
+
+- L'azione "Nuovo personaggio" apre la presentazione della scheda.
+- La schermata mostra la struttura complessiva della scheda vuota.
+- Il comando "Inizia a creare il personaggio" porta alla schermata di inserimento già esistente.
+- La schermata successiva è identificata come passo 2; il percorso completo resta da sviluppare.
+
+La struttura grafica della scheda è una prima versione e potrà essere raffinata durante i successivi collaudi.
