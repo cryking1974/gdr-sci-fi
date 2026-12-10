@@ -195,3 +195,16 @@ Le precedenti ipotesi che collegavano le competenze agli attributi e consentivan
 - Le voci mostrate dopo il filtro sono indicate esplicitamente come **alternative non native**. Non rappresentano talenti innati e non concedono bonus automatici.
 - La scelta di una di queste alternative la rende la competenza posseduta dall'inizio della partita; nel modello viene registrata con provenienza "starting". "Non nativa" esclude un'origine innata, "iniziale" indica da quando il personaggio la possiede.
 - Le competenze non sono collegate agli attributi. Il vecchio attributo guida eventualmente presente nei salvataggi è un dato legacy, conservato solo per compatibilità e ignorato dalle nuove regole.
+
+
+## 18. Ruolo meccanico delle competenze nelle prove — decisione confermata
+
+Le competenze hanno un ruolo misto:
+
+- Una competenza può essere un requisito per accedere a un'azione o per tentarla a un determinato livello.
+- Quando pertinente all'azione, il livello della competenza contribuisce anche a un bonus numerico alla prova.
+- La competenza non possiede un attributo guida fisso e non è strutturalmente collegata a un attributo.
+- È la singola azione a dichiarare l'attributo pertinente. La medesima competenza può quindi concorrere a prove basate su attributi diversi, in funzione dell'azione.
+- La struttura concettuale è: d20 + modificatore dell'attributo pertinente + bonus della competenza pertinente, contro la difficoltà.
+
+Restano da definire i livelli, la progressione, la formula del bonus competenza, il modificatore degli attributi e la scala delle difficoltà. Nessun valore numerico è approvato da questa decisione.
