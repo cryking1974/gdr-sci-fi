@@ -180,3 +180,62 @@ Ogni incremento del prototipo deve:
 ## 9. Stato del documento
 
 Questo documento registra i requisiti RPG dichiarati finora. È il punto di partenza per la progettazione dettagliata del motore; non è ancora una specifica tecnica completa e non descrive un motore già realizzato.
+
+## 10. Ruoli nel processo di progettazione e sviluppo
+
+- **Game Designer (utente):** definisce la visione del gioco, le esperienze desiderate, i sistemi, le regole, i contenuti e le priorità. Mantiene l'ultima parola sulle decisioni di design.
+- **Programmazione e supporto tecnico (ChatGPT):** propone soluzioni architetturali, traduce le decisioni approvate in specifiche e codice, realizza prototipi, test e documentazione, e segnala rischi o incoerenze.
+- Le idee tecniche o di gioco proposte da ChatGPT non diventano automaticamente requisiti approvati. Devono essere presentate chiaramente e confermate dal Game Designer quando incidono sul comportamento del gioco o sulla direzione del progetto.
+- Le decisioni confermate vengono riportate nei documenti del repository GitHub. Il repository è il riferimento versionato, non la sola cronologia della conversazione.
+
+## 11. Direzione architetturale multipiattaforma — proposta
+
+### 11.1 Obiettivo
+
+Realizzare un unico motore RPG condiviso, indipendente dall'interfaccia e dal dispositivo, che possa alimentare nel tempo:
+- browser web;
+- applicazione iOS;
+- applicazione Android;
+- applicazione desktop per PC;
+- eventuale distribuzione tramite Steam.
+
+L'obiettivo è condividere regole, dati e comportamento del gioco, evitando di mantenere implementazioni distinte del motore per ogni piattaforma.
+
+### 11.2 Stack candidato
+
+- **TypeScript:** linguaggio principale proposto per il motore RPG e la logica applicativa condivisa.
+- **React:** interfaccia utente a componenti.
+- **Vite:** ambiente di sviluppo e compilazione web.
+- **HTML5 e CSS:** struttura e presentazione responsive.
+- **PWA:** installazione dal browser e supporto offline compatibile.
+- **Capacitor:** candidato per distribuire l'applicazione su iOS e Android e integrare funzionalità native.
+- **Tauri o Electron:** alternative da valutare per desktop e Steam, sulla base dei requisiti effettivi.
+- **Supabase:** candidato per backend, PostgreSQL, autenticazione e archiviazione cloud.
+- **IndexedDB:** candidato per persistenza locale nell'ambiente web.
+- **Vitest e Playwright:** strumenti proposti per test della logica e dei flussi dell'interfaccia.
+- **Python:** possibile supporto per strumenti editoriali, validazione dei pacchetti, automazioni e flussi di traduzione AI; non è previsto come linguaggio principale del motore.
+- **C#:** non previsto nello stack iniziale; potrà essere valutato per necessità specifiche future.
+
+### 11.3 Separazione dei livelli
+
+1. **Core/Engine:** stato della partita, regole, validazione delle azioni e risoluzione degli esiti. Non deve dipendere da React, dal browser o da API specifiche di un sistema operativo.
+2. **Domains:** sistemi di personaggi, attributi, abilità, inventario, equipaggiamento, combattimento, missioni, esplorazione, bestiario e progressione.
+3. **Chapter Runtime:** caricamento e interpretazione di pacchetti di contenuto strutturati e controllati.
+4. **UI:** interfaccia React e componenti visivi, separati dalle regole.
+5. **Persistence:** salvataggi locali, versionamento e migrazioni dei dati.
+6. **Sync/Backend:** account, profili, catalogo, acquisti e sincronizzazione cloud.
+7. **Platform Adapters:** integrazioni specifiche per browser, iOS, Android e desktop.
+
+### 11.4 Principi tecnici
+
+- Le regole devono poter essere eseguite e testate senza avviare l'interfaccia.
+- L'interfaccia comunica con il motore tramite API interne definite.
+- Le funzioni specifiche del dispositivo passano attraverso adattatori.
+- Il motore deve supportare il funzionamento offline nei limiti stabiliti per il capitolo e per la licenza.
+- I pacchetti dei capitoli devono usare dati strutturati e meccaniche supportate dal motore, senza eseguire codice arbitrario non verificato.
+- La compatibilità con ogni piattaforma dovrà essere verificata con build e test reali: la scelta di uno stack condiviso non garantisce automaticamente la pubblicazione sugli store.
+
+### 11.5 Stato
+
+La presente sezione documenta la direzione tecnica raccomandata e le alternative considerate. È una **proposta tecnica da confermare**, non una scelta definitiva dello stack né una dichiarazione di funzionalità già implementate. Prima dell'adozione andranno verificati requisiti aggiornati, costi, licenze, sicurezza e vincoli degli store.
+
