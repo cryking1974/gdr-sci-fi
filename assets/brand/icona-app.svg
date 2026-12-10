@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">GDR SCI-FI app icon</title>
+<defs><radialGradient id="b"><stop stop-color="#28154d"/><stop offset="1" stop-color="#050816"/></radialGradient><linearGradient id="r"><stop stop-color="#e7bd63"/><stop offset=".5" stop-color="#a46cff"/><stop offset="1" stop-color="#42d9f4"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="9" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="512" height="512" rx="112" fill="url(#b)"/>
+<circle cx="256" cy="256" r="190" fill="none" stroke="url(#r)" stroke-width="23" filter="url(#g)"/>
+<circle cx="256" cy="256" r="151" fill="#111333" stroke="#7d70c7" stroke-width="5"/>
+<path d="M256 80 220 205 280 250 222 315 260 432" fill="none" stroke="#f4edff" stroke-width="18" filter="url(#g)"/>
+<path d="M145 260Q256 105 367 260Q256 408 145 260Z" fill="none" stroke="#42d9f4" stroke-width="10"/>
+<circle cx="256" cy="256" r="32" fill="#c6a5ff" filter="url(#g)"/>
+</svg>
