@@ -31,6 +31,7 @@ export interface CharacterSkill {
   name: string;
   kind: SkillKind;
   governingAttribute: AttributeKey;
+  catalogId?: string;
 }
 
 export interface Character {
@@ -134,6 +135,7 @@ function validateSkills(value: unknown): asserts value is CharacterSkill[] {
     if (!isAttributeKey(candidate.governingAttribute)) {
       throw new CharacterValidationError("L'attributo principale indicato non è valido.");
     }
+    if (candidate.catalogId !== undefined) requireText(candidate.catalogId, "Identificativo competenza");
   }
 }
 
@@ -181,6 +183,9 @@ export function updateAttribute(
 }
 
 export function addSkill(character: Character, skill: CharacterSkill): Character {
+  if (skill.catalogId && character.skills.some((entry) => entry.catalogId === skill.catalogId)) {
+    throw new CharacterValidationError("Competenza già presente nella scheda.");
+  }
   const nextSkills = [...character.skills, skill];
   validateSkills(nextSkills);
 
