@@ -336,3 +336,44 @@ Il sistema deve consentire agli autori/Game Designer di definire in che modo le 
 - Effetti dell'adattamento su prove, attributi, progressione, equipaggiamento e bilanciamento.
 
 La decisione sui tre stati e sulla conservazione permanente delle capacità è confermata. Le regole numeriche e i criteri dettagliati di adattamento restano da progettare.
+
+
+## 15. Creazione del personaggio e distribuzione attributi — prototipo
+
+### Decisione generale confermata
+
+La creazione del personaggio utilizza punti da distribuire tra i sei attributi universali. Non si usano valori liberi inseriti manualmente.
+
+### Parametri provvisori del prototipo
+
+Per rendere concreta e verificabile l'interfaccia è stata adottata una prima configurazione dimostrativa:
+
+- Budget iniziale: **72 punti**.
+- Valore minimo alla creazione: **6 punti per attributo**.
+- Valore massimo alla creazione: **18 punti per attributo**.
+- I punti sono interi.
+- Per completare la creazione occorre distribuire esattamente il budget.
+- I sei attributi restano quelli condivisi: Forza, Destrezza, Costituzione, Intelligenza, Saggezza e Carisma.
+
+Questi numeri sono **parametri provvisori di prototipo**, non bilanciamento definitivo approvato. Sono centralizzati nel motore per poterli modificare senza riscrivere l'interfaccia.
+
+### Separazione tra creazione e progressione
+
+Il limite massimo di 18 riguarda esclusivamente la distribuzione iniziale del prototipo. Il modello del personaggio e le funzioni di aggiornamento non impongono un tetto massimo generale: i test verificano che un personaggio possa conservare attributi superiori a 100.
+
+Le regole di crescita, i costi per aumentare gli attributi, i livelli e le fasce di potenza non sono ancora definiti. La creazione iniziale non anticipa tali regole.
+
+### Implementazione del prototipo
+
+- Il motore espone parametri e validazione della distribuzione.
+- Il motore rifiuta budget incompleti, valori frazionari e valori fuori dai limiti iniziali provvisori.
+- L'interfaccia sostituisce l'inserimento manuale con controlli incrementa/decrementa.
+- Il giocatore vede punti distribuiti e rimanenti.
+- La creazione è possibile solo quando il budget è distribuito esattamente.
+- Gli attributi della scheda sono visualizzati senza modifica manuale libera; la progressione sarà collegata a regole dedicate.
+- Il salvataggio locale esistente continua a conservare la scheda.
+- L'inserimento manuale delle abilità resta uno strumento provvisorio di test e non rappresenta il catalogo definitivo.
+
+### Stato
+
+La distribuzione tramite punti è una scelta confermata. I valori 72 / minimo 6 / massimo iniziale 18 sono provvisori e richiedono una successiva verifica di bilanciamento con il Game Designer.
