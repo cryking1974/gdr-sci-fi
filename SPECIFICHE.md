@@ -99,6 +99,45 @@ La piattaforma dovrà poter ospitare capitoli appartenenti a generi e ambientazi
 
 L'elenco è aperto: nuovi generi e ambientazioni potranno essere aggiunti senza modificare il nucleo del motore.
 
+### 8.1 Schermata principale del catalogo
+
+Dopo l'accesso, il giocatore raggiungerà il catalogo delle avventure. La schermata dovrà comprendere:
+
+- Intestazione GDR SCI-FI e accesso al profilo.
+- Area principale **Esplora i mondi**.
+- Generi presentati tramite riquadri illustrati e selezionabili.
+- Sezione **La mia libreria**, con i capitoli già installati.
+- Accesso rapido alle partite in corso, quando presenti.
+- Ricerca e filtri per genere e stato del capitolo.
+
+### 8.2 Scheda del capitolo
+
+Ogni capitolo avrà una propria scheda con:
+
+- Immagine di copertina, titolo e genere.
+- Breve descrizione e presentazione dell'ambientazione.
+- Lingue disponibili.
+- Dimensione del download.
+- Versione del capitolo e compatibilità con il motore.
+- Stato: disponibile, non installato, in download, installato o aggiornamento disponibile.
+- Indicazione chiara della disponibilità offline.
+- Azione contestuale: **Scarica**, **Avvia**, **Aggiorna** o **Rimuovi**.
+
+### 8.3 Installazione e utilizzo
+
+- Il giocatore scarica soltanto i capitoli che desidera.
+- Il download mostra avanzamento, dimensione e possibilità di annullamento.
+- Un capitolo installato può essere avviato anche senza connessione, nei limiti dei contenuti già scaricati.
+- La rimozione di un capitolo non deve cancellare automaticamente i salvataggi del giocatore.
+- Gli aggiornamenti devono indicare versione e modifiche rilevanti.
+- Se un aggiornamento è necessario per la compatibilità, il gioco deve spiegarlo prima di impedire l'avvio.
+
+### 8.4 Adattamento ai dispositivi
+
+- **Smartphone:** navigazione verticale, schede a tutta larghezza o griglia compatta, comandi touch ampi.
+- **Desktop:** griglia di copertine più ampia, filtri laterali e maggiori informazioni visibili.
+- Le funzioni e i contenuti devono essere equivalenti su tutte le piattaforme; cambia la disposizione, non ciò che il giocatore può fare.
+
 ## 9. Prima avventura: Ombre sul Castello
 
 Decisioni già concordate:
@@ -131,7 +170,8 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Motore indipendente dai capitoli | Definito come principio architetturale |
 | Capitoli separati e scaricabili | Definiti come requisito |
 | Generi delle avventure | Elenco iniziale definito e aperto |
+| Struttura del catalogo | Definita a livello funzionale |
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
-| Schermata principale e catalogo capitoli | Da progettare |
+| Dettaglio grafico della schermata catalogo | Da progettare |
 | Implementazione | Non iniziata |
