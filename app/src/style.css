@@ -173,3 +173,21 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none; }
   .archive-item-actions { width: 100%; justify-content: flex-end; }
   .active-mark { margin-left: auto; }
 }
+
+/* Selettore competenze da catalogo */
+.competency-picker{border-top:1px solid var(--line);padding-top:22px}
+.competency-heading{margin-bottom:12px}
+.competency-heading h3,.catalog-browser h3{margin:0;font-size:17px}
+.competency-heading .helper{margin-bottom:0;max-width:620px}
+.competency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.competency-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(10,9,18,.42)}
+.competency-card.suggested{border-color:#66518f;background:linear-gradient(145deg,#211a35,#151421)}
+.competency-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;color:#8d879f;font-size:9px}
+.competency-card-top b{color:var(--cyan);font-size:9px;text-align:right}
+.competency-card>strong{color:#f4efff;font-size:12px}
+.competency-card p{color:#9c96ad;font-size:10px;line-height:1.5;margin:0;flex:1}
+.competency-card .secondary-button{margin-top:2px;padding:9px 12px;font-size:10px}
+.catalog-browser{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.catalog-filter{width:100%;margin:0 0 14px;padding:11px 12px;border:1px solid #38304e;border-radius:9px;background:#100f1b;color:#fff}
+.catalog-empty{color:#918ba3;font-size:11px}
+@media(max-width:640px){.competency-grid{grid-template-columns:1fr}}
