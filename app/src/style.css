@@ -97,3 +97,44 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none; }
   .skill-row { align-items: flex-start; }
   .skill-attribute { max-width: 110px; }
 }
+
+
+/* Creazione personaggio: distribuzione punti */
+.allocation-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0 8px;
+  padding: 16px 18px;
+  border: 1px solid #3b3155;
+  border-radius: 13px;
+  background: linear-gradient(120deg, #211a35, #171626);
+}
+.allocation-summary > div:first-child { display: grid; gap: 5px; }
+.allocation-summary strong { color: var(--cyan); font: 700 30px 'DM Mono', monospace; line-height: 1; }
+.allocation-summary strong.points-negative { color: #ff8296; }
+.allocation-total { display: grid; gap: 5px; text-align: right; color: #8d879f; font-size: 10px; }
+.allocation-total b { color: #e8e2f5; font: 600 13px 'DM Mono', monospace; }
+.allocation-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.allocation-controls { display: flex; align-items: center; gap: 9px; }
+.allocation-controls strong { min-width: 24px; text-align: center; color: #f4efff; font: 700 18px 'DM Mono', monospace; }
+.allocation-button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #4a4162;
+  border-radius: 8px;
+  background: #211b32;
+  color: var(--cyan);
+  font-size: 18px;
+  line-height: 1;
+}
+.allocation-button:disabled { opacity: .28; cursor: not-allowed; }
+.attribute-value { display: block; margin-top: 9px; color: #f4efff; font: 700 22px 'DM Mono', monospace; }
+@media (max-width: 640px) {
+  .allocation-summary { padding: 13px; }
+  .allocation-card { align-items: flex-start; flex-direction: column; }
+  .allocation-controls { width: 100%; justify-content: space-between; }
+}
