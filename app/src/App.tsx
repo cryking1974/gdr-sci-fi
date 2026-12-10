@@ -57,6 +57,10 @@ export default function App() {
     }
   }, [archive]);
 
+  useEffect(() => {
+    if (showCreator) window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [showCreator, creatorStep]);
+
   const spentPoints = useMemo(
     () => ATTRIBUTE_KEYS.reduce((sum, key) => sum + allocation[key], 0),
     [allocation]
