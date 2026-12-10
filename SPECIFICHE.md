@@ -431,3 +431,19 @@ Questa sezione registra la direzione approvata e separa le proposte ancora da co
 - Il dettaglio di quali altre azioni consumano tempo, la durata dei turni esplorativi e le regole specifiche di reazione restano da definire.
 
 Questa decisione definisce il principio del mondo reattivo, non le singole logiche di nemici, pattuglie o trappole.
+
+
+## 25. Mappa di esplorazione — decisione confermata
+
+- Durante l'esplorazione è sempre visibile una **mini-mappa**.
+- Il giocatore può aprire anche una **mappa grande** per consultare la struttura dell'area.
+- La mappa rappresenta la griglia, la posizione e l'orientamento del personaggio, le aree visitate e i passaggi scoperti.
+- La mini-mappa e la mappa grande devono rispettare le informazioni effettivamente conosciute dal personaggio: le aree sconosciute non vengono rivelate automaticamente.
+- Le mappe sono strumenti di consultazione e non consumano tempo di gioco.
+
+### Aspetti ancora da definire
+
+- Quali simboli e dettagli sono mostrati sulla mini-mappa.
+- Se la mappa grande può essere annotata dal giocatore.
+- Se indizi, scansioni o strumenti possono rivelare porzioni di mappa non ancora visitate.
+- La rappresentazione di piani, livelli e collegamenti verticali.
