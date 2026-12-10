@@ -409,3 +409,30 @@ La vecchia chiave di salvataggio non viene cancellata durante la migrazione, cos
 ### Stato
 
 Archivio multi-personaggio, selezione, duplicazione, eliminazione e backup JSON sono implementati nell'interfaccia. La build automatica deve essere verificata prima di dichiarare completato il controllo.
+
+
+## 17. Competenze standard e specializzazioni per ambientazione
+
+La progettazione del catalogo e delle regole delle competenze è registrata nel documento dedicato **`COMPETENZE.md`**, che costituisce il riferimento specifico per questo sistema.
+
+### Decisioni confermate
+
+- Il sistema adotta un **nucleo universale di competenze con specializzazioni per ambientazione**.
+- Le competenze possono essere ottenute alla creazione del personaggio oppure acquisite durante il gioco.
+- Le competenze native, ottenute in creazione, devono essere più potenti delle corrispondenti competenze acquisite.
+- Ogni competenza possiede un livello numerico.
+- Le fasce descrittive associate ai livelli hanno funzione esclusivamente scenica e non producono modificatori.
+- Alcune azioni richiedono il possesso di una competenza e un livello minimo. Requisiti ed effetti sono definiti per singola azione.
+- Le competenze e i relativi progressi restano nel personaggio quando cambia ambientazione, applicando le regole di compatibilità contestuale già definite.
+- Il giocatore seleziona voci da cataloghi controllati e non può creare liberamente competenze tramite testo libero.
+
+### Conseguenze per il prototipo
+
+L'inserimento manuale di abilità/competenze presente nell'interfaccia attuale è da considerare uno strumento temporaneo di test. Non rappresenta il sistema definitivo e dovrà essere sostituito da selezione da catalogo quando il modello sarà progettato e implementato.
+
+Le voci già presenti nei salvataggi dovranno essere conservate durante la futura migrazione, senza cancellazioni o associazioni arbitrarie.
+
+### Aspetti ancora da progettare
+
+Catalogo universale definitivo, attributi di riferimento, progressione, vantaggio tecnico delle competenze native, specializzazioni, requisiti delle azioni, formule di prova e bilanciamento restano da definire. Gli esempi e i numeri riportati in `COMPETENZE.md` non costituiscono regole approvate.
+
