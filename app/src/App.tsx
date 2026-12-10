@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   ATTRIBUTE_KEYS,
+  CHARACTER_CREATION_RULES,
   addSkill,
-  createCharacter,
-  updateAttribute,
+  createCharacterFromAllocation,
   type AttributeKey,
   type Attributes,
   type Character,
@@ -20,19 +20,14 @@ const ATTRIBUTE_LABELS: Record<AttributeKey, string> = {
   carisma: "Carisma"
 };
 
-const EMPTY_ATTRIBUTES: Record<AttributeKey, string> = {
-  forza: "",
-  destrezza: "",
-  costituzione: "",
-  intelligenza: "",
-  saggezza: "",
-  carisma: ""
-};
+const INITIAL_ATTRIBUTES: Attributes = Object.fromEntries(
+  ATTRIBUTE_KEYS.map((key) => [key, 12])
+) as Attributes;
 
 export default function App() {
   const [character, setCharacter] = useState<Character | null>(() => loadCharacter());
   const [name, setName] = useState("");
-  const [attributeInputs, setAttributeInputs] = useState(EMPTY_ATTRIBUTES);
+  const [allocation, setAllocation] = useState<Attributes>(INITIAL_ATTRIBUTES);
   const [skillName, setSkillName] = useState("");
   const [skillKind, setSkillKind] = useState<SkillKind>("competency");
   const [skillAttribute, setSkillAttribute] = useState<AttributeKey>("intelligenza");
@@ -49,40 +44,40 @@ export default function App() {
     }
   }, [character]);
 
-  const completedAttributes = useMemo(
-    () => ATTRIBUTE_KEYS.every((key) =>
-      attributeInputs[key].trim() !== "" &&
-      Number.isFinite(Number(attributeInputs[key]))
-    ),
-    [attributeInputs]
+  const spentPoints = useMemo(
+    () => ATTRIBUTE_KEYS.reduce((sum, key) => sum + allocation[key], 0),
+    [allocation]
   );
+  const remainingPoints = CHARACTER_CREATION_RULES.totalPoints - spentPoints;
+  const allocationValid = remainingPoints === 0;
+
+  function changeAllocation(key: AttributeKey, delta: number) {
+    setAllocation((current) => {
+      const nextValue = current[key] + delta;
+      if (
+        nextValue < CHARACTER_CREATION_RULES.minimumPerAttribute ||
+        nextValue > CHARACTER_CREATION_RULES.maximumAtCreation ||
+        (delta > 0 && remainingPoints <= 0)
+      ) return current;
+      return { ...current, [key]: nextValue };
+    });
+  }
 
   function createNewCharacter(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!completedAttributes || !name.trim()) return;
-
-    const attributes = Object.fromEntries(
-      ATTRIBUTE_KEYS.map((key) => [key, Number(attributeInputs[key])])
-    ) as Attributes;
+    if (!allocationValid || !name.trim()) return;
 
     try {
-      const next = createCharacter({
+      const next = createCharacterFromAllocation({
         id: crypto.randomUUID(),
         name,
-        attributes
+        attributes: allocation
       });
       setCharacter(next);
       setMessage("Personaggio creato");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Errore nella creazione");
     }
-  }
-
-  function changeAttribute(key: AttributeKey, rawValue: string) {
-    if (!character || rawValue.trim() === "") return;
-    const value = Number(rawValue);
-    if (!Number.isFinite(value)) return;
-    setCharacter(updateAttribute(character, key, value));
   }
 
   function addNewSkill(event: React.FormEvent<HTMLFormElement>) {
@@ -107,7 +102,7 @@ export default function App() {
     removeCharacter();
     setCharacter(null);
     setName("");
-    setAttributeInputs(EMPTY_ATTRIBUTES);
+    setAllocation(INITIAL_ATTRIBUTES);
     setMessage("Personaggio rimosso dal dispositivo");
   }
 
@@ -118,15 +113,15 @@ export default function App() {
           <span className="brand-mark">G</span>
           <span>GDR <b>SCI-FI</b></span>
         </a>
-        <span className="build-tag">PROTOTIPO · MOTORE RPG 0.1</span>
+        <span className="build-tag">PROTOTIPO · MOTORE RPG 0.2</span>
       </header>
 
       <section className="intro">
         <p className="eyebrow">IL TUO VIAGGIO COMINCIA QUI</p>
         <h1>Scheda <span>personaggio</span></h1>
         <p className="lead">
-          Il primo pannello collegato al motore RPG. I valori sono scelti dal Game Designer:
-          qui non imponiamo ancora regole di bilanciamento.
+          Distribuisci i punti tra i sei attributi. Il personaggio conserva i propri valori
+          mentre viaggia tra avventure e ambientazioni.
         </p>
       </section>
 
@@ -135,7 +130,7 @@ export default function App() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">NUOVO PERSONAGGIO</p>
-              <h2>Creiamo le fondamenta</h2>
+              <h2>Distribuzione attributi</h2>
             </div>
             <span className="step-number">01</span>
           </div>
@@ -150,36 +145,57 @@ export default function App() {
               required
             />
 
+            <div className="allocation-summary" aria-live="polite">
+              <div>
+                <span className="eyebrow">PUNTI RIMANENTI</span>
+                <strong className={remainingPoints < 0 ? "points-negative" : ""}>{remainingPoints}</strong>
+              </div>
+              <div className="allocation-total">
+                <span>Distribuiti</span>
+                <b>{spentPoints} / {CHARACTER_CREATION_RULES.totalPoints}</b>
+              </div>
+            </div>
+
             <div className="section-heading attributes-heading">
               <div>
-                <p className="eyebrow">I SEI ATTRIBUTI BASE</p>
+                <p className="eyebrow">I SEI ATTRIBUTI UNIVERSALI</p>
                 <h2>Caratteristiche</h2>
               </div>
-              <span className="muted-note">Valori da definire</span>
+              <span className="muted-note">
+                Min {CHARACTER_CREATION_RULES.minimumPerAttribute} · Max {CHARACTER_CREATION_RULES.maximumAtCreation}
+              </span>
             </div>
             <div className="attribute-grid">
               {ATTRIBUTE_KEYS.map((key) => (
-                <label className="attribute-card" key={key}>
+                <div className="attribute-card allocation-card" key={key}>
                   <span>{ATTRIBUTE_LABELS[key]}</span>
-                  <input
-                    type="number"
-                    step="any"
-                    value={attributeInputs[key]}
-                    onChange={(event) => setAttributeInputs((current) => ({
-                      ...current,
-                      [key]: event.target.value
-                    }))}
-                    placeholder="—"
-                    required
-                  />
-                </label>
+                  <div className="allocation-controls">
+                    <button
+                      type="button"
+                      className="allocation-button"
+                      onClick={() => changeAllocation(key, -1)}
+                      disabled={allocation[key] <= CHARACTER_CREATION_RULES.minimumPerAttribute}
+                      aria-label={`Riduci ${ATTRIBUTE_LABELS[key]}`}
+                    >−</button>
+                    <strong>{allocation[key]}</strong>
+                    <button
+                      type="button"
+                      className="allocation-button"
+                      onClick={() => changeAllocation(key, 1)}
+                      disabled={remainingPoints <= 0 || allocation[key] >= CHARACTER_CREATION_RULES.maximumAtCreation}
+                      aria-label={`Aumenta ${ATTRIBUTE_LABELS[key]}`}
+                    >+</button>
+                  </div>
+                </div>
               ))}
             </div>
             <p className="helper">
-              Non sono stati stabiliti valori minimi, massimi o iniziali. Inserisci valori
-              provvisori per provare la scheda.
+              Regole provvisorie del prototipo: {CHARACTER_CREATION_RULES.totalPoints} punti totali,
+              minimo {CHARACTER_CREATION_RULES.minimumPerAttribute} e massimo
+              { " " }{CHARACTER_CREATION_RULES.maximumAtCreation} per attributo alla creazione.
+              La progressione successiva potrà superare questi valori.
             </p>
-            <button className="primary-button" type="submit" disabled={!name.trim() || !completedAttributes}>
+            <button className="primary-button" type="submit" disabled={!name.trim() || !allocationValid}>
               Crea personaggio <span aria-hidden="true">→</span>
             </button>
           </form>
@@ -202,20 +218,14 @@ export default function App() {
                 <p className="eyebrow">CARATTERISTICHE</p>
                 <h2>Attributi base</h2>
               </div>
-              <span className="muted-note">Modificabili</span>
+              <span className="muted-note">Scheda persistente</span>
             </div>
             <div className="attribute-grid">
               {ATTRIBUTE_KEYS.map((key) => (
-                <label className="attribute-card" key={key}>
+                <div className="attribute-card" key={key}>
                   <span>{ATTRIBUTE_LABELS[key]}</span>
-                  <input
-                    type="number"
-                    step="any"
-                    value={character.attributes[key]}
-                    onChange={(event) => changeAttribute(key, event.target.value)}
-                    aria-label={ATTRIBUTE_LABELS[key]}
-                  />
-                </label>
+                  <strong className="attribute-value">{character.attributes[key]}</strong>
+                </div>
               ))}
             </div>
           </section>
@@ -233,7 +243,7 @@ export default function App() {
               <div className="empty-state">
                 <span className="empty-icon">✳</span>
                 <p>Nessuna abilità o competenza inserita.</p>
-                <small>La struttura è pronta; il catalogo e le regole li definiremo insieme.</small>
+                <small>Il catalogo verrà collegato in un incremento successivo.</small>
               </div>
             ) : (
               <div className="skill-list">
@@ -254,7 +264,7 @@ export default function App() {
             )}
 
             <form className="skill-form" onSubmit={addNewSkill}>
-              <label className="field-label" htmlFor="skill-name">Aggiungi capacità</label>
+              <label className="field-label" htmlFor="skill-name">Aggiungi capacità (strumento provvisorio)</label>
               <input
                 id="skill-name"
                 className="text-input"
@@ -295,7 +305,7 @@ export default function App() {
 
       <footer className="footer">
         <span>GDR SCI-FI</span>
-        <span>{message || "Motore RPG · Primo incremento"}</span>
+        <span>{message || "Motore RPG · Creazione personaggio 0.2"}</span>
       </footer>
     </main>
   );
