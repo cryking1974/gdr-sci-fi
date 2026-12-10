@@ -264,3 +264,41 @@ La presente sezione documenta la direzione tecnica raccomandata e le alternative
 ### Verifica
 
 Il codice e i test sono stati aggiunti al repository. L'esito effettivo del workflow automatico dovrà essere controllato prima di dichiarare superata la verifica.
+
+## 13. Secondo incremento implementato — interfaccia della scheda personaggio
+
+È stata aggiunta la prima interfaccia React collegata direttamente al modello TypeScript del motore, nella cartella `app/`.
+
+### Funzioni presenti
+
+- Creazione di un personaggio con nome e inserimento manuale dei sei attributi base.
+- Visualizzazione e modifica degli attributi.
+- Inserimento di abilità e competenze.
+- Scelta del tipo (abilità o competenza) e dell'attributo principale associato.
+- Visualizzazione delle capacità registrate nella scheda.
+- Salvataggio automatico nel `localStorage` del browser e ripristino all'apertura.
+- Rimozione del personaggio salvato sul dispositivo.
+- Interfaccia responsive per schermi desktop e smartphone.
+
+L'interfaccia importa e usa le funzioni del motore in `motore/src`: non duplica le regole del modello.
+
+### Limiti e decisioni ancora aperte
+
+- I valori degli attributi sono inseriti manualmente: non esistono ancora valori iniziali, limiti o formule approvate.
+- Non sono implementati punti, livelli, bonus o calcoli derivati.
+- L'associazione tra capacità e attributo principale è registrata ma non produce ancora modificatori.
+- Il salvataggio è locale al browser corrente; non è sincronizzato tra dispositivi e non è un salvataggio cloud.
+- Non sono ancora implementati account, scelta del genere/ambientazione, cataloghi ufficiali di abilità o strumenti editoriali.
+- La build automatica dell'interfaccia è configurata tramite GitHub Actions; il suo esito va controllato prima di dichiarare completato il controllo.
+
+### Avvio in ambiente di sviluppo
+
+Dalla cartella `app/`:
+```bash
+npm install
+npm run dev
+```
+Per verificare la build:
+```bash
+npm run build
+```
