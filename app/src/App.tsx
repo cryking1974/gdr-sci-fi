@@ -250,7 +250,7 @@ export default function App() {
           <span className="brand-mark">G</span>
           <span>GDR <b>SCI-FI</b></span>
         </a>
-        <span className="build-tag">ALPHA · COMPETENZE 0.4</span>
+        <span className="build-tag">ALPHA · CREAZIONE 0.5</span>
       </header>
 
       <section className="intro">
