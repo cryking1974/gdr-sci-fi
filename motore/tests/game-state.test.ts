@@ -210,7 +210,8 @@ describe("Game State CORE 0.1", () => {
   });
 
   it("valida anche la struttura interna del personaggio persistente", () => {
-    const invalid = {
+    const invalidSave = {
+      schemaVersion: 1,
       ...fixture,
       characters: [{
         character: {
@@ -221,7 +222,7 @@ describe("Game State CORE 0.1", () => {
       }]
     };
 
-    expect(() => createGameState(invalid)).toThrow();
+    expect(() => deserializeGameState(JSON.stringify(invalidSave))).toThrow();
   });
 
   it("rifiuta versioni dello schema non supportate", () => {
