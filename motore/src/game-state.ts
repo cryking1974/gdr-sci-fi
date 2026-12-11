@@ -57,6 +57,8 @@ export interface GameRun {
   id: string;
   characterId: string;
   adventureId: string;
+  /** Versione immutabile del contenuto fissata all'avvio della Run. */
+  contentVersion: string;
   status: RunStatus;
   /** Stato narrativo e simulativo specifico di questa partita. */
   worldState: JsonObject;
@@ -192,6 +194,7 @@ export function createGameState(input: Omit<GameState, "schemaVersion">): GameSt
     requireText(run.id, "ID partita");
     requireText(run.characterId, "ID personaggio della partita");
     requireText(run.adventureId, "ID avventura della partita");
+    requireText(run.contentVersion, "Versione contenuto della partita");
     if (!characterIds.has(run.characterId)) {
       throw new GameStateValidationError(`Il personaggio ${run.characterId} della partita non esiste nello stato.`);
     }
@@ -237,6 +240,10 @@ export function startRun(state: GameState, input: StartRunInput): GameState {
   if (state.runs.some((run) => run.id === input.id)) {
     throw new GameStateValidationError(`Partita duplicata: ${input.id}.`);
   }
+  const adventure = state.adventures.find((entry) => entry.id === input.adventureId);
+  if (!adventure) {
+    throw new GameStateValidationError(`L'avventura ${input.adventureId} non esiste nello stato.`);
+  }
 
   return createGameState({
     profile: state.profile,
@@ -248,6 +255,7 @@ export function startRun(state: GameState, input: StartRunInput): GameState {
         id: input.id,
         characterId: input.characterId,
         adventureId: input.adventureId,
+        contentVersion: adventure.contentVersion,
         status: "active",
         worldState: input.worldState ?? {},
         localInventory: input.initialInventory ?? []
