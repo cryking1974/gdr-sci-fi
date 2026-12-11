@@ -579,3 +579,15 @@ Le operazioni e i relativi casi di errore sono coperti dai test automatici in `m
 L'operazione rifiuta identificativi di Run inesistenti e riapplica la validazione completa del Game State. Lo stato precedente resta invariato. Non applica regole di progressione, trasferimento degli oggetti o modifica dello stato di chiusura: tali regole restano da definire.
 
 La workflow **Verifica motore RPG** sul commit `e3048b3b46873b6cc64a5fad2103b2dcf6d2c8d5` ha completato con esito positivo il controllo TypeScript e i test automatici, inclusi i nuovi casi per l'aggiornamento dello snapshot.
+
+### Validazione robusta dei salvataggi — CORE 0.1
+
+La validazione del Game State ora controlla anche la struttura annidata dei dati ricevuti:
+- profilo, personaggi, avventure e partite devono avere la struttura prevista;
+- ogni personaggio persistente viene validato attraverso il modello canonico del personaggio;
+- la versione dello schema del personaggio deve essere supportata;
+- i dati JSON malformati vengono rifiutati prima di essere accettati nello stato.
+
+Sono stati aggiunti test per salvataggi con struttura principale incompleta e personaggi con attributi non validi. La workflow **Verifica motore RPG** sul commit `f3623bc1aaf3970b7136423a54263dcc37c6524b` ha completato con esito positivo il controllo TypeScript e tutti i test.
+
+Una prima esecuzione dei nuovi test aveva evidenziato un errore di tipizzazione nel test stesso, non nel motore. Il test è stato corretto e la revisione successiva ha superato la verifica completa.
