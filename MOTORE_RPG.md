@@ -568,7 +568,7 @@ La chiusura non trasferisce oggetti, non converte risorse e non modifica il pers
 Le operazioni e i relativi casi di errore sono coperti dai test automatici in `motore/tests/game-state.test.ts`.
 
 
-**Nota di verifica delle operazioni Run:** i test per avvio, recupero, chiusura e dotazione iniziale sono stati aggiunti. Una prima esecuzione CI ha controllato un commit intermedio, precedente all'aggiornamento degli export pubblici, e ha quindi fallito il controllo TypeScript. Gli export sono stati corretti nei commit successivi; non è ancora disponibile un'esecuzione CI positiva sulla revisione completa delle operazioni Run. Non dichiarare questo sotto-incremento verificato fino al superamento della workflow.
+**Verifica delle operazioni Run:** la workflow GitHub Actions sul commit `9269d9c956e17837b3ac80396bc9d106f2d926aa` ha completato con esito positivo il controllo TypeScript e i test automatici per avvio, recupero, chiusura e dotazione iniziale. La precedente esecuzione fallita riguardava un commit intermedio, prima della correzione degli export pubblici.
 
 ### Aggiornamento dello snapshot di una Run — CORE 0.1
 
