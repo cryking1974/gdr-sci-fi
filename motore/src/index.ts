@@ -23,6 +23,9 @@ export type {
 export {
   GameStateValidationError,
   createGameState,
+  closeRun,
+  findRun,
+  startRun,
   deserializeGameState,
   serializeGameState
 } from "./game-state.js";
@@ -39,7 +42,8 @@ export type {
   JsonValue,
   PersistentCharacter,
   PlayerProfile,
-  RunStatus
+  RunStatus,
+  StartRunInput
 } from "./game-state.js";
 
 export { COMPETENCY_CATALOG } from "./competencies.js";
