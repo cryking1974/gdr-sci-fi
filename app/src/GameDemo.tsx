@@ -87,20 +87,6 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
     return () => window.removeEventListener("keydown", handleKey);
   }, [handleKey]);
 
-  const nearby = useMemo(() => {
-    const d = DELTAS[facing];
-    return isOpen({ x: position.x + d.x, y: position.y + d.y });
-  }, [facing, position]);
-
-  const sideOpenings = useMemo(() => {
-    const leftDirection = DELTAS[((facing + 3) % 4) as Direction];
-    const rightDirection = DELTAS[((facing + 1) % 4) as Direction];
-    return {
-      left: isOpen({ x: position.x + leftDirection.x, y: position.y + leftDirection.y }),
-      right: isOpen({ x: position.x + rightDirection.x, y: position.y + rightDirection.y })
-    };
-  }, [facing, position]);
-
   const depthView = useMemo(() => {
     const forward = DELTAS[facing];
     const left = DELTAS[((facing + 3) % 4) as Direction];
