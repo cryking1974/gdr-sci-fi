@@ -1,0 +1,227 @@
+/**
+ * CORE 0.1 - modello centrale dello stato di gioco.
+ *
+ * Questo modulo definisce strutture e validazioni, non regole di progressione,
+ * trasferimento, economia o simulazione del mondo.
+ */
+
+import type { Character } from "./character.js";
+
+export type JsonPrimitive = string | number | boolean | null;
+export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
+export type JsonObject = { [key: string]: JsonValue };
+
+export type ItemTransferPolicy = "portable" | "local-only" | "author-approved";
+
+export interface InventoryItem {
+  id: string;
+  templateId: string;
+  name: string;
+  quantity: number;
+  transferPolicy: ItemTransferPolicy;
+}
+
+export interface CharacterProgression {
+  /** Livello persistente. Le soglie e le regole di avanzamento sono da definire. */
+  level: number;
+  /** Esperienza persistente. Le formule di assegnazione e spesa sono da definire. */
+  experience: number;
+}
+
+export interface PersistentCharacter {
+  character: Character;
+  progression: CharacterProgression;
+}
+
+export interface PlayerProfile {
+  id: string;
+  /** Oggetti conservati nell'hub, separati dagli inventari delle singole Run. */
+  permanentStorage: InventoryItem[];
+}
+
+export interface AdventureDefinition {
+  id: string;
+  title: string;
+  settingId: string;
+  contentVersion: string;
+  recommendedLevelRange: {
+    min: number;
+    max: number;
+  };
+}
+
+export type RunStatus = "active" | "completed" | "abandoned";
+
+export interface GameRun {
+  id: string;
+  characterId: string;
+  adventureId: string;
+  status: RunStatus;
+  /** Stato narrativo e simulativo specifico di questa partita. */
+  worldState: JsonObject;
+  /** Inventario locale: non confluisce automaticamente nel deposito dell'hub. */
+  localInventory: InventoryItem[];
+}
+
+export interface GameState {
+  schemaVersion: 1;
+  profile: PlayerProfile;
+  characters: PersistentCharacter[];
+  adventures: AdventureDefinition[];
+  runs: GameRun[];
+}
+
+export class GameStateValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "GameStateValidationError";
+  }
+}
+
+function requireText(value: unknown, field: string): asserts value is string {
+  if (typeof value !== "string" || value.trim().length === 0) {
+    throw new GameStateValidationError(`${field} deve essere una stringa non vuota.`);
+  }
+}
+
+function requireNonNegativeInteger(value: unknown, field: string): asserts value is number {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0) {
+    throw new GameStateValidationError(`${field} deve essere un numero intero non negativo.`);
+  }
+}
+
+function validateInventory(items: unknown, field: string): asserts items is InventoryItem[] {
+  if (!Array.isArray(items)) {
+    throw new GameStateValidationError(`${field} deve essere una lista.`);
+  }
+
+  const ids = new Set<string>();
+  for (const item of items) {
+    if (typeof item !== "object" || item === null) {
+      throw new GameStateValidationError(`Ogni elemento di ${field} deve essere un oggetto valido.`);
+    }
+    const candidate = item as Record<string, unknown>;
+    requireText(candidate.id, `ID oggetto in ${field}`);
+    requireText(candidate.templateId, `Template oggetto in ${field}`);
+    requireText(candidate.name, `Nome oggetto in ${field}`);
+    requireNonNegativeInteger(candidate.quantity, `Quantità oggetto in ${field}`);
+    if (candidate.quantity === 0) {
+      throw new GameStateValidationError(`La quantità di un oggetto in ${field} deve essere maggiore di zero.`);
+    }
+    if (!["portable", "local-only", "author-approved"].includes(String(candidate.transferPolicy))) {
+      throw new GameStateValidationError(`Politica di trasferimento non valida in ${field}.`);
+    }
+    if (ids.has(candidate.id)) {
+      throw new GameStateValidationError(`ID oggetto duplicato in ${field}: ${candidate.id}.`);
+    }
+    ids.add(candidate.id);
+  }
+}
+
+function validateJsonValue(value: unknown): value is JsonValue {
+  if (value === null || typeof value === "string" || typeof value === "boolean") return true;
+  if (typeof value === "number") return Number.isFinite(value);
+  if (Array.isArray(value)) return value.every(validateJsonValue);
+  if (typeof value === "object") {
+    return Object.values(value as Record<string, unknown>).every(validateJsonValue);
+  }
+  return false;
+}
+
+export function createGameState(input: Omit<GameState, "schemaVersion">): GameState {
+  requireText(input.profile.id, "ID profilo");
+  validateInventory(input.profile.permanentStorage, "deposito permanente");
+
+  const characterIds = new Set<string>();
+  for (const entry of input.characters) {
+    requireText(entry.character.id, "ID personaggio");
+    requireNonNegativeInteger(entry.progression.level, "Livello personaggio");
+    requireNonNegativeInteger(entry.progression.experience, "Esperienza personaggio");
+    if (characterIds.has(entry.character.id)) {
+      throw new GameStateValidationError(`Personaggio duplicato: ${entry.character.id}.`);
+    }
+    characterIds.add(entry.character.id);
+  }
+
+  const adventureIds = new Set<string>();
+  for (const adventure of input.adventures) {
+    requireText(adventure.id, "ID avventura");
+    requireText(adventure.title, "Titolo avventura");
+    requireText(adventure.settingId, "ID ambientazione");
+    requireText(adventure.contentVersion, "Versione contenuto");
+    requireNonNegativeInteger(adventure.recommendedLevelRange.min, "Livello minimo consigliato");
+    requireNonNegativeInteger(adventure.recommendedLevelRange.max, "Livello massimo consigliato");
+    if (adventure.recommendedLevelRange.min > adventure.recommendedLevelRange.max) {
+      throw new GameStateValidationError("La fascia di livello consigliata dell'avventura non è valida.");
+    }
+    if (adventureIds.has(adventure.id)) {
+      throw new GameStateValidationError(`Avventura duplicata: ${adventure.id}.`);
+    }
+    adventureIds.add(adventure.id);
+  }
+
+  const runIds = new Set<string>();
+  for (const run of input.runs) {
+    requireText(run.id, "ID partita");
+    requireText(run.characterId, "ID personaggio della partita");
+    requireText(run.adventureId, "ID avventura della partita");
+    if (!characterIds.has(run.characterId)) {
+      throw new GameStateValidationError(`Il personaggio ${run.characterId} della partita non esiste nello stato.`);
+    }
+    if (!adventureIds.has(run.adventureId)) {
+      throw new GameStateValidationError(`L'avventura ${run.adventureId} della partita non esiste nello stato.`);
+    }
+    if (!["active", "completed", "abandoned"].includes(run.status)) {
+      throw new GameStateValidationError("Lo stato della partita non è valido.");
+    }
+    if (typeof run.worldState !== "object" || run.worldState === null || Array.isArray(run.worldState) ||
+        !validateJsonValue(run.worldState)) {
+      throw new GameStateValidationError("Lo stato del mondo deve essere un oggetto JSON valido.");
+    }
+    validateInventory(run.localInventory, `inventario della partita ${run.id}`);
+    if (runIds.has(run.id)) {
+      throw new GameStateValidationError(`Partita duplicata: ${run.id}.`);
+    }
+    runIds.add(run.id);
+  }
+
+  return structuredClone({
+    schemaVersion: 1 as const,
+    profile: input.profile,
+    characters: input.characters,
+    adventures: input.adventures,
+    runs: input.runs
+  });
+}
+
+export function serializeGameState(state: GameState): string {
+  const validated = createGameState({
+    profile: state.profile,
+    characters: state.characters,
+    adventures: state.adventures,
+    runs: state.runs
+  });
+  return JSON.stringify(validated);
+}
+
+export function deserializeGameState(serialized: string): GameState {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(serialized);
+  } catch {
+    throw new GameStateValidationError("Il salvataggio dello stato di gioco non contiene JSON valido.");
+  }
+  if (typeof parsed !== "object" || parsed === null) {
+    throw new GameStateValidationError("Il salvataggio dello stato di gioco non è valido.");
+  }
+  const candidate = parsed as Record<string, unknown>;
+  if (candidate.schemaVersion !== 1) {
+    throw new GameStateValidationError("Versione dello stato di gioco non supportata.");
+  }
+  return createGameState({
+    profile: candidate.profile as PlayerProfile,
+    characters: candidate.characters as PersistentCharacter[],
+    adventures: candidate.adventures as AdventureDefinition[],
+    runs: candidate.runs as GameRun[]
+  });
+}
