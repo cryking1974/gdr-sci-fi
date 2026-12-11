@@ -191,6 +191,39 @@ describe("Game State CORE 0.1", () => {
     })).toThrow("Partita non trovata");
   });
 
+  it("rifiuta salvataggi con struttura principale malformata", () => {
+    expect(() => deserializeGameState(JSON.stringify({
+      schemaVersion: 1,
+      profile: null,
+      characters: [],
+      adventures: [],
+      runs: []
+    }))).toThrow(GameStateValidationError);
+
+    expect(() => deserializeGameState(JSON.stringify({
+      schemaVersion: 1,
+      profile: fixture.profile,
+      characters: {},
+      adventures: [],
+      runs: []
+    }))).toThrow(GameStateValidationError);
+  });
+
+  it("valida anche la struttura interna del personaggio persistente", () => {
+    const invalid = {
+      ...fixture,
+      characters: [{
+        character: {
+          ...fixture.characters[0]!.character,
+          attributes: null
+        },
+        progression: fixture.characters[0]!.progression
+      }]
+    };
+
+    expect(() => createGameState(invalid)).toThrow();
+  });
+
   it("rifiuta versioni dello schema non supportate", () => {
     expect(() => deserializeGameState('{"schemaVersion":99}'))
       .toThrow("Versione dello stato di gioco non supportata.");
