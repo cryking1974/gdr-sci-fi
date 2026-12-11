@@ -141,13 +141,17 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
               <linearGradient id="corridorGlass" x2="0" y2="1"><stop stopColor="#a8d1d8" stopOpacity=".8"/><stop offset="1" stopColor="#193747"/></linearGradient>
               <linearGradient id="corridorDoor" x2="1" y2="0"><stop stopColor="#263943"/><stop offset=".5" stopColor="#87969a"/><stop offset="1" stopColor="#26343d"/></linearGradient>
               <radialGradient id="corridorGlow"><stop stopColor="#e4c28c" stopOpacity=".26"/><stop offset="1" stopColor="#e4c28c" stopOpacity="0"/></radialGradient>
+              <pattern id="stoneWall" patternUnits="userSpaceOnUse" width="142" height="290"><image href="./assets/dungeon/wall.svg" width="142" height="290" preserveAspectRatio="xMidYMid slice"/></pattern>
+              <pattern id="stoneFloor" patternUnits="userSpaceOnUse" width="440" height="200"><image href="./assets/dungeon/floor.svg" width="440" height="200" preserveAspectRatio="xMidYMid slice"/></pattern>
+              <pattern id="stoneCeiling" patternUnits="userSpaceOnUse" width="490" height="125"><image href="./assets/dungeon/ceiling.svg" width="490" height="125" preserveAspectRatio="xMidYMid slice"/></pattern>
+              <pattern id="stoneShadow" patternUnits="userSpaceOnUse" width="100" height="295"><image href="./assets/dungeon/shadow.svg" width="100" height="295" preserveAspectRatio="xMidYMid slice"/></pattern>
             </defs>
             <rect width="1000" height="560" fill="#080f15"/>
-            <polygon points="0,0 1000,0 650,158 350,158" fill="url(#corridorCeiling)"/>
-            <polygon points="0,0 350,158 350,365 0,560" fill="url(#corridorLeft)"/>
-            <polygon points="1000,0 650,158 650,365 1000,560" fill="url(#corridorRight)"/>
-            <polygon points="0,560 350,365 650,365 1000,560" fill="url(#corridorFloor)"/>
-            <rect x="350" y="158" width="300" height="207" fill="url(#corridorFarWall)"/>
+            <polygon points="0,0 1000,0 650,158 350,158" fill="url(#stoneCeiling)"/>
+            <polygon points="0,0 350,158 350,365 0,560" fill="url(#stoneWall)"/>
+            <polygon points="1000,0 650,158 650,365 1000,560" fill="url(#stoneWall)"/>
+            <polygon points="0,560 350,365 650,365 1000,560" fill="url(#stoneFloor)"/>
+            <rect x="350" y="158" width="300" height="207" fill="url(#stoneWall)"/>
             <g fill="none" stroke="#111b22" strokeWidth="5" opacity=".72">
               <path d="M0 125 L350 205 M0 275 L350 275 M0 430 L350 330"/>
               <path d="M1000 125 L650 205 M1000 275 L650 275 M1000 430 L650 330"/>
@@ -172,7 +176,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
             ) : (
               <g>
                 <path d="M38 205 L258 188 L258 390 L38 460 Z" fill="#080e13" stroke="#a4afb1" strokeWidth="9"/>
-                <path d="M53 218 L243 204 L243 376 L53 439 Z" fill="#0b1821"/>
+                <path d="M53 218 L243 204 L243 376 L53 439 Z" fill="url(#stoneShadow)"/>
                 <path d="M57 222 L112 246 L112 419 L57 438 Z" fill="url(#corridorDoor)" stroke="#87969a" strokeWidth="4"/>
                 <path d="M240 205 L197 236 L197 391 L240 377 Z" fill="url(#corridorDoor)" stroke="#87969a" strokeWidth="4"/>
                 <path d="M104 320 L111 318 M198 313 L205 311" stroke="#d6bd89" strokeWidth="5" strokeLinecap="round"/>
@@ -197,20 +201,20 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
             {nearby ? (
               <g>
                 <path d="M405 178 H595 V349 H405 Z" fill="#080f15" stroke="#aeb9ba" strokeWidth="8"/>
-                <path d="M418 190 H582 V349 H418 Z" fill="#1d2c35"/>
+                <path d="M418 190 H582 V349 H418 Z" fill="url(#stoneShadow)"/>
                 <path d="M418 190 L466 213 L466 349 L418 349 Z" fill="url(#corridorDoor)"/>
                 <path d="M582 190 L534 213 L534 349 L582 349 Z" fill="url(#corridorDoor)"/>
-                <polygon points="466,213 534,213 520,337 480,337" fill="#101e27"/>
-                <polygon points="466,213 480,337 452,349 418,349" fill="#35464f"/>
+                <polygon points="466,213 534,213 520,337 480,337" fill="url(#stoneShadow)"/>
+                <polygon points="466,213 480,337 452,349 418,349" fill="url(#stoneWall)"/>
                 <polygon points="534,213 520,337 548,349 582,349" fill="#35464f"/>
-                <polygon points="466,337 534,337 582,349 418,349" fill="#59666a"/>
+                <polygon points="466,337 534,337 582,349 418,349" fill="url(#stoneFloor)"/>
                 <path d="M480 337 L500 278 L520 337 M500 278 V349" stroke="#a7b3b3" strokeOpacity=".25" strokeWidth="3" fill="none"/>
                 <path d="M452 225 L452 337 M548 225 L548 337" stroke="#d6bd89" strokeWidth="4" strokeLinecap="round"/>
               </g>
             ) : (
               <g>
-                <path d="M350 158 H650 V365 H350 Z" fill="#56636a" stroke="#aab5b7" strokeWidth="8"/>
-                <path d="M368 176 H632 V347 H368 Z" fill="#34434b" stroke="#27343b" strokeWidth="6"/>
+                <path d="M350 158 H650 V365 H350 Z" fill="url(#stoneWall)" stroke="#aab5b7" strokeWidth="8"/>
+                <path d="M368 176 H632 V347 H368 Z" fill="url(#stoneWall)" stroke="#27343b" strokeWidth="6"/>
                 <path d="M388 195 H612 V329 H388 Z" fill="url(#corridorGlass)" stroke="#a2afb1" strokeWidth="7"/>
                 <path d="M500 195 V329 M388 263 H612" stroke="#243b46" strokeWidth="9"/>
                 <path d="M397 204 H492 V253 H397 Z M508 204 H603 V253 H508 Z" fill="#c1d9d8" opacity=".13"/>
