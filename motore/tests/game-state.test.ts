@@ -6,6 +6,7 @@ import {
   findRun,
   startRun,
   updateRunSnapshot,
+  updateRunPosition,
   deserializeGameState,
   serializeGameState,
   type GameState
@@ -36,7 +37,8 @@ const fixture: Omit<GameState, "schemaVersion"> = {
     title: "La prima spedizione",
     settingId: "sci-fi",
     contentVersion: "1.0.0",
-    recommendedLevelRange: { min: 1, max: 5 }
+    recommendedLevelRange: { min: 1, max: 5 },
+    startPosition: { mapId: "deck-01", x: 2, y: 3, facing: "north" }
   }],
   runs: [{
     id: "run-1",
@@ -44,6 +46,7 @@ const fixture: Omit<GameState, "schemaVersion"> = {
     adventureId: "adventure-1",
     contentVersion: "1.0.0",
     status: "active",
+    position: { mapId: "deck-01", x: 2, y: 3, facing: "north" },
     worldState: { location: "entry", visited: ["entry"], alarmRaised: false },
     localInventory: [
       { id: "local-1", templateId: "access-card", name: "Scheda di accesso", quantity: 1, transferPolicy: "author-approved" }
@@ -115,6 +118,7 @@ describe("Game State CORE 0.1", () => {
     expect(next.runs).toHaveLength(2);
     expect(next.runs[1]?.status).toBe("active");
     expect(next.runs[1]?.contentVersion).toBe("1.0.0");
+    expect(next.runs[1]?.position).toEqual({ mapId: "deck-01", x: 2, y: 3, facing: "north" });
     expect(next.characters).toEqual(state.characters);
     expect(next.profile.permanentStorage).toEqual(state.profile.permanentStorage);
     expect(state.runs).toHaveLength(1);
@@ -163,6 +167,33 @@ describe("Game State CORE 0.1", () => {
     const completed = closeRun(state, "run-1", "completed");
     expect(() => closeRun(completed, "run-1", "abandoned")).toThrow("soltanto una partita attiva");
     expect(() => closeRun(state, "missing", "completed")).toThrow("Partita non trovata");
+  });
+
+
+  it("aggiorna la posizione della Run senza mutare lo stato precedente", () => {
+    const state = createGameState(fixture);
+    const next = updateRunPosition(state, "run-1", {
+      mapId: "deck-01", x: 3, y: 3, facing: "east"
+    });
+
+    expect(next.runs[0]?.position).toEqual({ mapId: "deck-01", x: 3, y: 3, facing: "east" });
+    expect(state.runs[0]?.position).toEqual({ mapId: "deck-01", x: 2, y: 3, facing: "north" });
+  });
+
+  it("rifiuta coordinate, mappa e orientamento non validi", () => {
+    const state = createGameState(fixture);
+    expect(() => updateRunPosition(state, "run-1", {
+      mapId: "", x: 0, y: 0, facing: "north"
+    })).toThrow(GameStateValidationError);
+    expect(() => updateRunPosition(state, "run-1", {
+      mapId: "deck-01", x: -1, y: 0, facing: "north"
+    })).toThrow(GameStateValidationError);
+    expect(() => updateRunPosition(state, "run-1", {
+      mapId: "deck-01", x: 0, y: 0, facing: "up" as "north"
+    })).toThrow(GameStateValidationError);
+    expect(() => updateRunPosition(state, "missing", {
+      mapId: "deck-01", x: 0, y: 0, facing: "north"
+    })).toThrow("Partita non trovata");
   });
 
   it("aggiorna lo snapshot di una Run senza mutare lo stato precedente", () => {
