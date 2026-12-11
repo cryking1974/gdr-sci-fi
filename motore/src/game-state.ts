@@ -194,6 +194,72 @@ export function createGameState(input: Omit<GameState, "schemaVersion">): GameSt
   });
 }
 
+
+export interface StartRunInput {
+  id: string;
+  characterId: string;
+  adventureId: string;
+  /** Stato iniziale fornito dal contenuto dell'avventura. */
+  worldState?: JsonObject;
+  /** Dotazione iniziale già autorizzata per questa partita. */
+  initialInventory?: InventoryItem[];
+}
+
+/** Avvia una nuova Run senza modificare il personaggio persistente o il deposito. */
+export function startRun(state: GameState, input: StartRunInput): GameState {
+  requireText(input.id, "ID partita");
+  if (state.runs.some((run) => run.id === input.id)) {
+    throw new GameStateValidationError(`Partita duplicata: ${input.id}.`);
+  }
+
+  return createGameState({
+    profile: state.profile,
+    characters: state.characters,
+    adventures: state.adventures,
+    runs: [
+      ...state.runs,
+      {
+        id: input.id,
+        characterId: input.characterId,
+        adventureId: input.adventureId,
+        status: "active",
+        worldState: input.worldState ?? {},
+        localInventory: input.initialInventory ?? []
+      }
+    ]
+  });
+}
+
+/** Recupera una Run per ID. Restituisce undefined se non esiste. */
+export function findRun(state: GameState, runId: string): GameRun | undefined {
+  const run = state.runs.find((entry) => entry.id === runId);
+  return run ? structuredClone(run) : undefined;
+}
+
+/** Conclude o abbandona una Run attiva senza trasferire automaticamente gli oggetti. */
+export function closeRun(
+  state: GameState,
+  runId: string,
+  outcome: "completed" | "abandoned"
+): GameState {
+  const run = state.runs.find((entry) => entry.id === runId);
+  if (!run) {
+    throw new GameStateValidationError(`Partita non trovata: ${runId}.`);
+  }
+  if (run.status !== "active") {
+    throw new GameStateValidationError("È possibile concludere soltanto una partita attiva.");
+  }
+
+  return createGameState({
+    profile: state.profile,
+    characters: state.characters,
+    adventures: state.adventures,
+    runs: state.runs.map((entry) =>
+      entry.id === runId ? { ...entry, status: outcome } : entry
+    )
+  });
+}
+
 export function serializeGameState(state: GameState): string {
   const validated = createGameState({
     profile: state.profile,
