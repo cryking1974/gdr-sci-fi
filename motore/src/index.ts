@@ -20,5 +20,27 @@ export type {
   SkillKind
 } from "./character.js";
 
+export {
+  GameStateValidationError,
+  createGameState,
+  deserializeGameState,
+  serializeGameState
+} from "./game-state.js";
+
+export type {
+  AdventureDefinition,
+  CharacterProgression,
+  GameRun,
+  GameState,
+  InventoryItem,
+  ItemTransferPolicy,
+  JsonObject,
+  JsonPrimitive,
+  JsonValue,
+  PersistentCharacter,
+  PlayerProfile,
+  RunStatus
+} from "./game-state.js";
+
 export { COMPETENCY_CATALOG } from "./competencies.js";
 export type { CompetencyDefinition } from "./competencies.js";
