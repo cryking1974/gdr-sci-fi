@@ -91,15 +91,19 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
     const forward = DELTAS[facing];
     const left = DELTAS[((facing + 3) % 4) as Direction];
     const right = DELTAS[((facing + 1) % 4) as Direction];
-    return [1, 2, 3, 4].map((distance) => {
+    const visible = [];
+    for (let distance = 1; distance <= 4; distance += 1) {
       const cell = { x: position.x + forward.x * distance, y: position.y + forward.y * distance };
-      return {
+      const open = isOpen(cell);
+      visible.push({
         distance,
-        open: isOpen(cell),
-        leftOpen: isOpen({ x: cell.x + left.x, y: cell.y + left.y }),
-        rightOpen: isOpen({ x: cell.x + right.x, y: cell.y + right.y })
-      };
-    });
+        open,
+        leftOpen: open && isOpen({ x: cell.x + left.x, y: cell.y + left.y }),
+        rightOpen: open && isOpen({ x: cell.x + right.x, y: cell.y + right.y })
+      });
+      if (!open) break;
+    }
+    return visible;
   }, [facing, position]);
 
   return (
@@ -154,13 +158,14 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
             <path d="M0 125 L350 205 M0 275 L350 275 M0 430 L350 330 M1000 125 L650 205 M1000 275 L650 275 M1000 430 L650 330" fill="none" stroke="#111b22" strokeWidth="5" opacity=".72"/>
             <path d="M0 560 L350 365 M1000 560 L650 365 M120 560 L425 365 M300 560 L465 365 M700 560 L535 365 M880 560 L575 365" fill="none" stroke="#c1c9c8" strokeWidth="2" opacity=".16"/>
             <path d="M0 0 L350 158 L650 158 L1000 0 M0 560 L350 365 L650 365 L1000 560" fill="none" stroke="#aab5b7" strokeWidth="3" opacity=".22"/>
-            {depthView.map((segment, index) => {
+            {[...depthView].reverse().map((segment) => {
               const frames = [
                 { l: 350, t: 158, r: 650, b: 365 },
                 { l: 414, t: 190, r: 586, b: 342 },
                 { l: 452, t: 215, r: 548, b: 320 },
                 { l: 474, t: 232, r: 526, b: 298 }
               ];
+              const index = segment.distance - 1;
               const frame = frames[index];
               const inset = Math.max(5, 15 - index * 2);
               const il = frame.l + inset;
