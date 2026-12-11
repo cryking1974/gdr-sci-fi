@@ -95,6 +95,15 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
     return isOpen({ x: position.x + d.x, y: position.y + d.y });
   }, [facing, position]);
 
+  const sideOpenings = useMemo(() => {
+    const leftDirection = DELTAS[((facing + 3) % 4) as Direction];
+    const rightDirection = DELTAS[((facing + 1) % 4) as Direction];
+    return {
+      left: isOpen({ x: position.x + leftDirection.x, y: position.y + leftDirection.y }),
+      right: isOpen({ x: position.x + rightDirection.x, y: position.y + rightDirection.y })
+    };
+  }, [facing, position]);
+
   return (
     <main className="game-demo">
       <header className="demo-topbar">
@@ -138,6 +147,20 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
             <polygon points="0,0 350,170 350,390 0,560" fill="url(#leftWall)"/>
             <polygon points="1000,0 650,170 650,390 1000,560" fill="url(#rightWall)"/>
             <polygon points="0,560 350,390 650,390 1000,560" fill="url(#floor)"/>
+            {sideOpenings.left && (
+              <g>
+                <path d="M58 245 L252 218 L252 382 L58 478 Z" fill="#080e13" stroke="#87909a" strokeWidth="5"/>
+                <path d="M78 260 L232 239 L232 367 L78 451 Z" fill="#26313a" stroke="#56616a" strokeWidth="4"/>
+                <path d="M232 239 L252 218 L252 382 L232 367" fill="#111a22"/>
+              </g>
+            )}
+            {sideOpenings.right && (
+              <g>
+                <path d="M942 245 L748 218 L748 382 L942 478 Z" fill="#080e13" stroke="#87909a" strokeWidth="5"/>
+                <path d="M922 260 L768 239 L768 367 L922 451 Z" fill="#26313a" stroke="#56616a" strokeWidth="4"/>
+                <path d="M768 239 L748 218 L748 382 L768 367" fill="#111a22"/>
+              </g>
+            )}
             {nearby ? (
               <g>
                 <rect x="350" y="170" width="300" height="220" fill="#17212a" stroke="#78818a" strokeWidth="7"/>
