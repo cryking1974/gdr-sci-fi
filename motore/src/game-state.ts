@@ -6,7 +6,7 @@
  * trasferimento, economia o simulazione del mondo.
  */
 
-import type { Character } from "./character.js";
+import { createCharacter, type Character } from "./character.js";
 
 export type JsonPrimitive = string | number | boolean | null;
 export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
@@ -79,6 +79,10 @@ export class GameStateValidationError extends Error {
   }
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 function requireText(value: unknown, field: string): asserts value is string {
   if (typeof value !== "string" || value.trim().length === 0) {
     throw new GameStateValidationError(`${field} deve essere una stringa non vuota.`);
@@ -130,39 +134,61 @@ function validateJsonValue(value: unknown): value is JsonValue {
 }
 
 export function createGameState(input: Omit<GameState, "schemaVersion">): GameState {
+  if (!isRecord(input)) {
+    throw new GameStateValidationError("Lo stato di gioco deve essere un oggetto valido.");
+  }
+  if (!isRecord(input.profile)) {
+    throw new GameStateValidationError("Il profilo giocatore deve essere un oggetto valido.");
+  }
+  if (!Array.isArray(input.characters) || !Array.isArray(input.adventures) || !Array.isArray(input.runs)) {
+    throw new GameStateValidationError("Personaggi, avventure e partite devono essere liste.");
+  }
+
   requireText(input.profile.id, "ID profilo");
   validateInventory(input.profile.permanentStorage, "deposito permanente");
 
   const characterIds = new Set<string>();
   for (const entry of input.characters) {
-    requireText(entry.character.id, "ID personaggio");
+    if (!isRecord(entry) || !isRecord(entry.character) || !isRecord(entry.progression)) {
+      throw new GameStateValidationError("Ogni personaggio persistente deve contenere personaggio e progressione validi.");
+    }
+    if (entry.character.schemaVersion !== 1) {
+      throw new GameStateValidationError("Versione del personaggio non supportata nello stato di gioco.");
+    }
+    const validatedCharacter = createCharacter(entry.character as unknown as Character);
     requireNonNegativeInteger(entry.progression.level, "Livello personaggio");
     requireNonNegativeInteger(entry.progression.experience, "Esperienza personaggio");
-    if (characterIds.has(entry.character.id)) {
-      throw new GameStateValidationError(`Personaggio duplicato: ${entry.character.id}.`);
+    if (characterIds.has(validatedCharacter.id)) {
+      throw new GameStateValidationError(`Personaggio duplicato: ${validatedCharacter.id}.`);
     }
-    characterIds.add(entry.character.id);
+    characterIds.add(validatedCharacter.id);
   }
 
   const adventureIds = new Set<string>();
   for (const adventure of input.adventures) {
+    if (!isRecord(adventure) || !isRecord(adventure.recommendedLevelRange)) {
+      throw new GameStateValidationError("Ogni avventura deve contenere una fascia di livello valida.");
+    }
     requireText(adventure.id, "ID avventura");
     requireText(adventure.title, "Titolo avventura");
     requireText(adventure.settingId, "ID ambientazione");
     requireText(adventure.contentVersion, "Versione contenuto");
     requireNonNegativeInteger(adventure.recommendedLevelRange.min, "Livello minimo consigliato");
     requireNonNegativeInteger(adventure.recommendedLevelRange.max, "Livello massimo consigliato");
-    if (adventure.recommendedLevelRange.min > adventure.recommendedLevelRange.max) {
+    if ((adventure.recommendedLevelRange.min as number) > (adventure.recommendedLevelRange.max as number)) {
       throw new GameStateValidationError("La fascia di livello consigliata dell'avventura non è valida.");
     }
-    if (adventureIds.has(adventure.id)) {
-      throw new GameStateValidationError(`Avventura duplicata: ${adventure.id}.`);
+    if (adventureIds.has(adventure.id as string)) {
+      throw new GameStateValidationError(`Avventura duplicata: ${String(adventure.id)}.`);
     }
-    adventureIds.add(adventure.id);
+    adventureIds.add(adventure.id as string);
   }
 
   const runIds = new Set<string>();
   for (const run of input.runs) {
+    if (!isRecord(run)) {
+      throw new GameStateValidationError("Ogni partita deve essere un oggetto valido.");
+    }
     requireText(run.id, "ID partita");
     requireText(run.characterId, "ID personaggio della partita");
     requireText(run.adventureId, "ID avventura della partita");
@@ -172,11 +198,10 @@ export function createGameState(input: Omit<GameState, "schemaVersion">): GameSt
     if (!adventureIds.has(run.adventureId)) {
       throw new GameStateValidationError(`L'avventura ${run.adventureId} della partita non esiste nello stato.`);
     }
-    if (!["active", "completed", "abandoned"].includes(run.status)) {
+    if (run.status !== "active" && run.status !== "completed" && run.status !== "abandoned") {
       throw new GameStateValidationError("Lo stato della partita non è valido.");
     }
-    if (typeof run.worldState !== "object" || run.worldState === null || Array.isArray(run.worldState) ||
-        !validateJsonValue(run.worldState)) {
+    if (!isRecord(run.worldState) || !validateJsonValue(run.worldState)) {
       throw new GameStateValidationError("Lo stato del mondo deve essere un oggetto JSON valido.");
     }
     validateInventory(run.localInventory, `inventario della partita ${run.id}`);
