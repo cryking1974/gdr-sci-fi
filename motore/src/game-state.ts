@@ -40,6 +40,15 @@ export interface PlayerProfile {
   permanentStorage: InventoryItem[];
 }
 
+export type CardinalDirection = "north" | "east" | "south" | "west";
+
+export interface MapPosition {
+  mapId: string;
+  x: number;
+  y: number;
+  facing: CardinalDirection;
+}
+
 export interface AdventureDefinition {
   id: string;
   title: string;
@@ -49,6 +58,8 @@ export interface AdventureDefinition {
     min: number;
     max: number;
   };
+  /** Posizione e orientamento da cui parte ogni nuova Run. */
+  startPosition: MapPosition;
 }
 
 export type RunStatus = "active" | "completed" | "abandoned";
@@ -60,6 +71,8 @@ export interface GameRun {
   /** Versione immutabile del contenuto fissata all'avvio della Run. */
   contentVersion: string;
   status: RunStatus;
+  /** Posizione corrente, indipendente per ogni Run. */
+  position: MapPosition;
   /** Stato narrativo e simulativo specifico di questa partita. */
   worldState: JsonObject;
   /** Inventario locale: non confluisce automaticamente nel deposito dell'hub. */
@@ -125,6 +138,18 @@ function validateInventory(items: unknown, field: string): asserts items is Inve
   }
 }
 
+function validateMapPosition(value: unknown, field: string): asserts value is MapPosition {
+  if (!isRecord(value)) {
+    throw new GameStateValidationError(`${field} deve essere un oggetto valido.`);
+  }
+  requireText(value.mapId, `${field}.mapId`);
+  requireNonNegativeInteger(value.x, `${field}.x`);
+  requireNonNegativeInteger(value.y, `${field}.y`);
+  if (!["north", "east", "south", "west"].includes(String(value.facing))) {
+    throw new GameStateValidationError(`${field}.facing deve essere north, east, south o west.`);
+  }
+}
+
 function validateJsonValue(value: unknown): value is JsonValue {
   if (value === null || typeof value === "string" || typeof value === "boolean") return true;
   if (typeof value === "number") return Number.isFinite(value);
@@ -180,6 +205,7 @@ export function createGameState(input: Omit<GameState, "schemaVersion">): GameSt
     if ((adventure.recommendedLevelRange.min as number) > (adventure.recommendedLevelRange.max as number)) {
       throw new GameStateValidationError("La fascia di livello consigliata dell'avventura non è valida.");
     }
+    validateMapPosition(adventure.startPosition, "Punto iniziale avventura");
     if (adventureIds.has(adventure.id as string)) {
       throw new GameStateValidationError(`Avventura duplicata: ${String(adventure.id)}.`);
     }
@@ -201,6 +227,7 @@ export function createGameState(input: Omit<GameState, "schemaVersion">): GameSt
     if (!adventureIds.has(run.adventureId)) {
       throw new GameStateValidationError(`L'avventura ${run.adventureId} della partita non esiste nello stato.`);
     }
+    validateMapPosition(run.position, "Posizione partita");
     if (run.status !== "active" && run.status !== "completed" && run.status !== "abandoned") {
       throw new GameStateValidationError("Lo stato della partita non è valido.");
     }
@@ -257,6 +284,7 @@ export function startRun(state: GameState, input: StartRunInput): GameState {
         adventureId: input.adventureId,
         contentVersion: adventure.contentVersion,
         status: "active",
+        position: adventure.startPosition,
         worldState: input.worldState ?? {},
         localInventory: input.initialInventory ?? []
       }
@@ -290,6 +318,27 @@ export function closeRun(
     adventures: state.adventures,
     runs: state.runs.map((entry) =>
       entry.id === runId ? { ...entry, status: outcome } : entry
+    )
+  });
+}
+
+/** Aggiorna la posizione corrente di una Run in modo immutabile. */
+export function updateRunPosition(
+  state: GameState,
+  runId: string,
+  position: MapPosition
+): GameState {
+  const run = state.runs.find((entry) => entry.id === runId);
+  if (!run) {
+    throw new GameStateValidationError(`Partita non trovata: ${runId}.`);
+  }
+
+  return createGameState({
+    profile: state.profile,
+    characters: state.characters,
+    adventures: state.adventures,
+    runs: state.runs.map((entry) =>
+      entry.id === runId ? { ...entry, position } : entry
     )
   });
 }
