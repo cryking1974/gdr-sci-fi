@@ -605,3 +605,27 @@ Il contenuto iniziale può fornire i dati con cui avviare una Run; da quel momen
 
 Un test automatico crea due Run sulla stessa avventura, modifica lo stato del mondo e l'inventario della prima e verifica che la seconda e la definizione condivisa restino invariate.
 
+### Versione del contenuto fissata alla creazione della Run — decisione confermata
+
+Ogni Run deve conservare un riferimento immutabile alla versione esatta dell'avventura con cui è stata avviata.
+
+- Gli aggiornamenti dell'avventura si applicano alle nuove Run, non modificano automaticamente quelle già esistenti.
+- Una Run continua a utilizzare il contenuto della propria versione, anche se viene pubblicata una versione successiva.
+- Eventuali migrazioni di una Run a una versione nuova richiederanno una procedura esplicita e controllata; non sono previste migrazioni automatiche.
+- La separazione protegge anche i contenuti e i materiali acquistati: un aggiornamento editoriale non deve cancellare o alterare retroattivamente beni o contenuti già associati al giocatore o alla partita.
+
+Il modello attuale registra già `contentVersion` nella definizione dell'avventura, ma non implementa ancora un archivio immutabile delle versioni né il vincolo di versione sulla Run. Questi elementi dovranno essere introdotti prima di gestire aggiornamenti e contenuti acquistabili in produzione.
+
+### Direzione approvata per i salvataggi delle Run
+
+Il sistema di salvataggio comune dovrà offrire:
+
+- **Autosalvataggio:** attivo come protezione di base, dopo eventi significativi e modifiche rilevanti dello stato.
+- **Salvataggi manuali:** più slot, quando consentiti dalle regole dell'avventura.
+- **Checkpoint:** punti definiti dall'autore, utilizzabili come momenti di ripristino o progressione.
+- **Interruzioni tecniche:** disconnessioni e chiusure impreviste non devono causare la perdita delle operazioni già registrate.
+- **Combattimenti:** l'autosalvataggio continua a proteggere lo stato; l'autore può configurare limitazioni al salvataggio manuale durante gli scontri.
+- **Oggetti speciali:** singole avventure possono introdurre dispositivi o oggetti che abilitano salvataggi o checkpoint speciali. Non sono un requisito universale del motore.
+
+Il sistema comune fornisce quindi le capacità di base, mentre ogni avventura può configurare restrizioni e varianti. La direzione è approvata dal Game Designer; struttura degli slot, frequenza esatta, ripristino, regole anti-abuso e implementazione server-authoritative restano da progettare. Nessuna di queste funzioni è dichiarata implementata dal presente documento.
+
