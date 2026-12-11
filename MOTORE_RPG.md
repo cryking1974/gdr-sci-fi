@@ -637,3 +637,14 @@ La validazione rifiuta Run prive di una versione non vuota. Una successiva modif
 
 Questo realizza il vincolo nel modello di stato. Non costituisce ancora un archivio storico dei pacchetti di contenuto: la disponibilità effettiva dei file/versioni precedenti dovrà essere garantita dal futuro sistema di distribuzione delle avventure. I salvataggi Game State precedenti a questo campo richiederanno una migrazione esplicita prima di essere riutilizzati.
 
+### Punto di partenza definito dall'avventura — decisione confermata
+
+Ogni avventura definisce un punto iniziale preciso sulla propria mappa.
+
+- Il punto di partenza appartiene alla definizione/contenuto dell'avventura ed è stabilito dall'autore.
+- Quando viene creata una Run, la posizione iniziale viene copiata nello stato specifico di quella Run.
+- Da quel momento la posizione corrente appartiene alla Run e cambia in seguito agli spostamenti del personaggio.
+- Avviare più Run della stessa avventura significa partire dallo stesso punto previsto, mantenendo però indipendenti tutte le posizioni e le modifiche successive.
+
+La struttura tecnica esatta della posizione (identificativo mappa, cella/coordinate e orientamento) sarà definita insieme al modello della mappa e del movimento. Non viene introdotto ora un formato di coordinate arbitrario.
+
