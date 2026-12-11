@@ -42,6 +42,7 @@ const fixture: Omit<GameState, "schemaVersion"> = {
     id: "run-1",
     characterId: "character-1",
     adventureId: "adventure-1",
+    contentVersion: "1.0.0",
     status: "active",
     worldState: { location: "entry", visited: ["entry"], alarmRaised: false },
     localInventory: [
@@ -113,6 +114,7 @@ describe("Game State CORE 0.1", () => {
 
     expect(next.runs).toHaveLength(2);
     expect(next.runs[1]?.status).toBe("active");
+    expect(next.runs[1]?.contentVersion).toBe("1.0.0");
     expect(next.characters).toEqual(state.characters);
     expect(next.profile.permanentStorage).toEqual(state.profile.permanentStorage);
     expect(state.runs).toHaveLength(1);
@@ -260,5 +262,39 @@ describe("Game State CORE 0.1", () => {
     expect(firstRunChanged.adventures).toEqual(withSecondRun.adventures);
     expect(withSecondRun.runs.find((run) => run.id === "run-1")?.worldState.location)
       .toBe("entry");
+  });
+
+  it("fissa la versione dell'avventura all'avvio e non la cambia con gli aggiornamenti", () => {
+    const initial = createGameState({
+      ...fixture,
+      runs: []
+    });
+    const started = startRun(initial, {
+      id: "run-versioned",
+      characterId: "character-1",
+      adventureId: "adventure-1"
+    });
+    const updatedAdventureState = createGameState({
+      ...started,
+      adventures: [{
+        ...started.adventures[0]!,
+        contentVersion: "1.1.0"
+      }]
+    });
+
+    expect(started.runs[0]?.contentVersion).toBe("1.0.0");
+    expect(updatedAdventureState.adventures[0]?.contentVersion).toBe("1.1.0");
+    expect(updatedAdventureState.runs[0]?.contentVersion).toBe("1.0.0");
+  });
+
+  it("rifiuta una Run senza versione del contenuto", () => {
+    const invalid = {
+      ...fixture,
+      runs: [{
+        ...fixture.runs[0]!,
+        contentVersion: ""
+      }]
+    };
+    expect(() => createGameState(invalid)).toThrow("Versione contenuto della partita");
   });
 });
