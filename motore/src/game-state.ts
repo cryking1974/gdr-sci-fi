@@ -2,6 +2,7 @@
  * CORE 0.1 - modello centrale dello stato di gioco.
  * API pure: le funzioni restituiscono nuovi stati e non mutano l'input.
  *
+ * La posizione usa coordinate di griglia e orientamento cardinale.
  * Questo modulo definisce strutture e validazioni, non regole di progressione,
  * trasferimento, economia o simulazione del mondo.
  */
