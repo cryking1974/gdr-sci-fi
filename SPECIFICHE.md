@@ -554,3 +554,21 @@ Le prove basate sul d20 utilizzano la seguente scala di difficoltà:
 Il personaggio supera la prova raggiungendo o superando il valore bersaglio con il risultato complessivo del tiro e dei modificatori applicabili.
 
 La scala è approvata come riferimento del sistema. La calibrazione rispetto alla progressione dei bonus delle competenze e alle soglie di successo/fallimento critico resta da verificare quando tali elementi saranno definiti.
+
+## 34. Navigazione della home personale — decisione confermata
+
+Dopo l'accesso, la home personale presenta le principali azioni del giocatore:
+
+- **Continua:** apre l'elenco delle partite in corso e permette al giocatore di scegliere quale riprendere. Non carica automaticamente l'ultima partita.
+- **Crea nuovo personaggio:** avvia direttamente il flusso di creazione del personaggio.
+- **Avventure:** apre l'area dedicata alle avventure disponibili, distinguendo quelle già acquistate o accessibili da quelle ancora da acquistare.
+
+La scelta di una partita dall'elenco Continua dovrà permettere di identificare chiaramente il personaggio e l'avventura associati prima di riprendere il gioco.
+
+### Separazione concettuale da preservare
+
+- Il **personaggio** è un'entità del profilo del giocatore e contiene la sua scheda permanente.
+- L'**avventura** è un contenuto/capitolo che il giocatore può possedere o al quale può avere accesso.
+- La **partita** è una sessione di gioco che associa un personaggio a un'avventura e conserva lo stato specifico di quella partita, inclusi progressi e salvataggi.
+
+Questa separazione è un requisito di progettazione da rispettare nell'architettura, nei dati e nell'interfaccia. Le schermate e i dettagli del flusso restano da progettare.
