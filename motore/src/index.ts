@@ -27,6 +27,7 @@ export {
   closeRun,
   findRun,
   startRun,
+  updateRunSnapshot,
   deserializeGameState,
   serializeGameState
 } from "./game-state.js";
@@ -44,7 +45,8 @@ export type {
   PersistentCharacter,
   PlayerProfile,
   RunStatus,
-  StartRunInput
+  StartRunInput,
+  RunSnapshotInput
 } from "./game-state.js";
 
 export { COMPETENCY_CATALOG } from "./competencies.js";
