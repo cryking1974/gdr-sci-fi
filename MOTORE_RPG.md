@@ -629,3 +629,11 @@ Il sistema di salvataggio comune dovrà offrire:
 
 Il sistema comune fornisce quindi le capacità di base, mentre ogni avventura può configurare restrizioni e varianti. La direzione è approvata dal Game Designer; struttura degli slot, frequenza esatta, ripristino, regole anti-abuso e implementazione server-authoritative restano da progettare. Nessuna di queste funzioni è dichiarata implementata dal presente documento.
 
+### Prima implementazione del vincolo di versione — CORE 0.1
+
+Il modello `GameRun` ora conserva il campo obbligatorio `contentVersion`. `startRun` lo copia automaticamente dalla definizione dell'avventura selezionata: il chiamante non può scegliere una versione arbitraria.
+
+La validazione rifiuta Run prive di una versione non vuota. Una successiva modifica della versione corrente in `AdventureDefinition` non riscrive il valore già registrato nella Run.
+
+Questo realizza il vincolo nel modello di stato. Non costituisce ancora un archivio storico dei pacchetti di contenuto: la disponibilità effettiva dei file/versioni precedenti dovrà essere garantita dal futuro sistema di distribuzione delle avventure. I salvataggi Game State precedenti a questo campo richiederanno una migrazione esplicita prima di essere riutilizzati.
+
