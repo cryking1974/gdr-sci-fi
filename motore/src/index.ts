@@ -28,12 +28,15 @@ export {
   findRun,
   startRun,
   updateRunSnapshot,
+  updateRunPosition,
   deserializeGameState,
   serializeGameState
 } from "./game-state.js";
 
 export type {
   AdventureDefinition,
+  CardinalDirection,
+  MapPosition,
   CharacterProgression,
   GameRun,
   GameState,
