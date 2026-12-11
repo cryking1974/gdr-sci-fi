@@ -127,6 +127,16 @@ describe("Game State CORE 0.1", () => {
     })).toThrow("Partita duplicata");
   });
 
+  it("accetta una dotazione iniziale esplicitamente fornita alla Run", () => {
+    const state = createGameState(fixture);
+    const next = startRun(state, {
+      id: "run-2", characterId: "character-1", adventureId: "adventure-1",
+      initialInventory: [{ id: "starter-1", templateId: "scanner", name: "Scanner", quantity: 1, transferPolicy: "portable" }]
+    });
+    expect(next.runs[1]?.localInventory[0]?.templateId).toBe("scanner");
+    expect(next.profile.permanentStorage).toHaveLength(1);
+  });
+
   it("recupera una Run senza esporre riferimenti mutabili allo stato originale", () => {
     const state = createGameState(fixture);
     const run = findRun(state, "run-1");
