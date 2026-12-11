@@ -553,3 +553,16 @@ Il modello è implementato in `motore/src/game-state.ts`, esportato da `motore/s
 La workflow GitHub Actions **Verifica motore RPG** sul commit `b43b7b08a80ac64458fbaafe874608e94254f3c5` ha completato con esito positivo sia il controllo TypeScript sia i test automatici.
 
 Questo incremento definisce le strutture e le validazioni di base. Non implementa ancora creazione/chiusura delle Run, trasferimento degli oggetti, gestione dei salvataggi, sincronizzazione online, party o simulazione del mondo.
+
+
+### Operazioni minime sulle Run — CORE 0.1
+
+Sono state aggiunte funzioni pure e immutabili per il ciclo di vita minimo di una partita:
+
+- `startRun`: crea una nuova Run collegando un personaggio e un'avventura esistenti. Può ricevere lo stato iniziale del mondo e una dotazione iniziale già autorizzata.
+- `findRun`: recupera una Run tramite identificativo senza esporre riferimenti mutabili allo stato originale.
+- `closeRun`: conclude o abbandona una Run attiva.
+
+La chiusura non trasferisce oggetti, non converte risorse e non modifica il personaggio persistente. Le Run concluse restano archiviate nello stato. Il modello non impone un limite al numero di Run attive per personaggio: tale regola non è stata ancora definita.
+
+Le operazioni e i relativi casi di errore sono coperti dai test automatici in `motore/tests/game-state.test.ts`.
