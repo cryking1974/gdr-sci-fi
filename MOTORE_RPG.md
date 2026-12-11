@@ -521,3 +521,35 @@ Le decisioni di questa sezione prevalgono sulle formulazioni precedenti in caso 
 - Il flusso di creazione è composto da schermate separate: archivio, distribuzione attributi, scelta competenza, scheda personaggio.
 
 Il vecchio campo governingAttribute, presente in alcuni salvataggi, è mantenuto solo per compatibilità con i dati legacy e non ha più significato meccanico nel nuovo modello.
+
+
+## 23. CORE 0.1 — Game State
+
+**Stato: modello dati implementato; regole di gioco e persistenza online non implementate.**
+
+Il primo incremento del core introduce un modello centrale che separa i dati permanenti del giocatore dai dati locali di ogni partita.
+
+### Struttura
+
+- **Profilo giocatore:** identifica il profilo e contiene il deposito permanente dell'hub.
+- **Personaggio persistente:** conserva il modello del personaggio e un contenitore di progressione con livello ed esperienza. Soglie, assegnazione XP e regole di avanzamento restano da definire.
+- **Avventura:** identifica un contenuto, la sua ambientazione, la versione e la fascia di livello consigliata. La fascia è informativa e non introduce scaling automatico degli incontri.
+- **Partita (Run):** collega un personaggio a un'avventura e conserva stato del mondo, inventario locale e stato della partita.
+- **Inventari:** il deposito permanente appartiene al profilo; l'inventario locale appartiene alla singola Run. Gli oggetti registrano una politica di trasferimento: trasferibile, locale oppure trasferibile solo con autorizzazione dell'autore.
+
+### Principi
+
+- Il personaggio non contiene direttamente l'inventario.
+- Oro e risorse economiche locali non vengono trasferiti automaticamente.
+- Il modello registra la politica di trasferimento degli oggetti, ma non implementa ancora il trasferimento effettivo.
+- Lo stato del mondo della Run è rappresentato come dato JSON strutturato, senza imporre in questa fase uno schema definitivo per mappe, missioni o incontri.
+- La struttura conserva separatamente personaggi, avventure e Run e valida i riferimenti tra queste entità.
+- Il modello è indipendente dall'interfaccia e dal backend. Non costituisce ancora persistenza cloud né sicurezza server-authoritative.
+
+### Codice e verifica
+
+Il modello è implementato in `motore/src/game-state.ts`, esportato da `motore/src/index.ts` e verificato da `motore/tests/game-state.test.ts`.
+
+La workflow GitHub Actions **Verifica motore RPG** sul commit `b43b7b08a80ac64458fbaafe874608e94254f3c5` ha completato con esito positivo sia il controllo TypeScript sia i test automatici.
+
+Questo incremento definisce le strutture e le validazioni di base. Non implementa ancora creazione/chiusura delle Run, trasferimento degli oggetti, gestione dei salvataggi, sincronizzazione online, party o simulazione del mondo.
