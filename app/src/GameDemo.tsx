@@ -131,60 +131,96 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
       <section className="demo-world" aria-label="Visuale in prima persona">
         <div className="world-meta"><span>AVAMPOSTO ABBANDONATO</span><span>{DIR_NAMES[facing]} · {position.x + 1}:{position.y + 1}</span></div>
         <div className="dungeon-view">
-          <svg className="dungeon-svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Corridoio di pietra visto in prima persona">
+          <svg className="dungeon-svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ambiente interno con pareti, finestre e porte">
             <defs>
-              <linearGradient id="ceiling" x2="0" y2="1"><stop stopColor="#111a24"/><stop offset="1" stopColor="#35404a"/></linearGradient>
-              <linearGradient id="leftWall" x2="1" y2="0"><stop stopColor="#101820"/><stop offset="1" stopColor="#58616a"/></linearGradient>
-              <linearGradient id="rightWall" x2="0" y2="0"><stop stopColor="#111a22"/><stop offset="1" stopColor="#4a555f"/></linearGradient>
-              <linearGradient id="floor" x2="0" y2="1"><stop stopColor="#51545a"/><stop offset="1" stopColor="#171d23"/></linearGradient>
-              <radialGradient id="glow"><stop stopColor="#d99a54" stopOpacity=".5"/><stop offset="1" stopColor="#d99a54" stopOpacity="0"/></radialGradient>
+              <linearGradient id="sceneCeiling" x2="0" y2="1"><stop stopColor="#111b25"/><stop offset="1" stopColor="#34414b"/></linearGradient>
+              <linearGradient id="sceneLeft" x2="1" y2="0"><stop stopColor="#17232c"/><stop offset="1" stopColor="#65717a"/></linearGradient>
+              <linearGradient id="sceneRight" x2="0" y2="0"><stop stopColor="#17232c"/><stop offset="1" stopColor="#596771"/></linearGradient>
+              <linearGradient id="sceneFloor" x2="0" y2="1"><stop stopColor="#62666a"/><stop offset="1" stopColor="#171e25"/></linearGradient>
+              <linearGradient id="windowGlass" x2="0" y2="1"><stop stopColor="#9cc5d0" stopOpacity=".72"/><stop offset=".45" stopColor="#426d7c" stopOpacity=".62"/><stop offset="1" stopColor="#142b39"/></linearGradient>
+              <linearGradient id="doorMetal" x2="1" y2="0"><stop stopColor="#263943"/><stop offset=".5" stopColor="#71818a"/><stop offset="1" stopColor="#26343d"/></linearGradient>
+              <radialGradient id="sceneLight"><stop stopColor="#e0b77b" stopOpacity=".35"/><stop offset="1" stopColor="#e0b77b" stopOpacity="0"/></radialGradient>
             </defs>
-            <rect width="1000" height="560" fill="#101820"/>
-            <polygon points="0,0 1000,0 650,170 350,170" fill="url(#ceiling)"/>
-            <polygon points="0,0 350,170 350,390 0,560" fill="url(#leftWall)"/>
-            <polygon points="1000,0 650,170 650,390 1000,560" fill="url(#rightWall)"/>
-            <polygon points="0,560 350,390 650,390 1000,560" fill="url(#floor)"/>
-            {sideOpenings.left && (
+            <rect width="1000" height="560" fill="#0b131b"/>
+            <polygon points="0,0 1000,0 650,170 350,170" fill="url(#sceneCeiling)"/>
+            <polygon points="0,0 350,170 350,390 0,560" fill="url(#sceneLeft)"/>
+            <polygon points="1000,0 650,170 650,390 1000,560" fill="url(#sceneRight)"/>
+            <polygon points="0,560 350,390 650,390 1000,560" fill="url(#sceneFloor)"/>
+            <g stroke="#101a22" strokeWidth="5" opacity=".8" fill="none">
+              <path d="M0 140 L350 205 M0 280 L350 280 M0 430 L350 345"/>
+              <path d="M1000 140 L650 205 M1000 280 L650 280 M1000 430 L650 345"/>
+            </g>
+            <g stroke="#9ba8ad" strokeOpacity=".22" strokeWidth="3" fill="none">
+              <path d="M0 180 L350 245 M1000 180 L650 245 M0 390 L350 330 M1000 390 L650 330"/>
+              <path d="M100 560 L430 390 M250 560 L470 390 M750 560 L530 390 M900 560 L570 390"/>
+            </g>
+            {!sideOpenings.left ? (
               <g>
-                <path d="M58 245 L252 218 L252 382 L58 478 Z" fill="#080e13" stroke="#87909a" strokeWidth="5"/>
-                <path d="M78 260 L232 239 L232 367 L78 451 Z" fill="#26313a" stroke="#56616a" strokeWidth="4"/>
-                <path d="M232 239 L252 218 L252 382 L232 367" fill="#111a22"/>
+                <path d="M74 225 L238 245 L238 354 L74 414 Z" fill="#101a22" stroke="#9aa5aa" strokeWidth="8"/>
+                <path d="M88 240 L224 257 L224 342 L88 392 Z" fill="url(#windowGlass)" stroke="#344b57" strokeWidth="5"/>
+                <path d="M156 249 L156 373 M88 300 L224 300" stroke="#9aabb0" strokeWidth="5" opacity=".8"/>
+                <path d="M88 240 L156 300 L224 257 M88 392 L156 300 L224 342" stroke="#d4e2e2" strokeOpacity=".22" strokeWidth="3" fill="none"/>
+              </g>
+            ) : (
+              <g>
+                <path d="M42 220 L258 207 L258 391 L42 455 Z" fill="#080e13" stroke="#9ba6ab" strokeWidth="9"/>
+                <path d="M55 231 L244 220 L244 378 L55 435 Z" fill="#172b35"/>
+                <path d="M58 235 L116 260 L116 415 L58 435 Z" fill="url(#doorMetal)" stroke="#8b9aa0" strokeWidth="4"/>
+                <path d="M242 220 L198 249 L198 392 L242 378 Z" fill="url(#doorMetal)" stroke="#8b9aa0" strokeWidth="4"/>
+                <path d="M105 322 L112 320 M205 320 L211 318" stroke="#d4b77c" strokeWidth="5" strokeLinecap="round"/>
               </g>
             )}
-            {sideOpenings.right && (
+            {!sideOpenings.right ? (
               <g>
-                <path d="M942 245 L748 218 L748 382 L942 478 Z" fill="#080e13" stroke="#87909a" strokeWidth="5"/>
-                <path d="M922 260 L768 239 L768 367 L922 451 Z" fill="#26313a" stroke="#56616a" strokeWidth="4"/>
-                <path d="M768 239 L748 218 L748 382 L768 367" fill="#111a22"/>
+                <path d="M926 225 L762 245 L762 354 L926 414 Z" fill="#101a22" stroke="#9aa5aa" strokeWidth="8"/>
+                <path d="M912 240 L776 257 L776 342 L912 392 Z" fill="url(#windowGlass)" stroke="#344b57" strokeWidth="5"/>
+                <path d="M844 249 L844 373 M776 300 L912 300" stroke="#9aabb0" strokeWidth="5" opacity=".8"/>
+                <path d="M912 240 L844 300 L776 257 M912 392 L844 300 L776 342" stroke="#d4e2e2" strokeOpacity=".22" strokeWidth="3" fill="none"/>
+              </g>
+            ) : (
+              <g>
+                <path d="M958 220 L742 207 L742 391 L958 455 Z" fill="#080e13" stroke="#9ba6ab" strokeWidth="9"/>
+                <path d="M945 231 L756 220 L756 378 L945 435 Z" fill="#172b35"/>
+                <path d="M758 220 L802 249 L802 392 L758 378 Z" fill="url(#doorMetal)" stroke="#8b9aa0" strokeWidth="4"/>
+                <path d="M942 235 L884 260 L884 415 L942 435 Z" fill="url(#doorMetal)" stroke="#8b9aa0" strokeWidth="4"/>
+                <path d="M795 320 L802 322 M877 318 L884 320" stroke="#d4b77c" strokeWidth="5" strokeLinecap="round"/>
               </g>
             )}
             {nearby ? (
               <g>
-                <rect x="350" y="170" width="300" height="220" fill="#17212a" stroke="#78818a" strokeWidth="7"/>
-                <rect x="385" y="190" width="230" height="200" fill="#202a32" stroke="#4d5962" strokeWidth="5"/>
-                <path d="M385 190 L500 215 L615 190 M385 390 L500 365 L615 390" fill="none" stroke="#66717a" strokeWidth="3"/>
-                <path d="M430 390 L460 240 L540 240 L570 390" fill="none" stroke="#9a754f" strokeOpacity=".55" strokeWidth="3"/>
-                <text x="500" y="300" textAnchor="middle" fill="#d5c6ad" fontSize="18" letterSpacing="5" opacity=".6">PASSAGGIO APERTO</text>
+                <path d="M350 170 H650 V390 H350 Z" fill="#0b141c" stroke="#aab4b7" strokeWidth="10"/>
+                <path d="M369 184 H631 V390 H369 Z" fill="#263a45" stroke="#52636c" strokeWidth="5"/>
+                <path d="M389 201 H611 V390 H389 Z" fill="#0d1b25"/>
+                <path d="M389 201 L445 219 L445 390 L389 390 Z" fill="url(#doorMetal)" stroke="#89979c" strokeWidth="5"/>
+                <path d="M611 201 L555 219 L555 390 L611 390 Z" fill="url(#doorMetal)" stroke="#89979c" strokeWidth="5"/>
+                <path d="M445 219 L500 238 L555 219" fill="none" stroke="#c1c9c7" strokeWidth="5"/>
+                <path d="M445 390 L500 355 L555 390" fill="#142832" stroke="#75858b" strokeWidth="3"/>
+                <path d="M416 390 L448 390 L500 252 L500 238 Z M584 390 L552 390 L500 252 L500 238 Z" fill="#a5c9ca" opacity=".12"/>
+                <path d="M433 310 L433 350 M567 310 L567 350" stroke="#d2b77f" strokeWidth="5" strokeLinecap="round"/>
+                <path d="M500 240 L500 390" stroke="#d7e3df" strokeOpacity=".12" strokeWidth="3"/>
               </g>
             ) : (
               <g>
-                <rect x="350" y="170" width="300" height="220" fill="#41474d" stroke="#78818a" strokeWidth="8"/>
-                <path d="M365 185 H635 V375 H365 Z M365 250 H635 M365 315 H635 M440 185 V375 M560 185 V375" fill="none" stroke="#202a32" strokeWidth="7"/>
-                <path d="M385 205 L480 230 L480 350 L385 370 M615 205 L520 230 L520 350 L615 370" fill="none" stroke="#727b82" strokeWidth="4"/>
-                <text x="500" y="290" textAnchor="middle" fill="#c6b59d" fontSize="18" letterSpacing="4" opacity=".7">PARETE DI PIETRA</text>
+                <path d="M350 170 H650 V390 H350 Z" fill="#515d63" stroke="#a5afb2" strokeWidth="9"/>
+                <path d="M368 188 H632 V372 H368 Z" fill="#34434b" stroke="#27343b" strokeWidth="6"/>
+                <path d="M389 208 H611 V350 H389 Z" fill="url(#windowGlass)" stroke="#a2afb1" strokeWidth="7"/>
+                <path d="M500 208 V350 M389 280 H611" stroke="#243b46" strokeWidth="9"/>
+                <path d="M397 216 L492 216 L492 270 L397 270 Z M508 216 L603 216 L603 270 L508 270 Z" fill="#a9cbd0" opacity=".16"/>
+                <path d="M397 290 L492 290 L492 342 L397 342 Z M508 290 L603 290 L603 342 L508 342 Z" fill="#071722" opacity=".45"/>
+                <path d="M375 198 L625 198 M375 360 L625 360" stroke="#d5ddda" strokeOpacity=".18" strokeWidth="4"/>
               </g>
             )}
-            <path d="M0 180 L350 245 M1000 180 L650 245 M0 390 L350 330 M1000 390 L650 330" stroke="#87909a" strokeOpacity=".22" strokeWidth="3"/>
-            <path d="M0 80 L350 205 M1000 80 L650 205 M0 500 L350 375 M1000 500 L650 375" stroke="#070d12" strokeWidth="12" opacity=".55"/>
-            <ellipse cx="500" cy="275" rx="260" ry="180" fill="url(#glow)"/>
-            <path d="M70 115 l35 -28 20 34 -35 24z M875 115 l35 -28 20 34 -35 24z" fill="#9a6337" stroke="#d09a5e" strokeWidth="4"/>
-            <path d="M100 560 L430 390 M250 560 L470 390 M750 560 L530 390 M900 560 L570 390" stroke="#9ba0a2" strokeOpacity=".22" strokeWidth="2"/>
-            <g fill="#aeb6ba" opacity=".35"><path d="M80 240h90v8H80z M830 290h100v7H830z M420 70h160v5H420z"/></g>
-            <text x="500" y="300" textAnchor="middle" fill="#d5c6ad" fontSize="18" letterSpacing="5" opacity=".6">SETTORE 01</text>
+            <path d="M0 80 L350 205 M1000 80 L650 205" stroke="#070d12" strokeWidth="12" opacity=".55"/>
+            <path d="M0 500 L350 375 M1000 500 L650 375" stroke="#9ba0a2" strokeOpacity=".18" strokeWidth="3"/>
+            <ellipse cx="500" cy="275" rx="310" ry="210" fill="url(#sceneLight)"/>
+            <g fill="#9a6337" stroke="#d09a5e" strokeWidth="3">
+              <path d="M76 117 l27 -25 18 29 -28 22z"/>
+              <path d="M879 117 l27 -25 18 29 -28 22z"/>
+            </g>
+            <path d="M100 560 L430 390 M250 560 L470 390 M750 560 L530 390 M900 560 L570 390" stroke="#c3c9c7" strokeOpacity=".16" strokeWidth="2"/>
           </svg>
           <div className="world-vignette" />
           <div className="world-crosshair">+</div>
-          <div className="world-caption">{nearby ? "PASSAGGIO RILEVATO" : "PARETE · PASSAGGIO BLOCCATO"}</div>
         </div>
         <div className="demo-message" aria-live="polite"><span>COMUNICAZIONE</span>{notice}</div>
       </section>
