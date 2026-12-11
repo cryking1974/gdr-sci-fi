@@ -261,6 +261,44 @@ export function closeRun(
   });
 }
 
+export interface RunSnapshotInput {
+  /** Snapshot completo dello stato del mondo della partita. */
+  worldState: JsonObject;
+  /** Snapshot completo dell'inventario locale della partita. */
+  localInventory: InventoryItem[];
+}
+
+/**
+ * Aggiorna lo snapshot di una Run senza mutare lo stato precedente.
+ * La validazione completa viene riapplicata prima di restituire il nuovo stato.
+ * Non applica regole di progressione, trasferimento o chiusura della Run.
+ */
+export function updateRunSnapshot(
+  state: GameState,
+  runId: string,
+  snapshot: RunSnapshotInput
+): GameState {
+  const run = state.runs.find((entry) => entry.id === runId);
+  if (!run) {
+    throw new GameStateValidationError(`Partita non trovata: ${runId}.`);
+  }
+
+  return createGameState({
+    profile: state.profile,
+    characters: state.characters,
+    adventures: state.adventures,
+    runs: state.runs.map((entry) =>
+      entry.id === runId
+        ? {
+            ...entry,
+            worldState: snapshot.worldState,
+            localInventory: snapshot.localInventory
+          }
+        : entry
+    )
+  });
+}
+
 export function serializeGameState(state: GameState): string {
   const validated = createGameState({
     profile: state.profile,
