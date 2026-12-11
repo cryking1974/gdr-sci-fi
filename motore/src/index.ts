@@ -52,5 +52,8 @@ export type {
   RunSnapshotInput
 } from "./game-state.js";
 
+export { moveRun, turnRun } from "./movement.js";
+export type { GridCell, GridMap, MovementDirection, MovementResult, TurnDirection } from "./movement.js";
+
 export { COMPETENCY_CATALOG } from "./competencies.js";
 export type { CompetencyDefinition } from "./competencies.js";
