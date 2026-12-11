@@ -525,3 +525,13 @@ La scelta conferma il dado d20 come base del sistema, non una formula numerica c
 - La formula esatta del modificatore attributo, la progressione dei bonus competenza, i livelli, le difficoltà numeriche e le eccezioni restano da definire.
 
 Questa decisione conferma il principio del sistema misto, non i valori numerici della formula.
+
+## 32. Conversione degli attributi nelle prove — decisione confermata
+
+- Il punteggio dell'attributo non viene sommato direttamente al d20.
+- Il punteggio viene convertito in un modificatore contenuto, compreso tra **−1 e +2**.
+- Il modificatore così ottenuto viene aggiunto al tiro insieme all'eventuale bonus della competenza pertinente.
+- La struttura della prova diventa quindi: **d20 + modificatore dell'attributo pertinente + bonus della competenza pertinente**, contro una difficoltà.
+- Le soglie esatte che associano ciascun punteggio al modificatore restano da definire.
+
+La scelta conferma l'intervallo dei modificatori, non ancora la tabella completa di conversione.
