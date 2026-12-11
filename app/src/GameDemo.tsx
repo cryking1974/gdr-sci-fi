@@ -101,6 +101,21 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
     };
   }, [facing, position]);
 
+  const depthView = useMemo(() => {
+    const forward = DELTAS[facing];
+    const left = DELTAS[((facing + 3) % 4) as Direction];
+    const right = DELTAS[((facing + 1) % 4) as Direction];
+    return [1, 2, 3, 4].map((distance) => {
+      const cell = { x: position.x + forward.x * distance, y: position.y + forward.y * distance };
+      return {
+        distance,
+        open: isOpen(cell),
+        leftOpen: isOpen({ x: cell.x + left.x, y: cell.y + left.y }),
+        rightOpen: isOpen({ x: cell.x + right.x, y: cell.y + right.y })
+      };
+    });
+  }, [facing, position]);
+
   return (
     <main className="game-demo">
       <header className="demo-topbar">
@@ -131,16 +146,15 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
       <section className="demo-world" aria-label="Visuale in prima persona">
         <div className="world-meta"><span>AVAMPOSTO ABBANDONATO</span><span>{DIR_NAMES[facing]} · {position.x + 1}:{position.y + 1}</span></div>
         <div className="dungeon-view">
-          <svg className="dungeon-svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Corridoio in prospettiva con pavimento, pareti, soffitto e aperture">
+          <svg className="dungeon-svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Corridoio dungeon in prospettiva dinamica, con profondità e passaggi laterali">
             <defs>
               <linearGradient id="corridorCeiling" x2="0" y2="1"><stop stopColor="#111a22"/><stop offset="1" stopColor="#46535b"/></linearGradient>
               <linearGradient id="corridorLeft" x2="1" y2="0"><stop stopColor="#18232b"/><stop offset="1" stopColor="#69747a"/></linearGradient>
               <linearGradient id="corridorRight" x2="0" y2="0"><stop stopColor="#18232b"/><stop offset="1" stopColor="#626f76"/></linearGradient>
               <linearGradient id="corridorFloor" x2="0" y2="1"><stop stopColor="#73787a"/><stop offset="1" stopColor="#20282e"/></linearGradient>
-              <linearGradient id="corridorFarWall" x2="0" y2="1"><stop stopColor="#56636a"/><stop offset="1" stopColor="#26343d"/></linearGradient>
               <linearGradient id="corridorGlass" x2="0" y2="1"><stop stopColor="#a8d1d8" stopOpacity=".8"/><stop offset="1" stopColor="#193747"/></linearGradient>
               <linearGradient id="corridorDoor" x2="1" y2="0"><stop stopColor="#263943"/><stop offset=".5" stopColor="#87969a"/><stop offset="1" stopColor="#26343d"/></linearGradient>
-              <radialGradient id="corridorGlow"><stop stopColor="#e4c28c" stopOpacity=".26"/><stop offset="1" stopColor="#e4c28c" stopOpacity="0"/></radialGradient>
+              <radialGradient id="corridorGlow"><stop stopColor="#e4c28c" stopOpacity=".28"/><stop offset="1" stopColor="#e4c28c" stopOpacity="0"/></radialGradient>
               <pattern id="stoneWall" patternUnits="userSpaceOnUse" width="142" height="290"><image href="./assets/dungeon/wall.svg" width="142" height="290" preserveAspectRatio="xMidYMid slice"/></pattern>
               <pattern id="stoneFloor" patternUnits="userSpaceOnUse" width="440" height="200"><image href="./assets/dungeon/floor.svg" width="440" height="200" preserveAspectRatio="xMidYMid slice"/></pattern>
               <pattern id="stoneCeiling" patternUnits="userSpaceOnUse" width="490" height="125"><image href="./assets/dungeon/ceiling.svg" width="490" height="125" preserveAspectRatio="xMidYMid slice"/></pattern>
@@ -151,76 +165,54 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
             <polygon points="0,0 350,158 350,365 0,560" fill="url(#stoneWall)"/>
             <polygon points="1000,0 650,158 650,365 1000,560" fill="url(#stoneWall)"/>
             <polygon points="0,560 350,365 650,365 1000,560" fill="url(#stoneFloor)"/>
-            <rect x="350" y="158" width="300" height="207" fill="url(#stoneWall)"/>
-            <g fill="none" stroke="#111b22" strokeWidth="5" opacity=".72">
-              <path d="M0 125 L350 205 M0 275 L350 275 M0 430 L350 330"/>
-              <path d="M1000 125 L650 205 M1000 275 L650 275 M1000 430 L650 330"/>
-              <path d="M0 560 L350 365 M1000 560 L650 365"/>
-            </g>
-            <g fill="none" stroke="#c1c9c8" strokeWidth="2" opacity=".16">
-              <path d="M0 55 L350 158 M1000 55 L650 158"/>
-              <path d="M120 560 L425 365 M300 560 L465 365 M700 560 L535 365 M880 560 L575 365"/>
-              <path d="M500 560 L500 365"/>
-            </g>
-            <g fill="none" stroke="#aab5b7" strokeWidth="3" opacity=".22">
-              <path d="M0 0 L350 158 L650 158 L1000 0"/>
-              <path d="M0 560 L350 365 L650 365 L1000 560"/>
-            </g>
-            {!sideOpenings.left ? (
-              <g>
-                <path d="M70 208 L238 231 L238 354 L70 421 Z" fill="#101a22" stroke="#a4afb1" strokeWidth="8"/>
-                <path d="M84 223 L224 243 L224 342 L84 401 Z" fill="url(#corridorGlass)" stroke="#344b57" strokeWidth="5"/>
-                <path d="M154 233 L154 371 M84 292 L224 292" stroke="#a8b8ba" strokeWidth="5" opacity=".8"/>
-                <path d="M84 223 L154 292 L224 243 M84 401 L154 292 L224 342" stroke="#d4e2e2" strokeOpacity=".2" strokeWidth="3" fill="none"/>
-              </g>
-            ) : (
-              <g>
-                <path d="M38 205 L258 188 L258 390 L38 460 Z" fill="#080e13" stroke="#a4afb1" strokeWidth="9"/>
-                <path d="M53 218 L243 204 L243 376 L53 439 Z" fill="url(#stoneShadow)"/>
-                <path d="M57 222 L112 246 L112 419 L57 438 Z" fill="url(#corridorDoor)" stroke="#87969a" strokeWidth="4"/>
-                <path d="M240 205 L197 236 L197 391 L240 377 Z" fill="url(#corridorDoor)" stroke="#87969a" strokeWidth="4"/>
-                <path d="M104 320 L111 318 M198 313 L205 311" stroke="#d6bd89" strokeWidth="5" strokeLinecap="round"/>
-              </g>
-            )}
-            {!sideOpenings.right ? (
-              <g>
-                <path d="M930 208 L762 231 L762 354 L930 421 Z" fill="#101a22" stroke="#a4afb1" strokeWidth="8"/>
-                <path d="M916 223 L776 243 L776 342 L916 401 Z" fill="url(#corridorGlass)" stroke="#344b57" strokeWidth="5"/>
-                <path d="M846 233 L846 371 M776 292 L916 292" stroke="#a8b8ba" strokeWidth="5" opacity=".8"/>
-                <path d="M916 223 L846 292 L776 243 M916 401 L846 292 L776 342" stroke="#d4e2e2" strokeOpacity=".2" strokeWidth="3" fill="none"/>
-              </g>
-            ) : (
-              <g>
-                <path d="M962 205 L742 188 L742 390 L962 460 Z" fill="#080e13" stroke="#a4afb1" strokeWidth="9"/>
-                <path d="M947 218 L757 204 L757 376 L947 439 Z" fill="#0b1821"/>
-                <path d="M760 205 L803 236 L803 391 L760 377 Z" fill="url(#corridorDoor)" stroke="#87969a" strokeWidth="4"/>
-                <path d="M943 222 L888 246 L888 419 L943 438 Z" fill="url(#corridorDoor)" stroke="#87969a" strokeWidth="4"/>
-                <path d="M795 311 L802 313 M881 318 L888 320" stroke="#d6bd89" strokeWidth="5" strokeLinecap="round"/>
-              </g>
-            )}
-            {nearby ? (
-              <g>
-                <path d="M405 178 H595 V349 H405 Z" fill="#080f15" stroke="#aeb9ba" strokeWidth="8"/>
-                <path d="M418 190 H582 V349 H418 Z" fill="url(#stoneShadow)"/>
-                <path d="M418 190 L466 213 L466 349 L418 349 Z" fill="url(#corridorDoor)"/>
-                <path d="M582 190 L534 213 L534 349 L582 349 Z" fill="url(#corridorDoor)"/>
-                <polygon points="466,213 534,213 520,337 480,337" fill="url(#stoneShadow)"/>
-                <polygon points="466,213 480,337 452,349 418,349" fill="url(#stoneWall)"/>
-                <polygon points="534,213 520,337 548,349 582,349" fill="#35464f"/>
-                <polygon points="466,337 534,337 582,349 418,349" fill="url(#stoneFloor)"/>
-                <path d="M480 337 L500 278 L520 337 M500 278 V349" stroke="#a7b3b3" strokeOpacity=".25" strokeWidth="3" fill="none"/>
-                <path d="M452 225 L452 337 M548 225 L548 337" stroke="#d6bd89" strokeWidth="4" strokeLinecap="round"/>
-              </g>
-            ) : (
-              <g>
-                <path d="M350 158 H650 V365 H350 Z" fill="url(#stoneWall)" stroke="#aab5b7" strokeWidth="8"/>
-                <path d="M368 176 H632 V347 H368 Z" fill="url(#stoneWall)" stroke="#27343b" strokeWidth="6"/>
-                <path d="M388 195 H612 V329 H388 Z" fill="url(#corridorGlass)" stroke="#a2afb1" strokeWidth="7"/>
-                <path d="M500 195 V329 M388 263 H612" stroke="#243b46" strokeWidth="9"/>
-                <path d="M397 204 H492 V253 H397 Z M508 204 H603 V253 H508 Z" fill="#c1d9d8" opacity=".13"/>
-                <path d="M397 273 H492 V321 H397 Z M508 273 H603 V321 H508 Z" fill="#071722" opacity=".42"/>
-              </g>
-            )}
+            <path d="M0 125 L350 205 M0 275 L350 275 M0 430 L350 330 M1000 125 L650 205 M1000 275 L650 275 M1000 430 L650 330" fill="none" stroke="#111b22" strokeWidth="5" opacity=".72"/>
+            <path d="M0 560 L350 365 M1000 560 L650 365 M120 560 L425 365 M300 560 L465 365 M700 560 L535 365 M880 560 L575 365" fill="none" stroke="#c1c9c8" strokeWidth="2" opacity=".16"/>
+            <path d="M0 0 L350 158 L650 158 L1000 0 M0 560 L350 365 L650 365 L1000 560" fill="none" stroke="#aab5b7" strokeWidth="3" opacity=".22"/>
+            {depthView.map((segment, index) => {
+              const frames = [
+                { l: 350, t: 158, r: 650, b: 365 },
+                { l: 414, t: 190, r: 586, b: 342 },
+                { l: 452, t: 215, r: 548, b: 320 },
+                { l: 474, t: 232, r: 526, b: 298 }
+              ];
+              const frame = frames[index];
+              const inset = Math.max(5, 15 - index * 2);
+              const il = frame.l + inset;
+              const ir = frame.r - inset;
+              const it = frame.t + inset;
+              const ib = frame.b - inset;
+              return (
+                <g key={segment.distance}>
+                  <path d={`M${frame.l} ${frame.t} H${frame.r} V${frame.b} H${frame.l} Z`} fill="url(#stoneWall)" stroke="#aab5b7" strokeWidth={Math.max(2, 8 - index * 1.4)}/>
+                  {segment.open ? (
+                    <>
+                      <path d={`M${il} ${it} H${ir} V${ib} H${il} Z`} fill="#071018" stroke="#293b45" strokeWidth="3"/>
+                      <path d={`M${il} ${it} L${il + (ir-il)*.22} ${it + (ib-it)*.12} V${ib} H${il} Z`} fill="url(#corridorDoor)" opacity=".92"/>
+                      <path d={`M${ir} ${it} L${ir - (ir-il)*.22} ${it + (ib-it)*.12} V${ib} H${ir} Z`} fill="url(#corridorDoor)" opacity=".92"/>
+                      <path d={`M${il + (ir-il)*.22} ${it + (ib-it)*.12} H${ir - (ir-il)*.22} V${ib - 4} H${il + (ir-il)*.22} Z`} fill="url(#stoneShadow)"/>
+                      <path d={`M${frame.l + 5} ${frame.t + 7} L${il} ${it} M${frame.r - 5} ${frame.t + 7} L${ir} ${it}`} stroke="#d4d9d4" strokeOpacity=".35" strokeWidth="3"/>
+                      {segment.leftOpen && (
+                        <g>
+                          <path d={`M${frame.l+8} ${frame.t+30} l-${Math.max(8, 24-index*4)} ${Math.max(8, 18-index*3)} v${Math.max(22, 72-index*12)} l${Math.max(8, 24-index*4)} -${Math.max(5, 10-index*2)} Z`} fill="#050c12" stroke="#9eaaab" strokeWidth="2"/>
+                          <path d={`M${frame.l+10} ${frame.t+38} l-${Math.max(5, 14-index*2)} ${Math.max(6, 12-index*2)} v${Math.max(14, 48-index*8)}`} stroke="#d0b27d" strokeWidth="2" opacity=".7"/>
+                        </g>
+                      )}
+                      {segment.rightOpen && (
+                        <g>
+                          <path d={`M${frame.r-8} ${frame.t+30} l${Math.max(8, 24-index*4)} ${Math.max(8, 18-index*3)} v${Math.max(22, 72-index*12)} l-${Math.max(8, 24-index*4)} -${Math.max(5, 10-index*2)} Z`} fill="#050c12" stroke="#9eaaab" strokeWidth="2"/>
+                          <path d={`M${frame.r-10} ${frame.t+38} l${Math.max(5, 14-index*2)} ${Math.max(6, 12-index*2)} v${Math.max(14, 48-index*8)}`} stroke="#d0b27d" strokeWidth="2" opacity=".7"/>
+                        </g>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <path d={`M${il} ${it} H${ir} V${ib} H${il} Z`} fill="url(#stoneWall)" stroke="#25343d" strokeWidth="4"/>
+                      <path d={`M${il+5} ${it+5} L${ir-5} ${ib-5} M${ir-5} ${it+5} L${il+5} ${ib-5}`} stroke="#0a1117" strokeOpacity=".28" strokeWidth="2"/>
+                    </>
+                  )}
+                </g>
+              );
+            })}
             <ellipse cx="500" cy="275" rx="340" ry="230" fill="url(#corridorGlow)"/>
             <g fill="#9a6337" stroke="#d09a5e" strokeWidth="3">
               <path d="M76 117 l27 -25 18 29 -28 22z"/>
