@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";\nimport GameDemo from "./GameDemo";
 import {
   ATTRIBUTE_KEYS,
   CHARACTER_CREATION_RULES,
