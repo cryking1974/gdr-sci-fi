@@ -591,3 +591,17 @@ La validazione del Game State ora controlla anche la struttura annidata dei dati
 Sono stati aggiunti test per salvataggi con struttura principale incompleta e personaggi con attributi non validi. La workflow **Verifica motore RPG** sul commit `f3623bc1aaf3970b7136423a54263dcc37c6524b` ha completato con esito positivo il controllo TypeScript e tutti i test.
 
 Una prima esecuzione dei nuovi test aveva evidenziato un errore di tipizzazione nel test stesso, non nel motore. Il test è stato corretto e la revisione successiva ha superato la verifica completa.
+
+### Separazione tra contenuto dell'avventura e stato della Run — CORE 0.1
+
+Il modello distingue due livelli:
+
+- **AdventureDefinition** contiene metadati condivisi e descrittivi dell'avventura: identificativo, titolo, ambientazione, versione del contenuto e fascia di livello consigliata. Non contiene lo stato modificabile del mondo.
+- **GameRun** contiene lo stato specifico di una singola partita: posizione e condizioni del mondo tramite `worldState`, oltre all'inventario locale.
+
+Di conseguenza, più Run possono riferirsi alla stessa avventura senza condividere le rispettive modifiche. Aprire una porta, attivare un allarme, completare una missione o raccogliere un oggetto in una Run non modifica le altre Run né la definizione dell'avventura.
+
+Il contenuto iniziale può fornire i dati con cui avviare una Run; da quel momento lo stato di gioco viene conservato nello snapshot della Run interessata. Il modello non introduce ancora uno schema specifico per mappe, missioni, porte o incontri.
+
+Un test automatico crea due Run sulla stessa avventura, modifica lo stato del mondo e l'inventario della prima e verifica che la seconda e la definizione condivisa restino invariate.
+
