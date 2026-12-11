@@ -572,3 +572,30 @@ La scelta di una partita dall'elenco Continua dovrà permettere di identificare 
 - La **partita** è una sessione di gioco che associa un personaggio a un'avventura e conserva lo stato specifico di quella partita, inclusi progressi e salvataggi.
 
 Questa separazione è un requisito di progettazione da rispettare nell'architettura, nei dati e nell'interfaccia. Le schermate e i dettagli del flusso restano da progettare.
+
+## 35. Architettura del motore comune e scenari — decisione confermata
+
+Il progetto adotta un **unico motore GDR condiviso**, utilizzabile in scenari e ambientazioni differenti.
+
+- Il motore mantiene un nucleo comune di regole e sistemi.
+- Gli scenari utilizzano il motore comune e possono aggiungere, configurare o sostituire contenuti e componenti specifici dell'ambientazione, entro i limiti definiti dall'architettura.
+- Non si realizzano giochi indipendenti con motori separati per ogni genere.
+- La direzione di gameplay condivisa è quella del dungeon crawler in prima persona su griglia, con riferimenti a Eye of the Beholder e Dungeon Master; le modalità e le regole già approvate restano documentate nelle rispettive sezioni.
+
+### Scenari previsti
+
+- Sci-fi
+- Urban
+- War
+- Western
+- Preistorico
+- Horror
+- Fantasy
+- Distopico
+- Romance
+
+L'elenco identifica le ambientazioni previste, non implica che tutti i relativi contenuti o sistemi specifici siano già progettati o implementati.
+
+### Da definire
+
+La separazione precisa tra sistemi comuni, componenti configurabili e regole specifiche di scenario sarà progettata prima di sviluppare i singoli pacchetti. Le decisioni approvate dovranno rimanere compatibili con questa architettura.
