@@ -254,11 +254,27 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
       </section>
 
       {panel && <div className="demo-panel-backdrop" onClick={() => setPanel(null)}>
-        <section className="demo-panel" onClick={(event) => event.stopPropagation()}>
+        <section className={`demo-panel ${panel === "map" ? "demo-map-panel" : ""}`} onClick={(event) => event.stopPropagation()}>
           <button className="panel-close" onClick={() => setPanel(null)}>×</button>
           <span className="panel-kicker">INTERFACCIA CONTESTUALE</span>
           <h2>{panel === "map" ? "Mappa del settore" : panel === "skills" ? "Abilità" : panel === "items" ? "Inventario" : "Combattimento"}</h2>
-          {panel === "map" ? <p>Le celle illuminate sono già state esplorate. La mappa si completa mentre avanzi.</p> :
+          {panel === "map" ? (
+            <>
+              <p className="expanded-map-caption">SETTORE ESPLORATO · {visited.length} CELLE SCOPERTE</p>
+              <div className="expanded-map-grid" aria-label="Mappa delle celle esplorate">
+                {MAP.map((line, y) => line.split("").map((cell, x) => {
+                  const id = `${x},${y}`;
+                  const seen = visited.includes(id);
+                  const className = id === key(position)
+                    ? `map-cell player-cell facing-${facing}`
+                    : cell === "#" ? (seen ? "map-cell map-wall seen" : "map-cell map-hidden")
+                    : seen ? "map-cell map-floor" : "map-cell map-hidden";
+                  return <i key={id} className={className} />;
+                }))}
+              </div>
+              <p className="expanded-map-legend"><span><i className="legend-player" /> Tu</span><span><i className="legend-floor" /> Esplorato</span><span><i className="legend-hidden" /> Ignoto</span></p>
+            </>
+          ) :
             panel === "skills" ? <p>Le abilità del personaggio verranno collegate al sistema competenze. Punti MP disponibili: {mp}.</p> :
             panel === "items" ? <p>Inventario vuoto. Gli oggetti raccolti appariranno qui.</p> :
             <p>Attacchi di prova eseguiti: {attacks}. Il combattimento completo non è ancora implementato.</p>}
