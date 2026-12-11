@@ -229,4 +229,36 @@ describe("Game State CORE 0.1", () => {
     expect(() => deserializeGameState('{"schemaVersion":99}'))
       .toThrow("Versione dello stato di gioco non supportata.");
   });
+
+  it("mantiene indipendenti stato del mondo e inventario di Run sulla stessa avventura", () => {
+    const initial = createGameState(fixture);
+    const withSecondRun = startRun(initial, {
+      id: "run-2",
+      characterId: "character-1",
+      adventureId: "adventure-1",
+      worldState: { location: "entry", alarmRaised: false },
+      initialInventory: [
+        { id: "run-2-item", templateId: "scanner", name: "Scanner", quantity: 1, transferPolicy: "portable" }
+      ]
+    });
+
+    const firstRunChanged = updateRunSnapshot(withSecondRun, "run-1", {
+      worldState: { location: "control-room", alarmRaised: true },
+      localInventory: [
+        { id: "run-1-item", templateId: "access-card", name: "Scheda di accesso", quantity: 1, transferPolicy: "author-approved" }
+      ]
+    });
+
+    expect(firstRunChanged.runs.find((run) => run.id === "run-1")?.worldState)
+      .toEqual({ location: "control-room", alarmRaised: true });
+    expect(firstRunChanged.runs.find((run) => run.id === "run-2")?.worldState)
+      .toEqual({ location: "entry", alarmRaised: false });
+    expect(firstRunChanged.runs.find((run) => run.id === "run-1")?.localInventory[0]?.templateId)
+      .toBe("access-card");
+    expect(firstRunChanged.runs.find((run) => run.id === "run-2")?.localInventory[0]?.templateId)
+      .toBe("scanner");
+    expect(firstRunChanged.adventures).toEqual(withSecondRun.adventures);
+    expect(withSecondRun.runs.find((run) => run.id === "run-1")?.worldState.location)
+      .toBe("entry");
+  });
 });
