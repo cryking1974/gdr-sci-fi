@@ -29,7 +29,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   const [position, setPosition] = useState<Point>({ x: 5, y: 8 });
   const [facing, setFacing] = useState<Direction>(0);
   const [visited, setVisited] = useState<string[]>(["5,8"]);
-  const [hp, setHp] = useState(86);
+  const [hp] = useState(86);
   const [mp, setMp] = useState(42);
   const [panel, setPanel] = useState<Panel>(null);
   const [notice, setNotice] = useState("Ti trovi nell'Avamposto abbandonato. Esplora il complesso.");
