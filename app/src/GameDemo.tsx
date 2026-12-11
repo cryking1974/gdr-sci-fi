@@ -123,7 +123,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
           <span className="map-grid">{MAP.map((line, y) => line.split("").map((cell, x) => {
             const id = `${x},${y}`;
             const seen = visited.includes(id);
-            return <i key={id} className={id === key(position) ? "map-cell player-cell" : cell === "#" ? (seen ? "map-cell map-wall seen" : "map-cell map-hidden") : seen ? "map-cell map-floor" : "map-cell map-hidden"} />;
+            return <i key={id} className={id === key(position) ? `map-cell player-cell facing-${facing}` : cell === "#" ? (seen ? "map-cell map-wall seen" : "map-cell map-hidden") : seen ? "map-cell map-floor" : "map-cell map-hidden"} />;
           }))}</span>
         </button>
       </section>
