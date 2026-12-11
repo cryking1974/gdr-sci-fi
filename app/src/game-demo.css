@@ -101,3 +101,16 @@
   .action-buttons { gap: 3px; }
   .action-buttons button { padding: 6px 4px; }
 }
+
+/* Il simbolo del giocatore indica anche la direzione dello sguardo */
+.map-cell.player-cell {
+  display: grid;
+  place-items: center;
+  color: #17212a;
+  font: 900 clamp(6px, 1vw, 10px)/1 system-ui, sans-serif;
+  text-shadow: 0 0 2px #fff8;
+}
+.map-cell.player-cell::after { content: "↑"; }
+.map-cell.player-cell.facing-1::after { content: "→"; }
+.map-cell.player-cell.facing-2::after { content: "↓"; }
+.map-cell.player-cell.facing-3::after { content: "←"; }
