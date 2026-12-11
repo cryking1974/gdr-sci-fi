@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import "./game-demo.css";
 
 type Direction = 0 | 1 | 2 | 3;
