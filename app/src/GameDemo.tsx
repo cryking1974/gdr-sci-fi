@@ -36,12 +36,9 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   const [attacks, setAttacks] = useState(0);
 
   const reveal = useCallback((p: Point) => {
-    const next: string[] = [];
-    for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) {
-      const q = { x: p.x + x, y: p.y + y };
-      if (isOpen(q)) next.push(key(q));
-    }
-    setVisited((old) => Array.from(new Set([...old, ...next])));
+    if (!isOpen(p)) return;
+    const discoveredCell = key(p);
+    setVisited((old) => old.includes(discoveredCell) ? old : [...old, discoveredCell]);
   }, []);
 
   const move = useCallback((step: number) => {
