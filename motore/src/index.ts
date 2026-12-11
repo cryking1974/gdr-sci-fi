@@ -20,6 +20,7 @@ export type {
   SkillKind
 } from "./character.js";
 
+// API pubblica del Game State e del ciclo di vita delle Run.
 export {
   GameStateValidationError,
   createGameState,
