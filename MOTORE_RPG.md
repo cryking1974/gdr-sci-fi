@@ -569,3 +569,13 @@ Le operazioni e i relativi casi di errore sono coperti dai test automatici in `m
 
 
 **Nota di verifica delle operazioni Run:** i test per avvio, recupero, chiusura e dotazione iniziale sono stati aggiunti. Una prima esecuzione CI ha controllato un commit intermedio, precedente all'aggiornamento degli export pubblici, e ha quindi fallito il controllo TypeScript. Gli export sono stati corretti nei commit successivi; non è ancora disponibile un'esecuzione CI positiva sulla revisione completa delle operazioni Run. Non dichiarare questo sotto-incremento verificato fino al superamento della workflow.
+
+### Aggiornamento dello snapshot di una Run — CORE 0.1
+
+È disponibile `updateRunSnapshot`, operazione immutabile che sostituisce in un unico passaggio:
+- lo stato JSON del mondo della Run;
+- l'inventario locale della Run.
+
+L'operazione rifiuta identificativi di Run inesistenti e riapplica la validazione completa del Game State. Lo stato precedente resta invariato. Non applica regole di progressione, trasferimento degli oggetti o modifica dello stato di chiusura: tali regole restano da definire.
+
+La workflow **Verifica motore RPG** sul commit `e3048b3b46873b6cc64a5fad2103b2dcf6d2c8d5` ha completato con esito positivo il controllo TypeScript e i test automatici, inclusi i nuovi casi per l'aggiornamento dello snapshot.
