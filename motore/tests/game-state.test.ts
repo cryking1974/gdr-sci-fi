@@ -117,6 +117,7 @@ describe("Game State CORE 0.1", () => {
 
     expect(next.runs).toHaveLength(2);
     expect(next.runs[1]?.status).toBe("active");
+    expect(next.runs[1]?.position).toEqual({ mapId: "deck-01", x: 2, y: 3, facing: "north" });
     expect(next.runs[1]?.contentVersion).toBe("1.0.0");
     expect(next.runs[1]?.position).toEqual({ mapId: "deck-01", x: 2, y: 3, facing: "north" });
     expect(next.characters).toEqual(state.characters);
