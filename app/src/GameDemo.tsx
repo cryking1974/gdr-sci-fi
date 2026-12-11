@@ -138,9 +138,22 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
             <polygon points="0,0 350,170 350,390 0,560" fill="url(#leftWall)"/>
             <polygon points="1000,0 650,170 650,390 1000,560" fill="url(#rightWall)"/>
             <polygon points="0,560 350,390 650,390 1000,560" fill="url(#floor)"/>
-            <rect x="350" y="170" width="300" height="220" fill="#17212a" stroke="#78818a" strokeWidth="7"/>
-            <rect x="385" y="190" width="230" height="200" fill="#202a32" stroke="#4d5962" strokeWidth="5"/>
-            <path d="M385 190 L500 215 L615 190 M385 390 L500 365 L615 390" fill="none" stroke="#66717a" strokeWidth="3"/>
+            {nearby ? (
+              <g>
+                <rect x="350" y="170" width="300" height="220" fill="#17212a" stroke="#78818a" strokeWidth="7"/>
+                <rect x="385" y="190" width="230" height="200" fill="#202a32" stroke="#4d5962" strokeWidth="5"/>
+                <path d="M385 190 L500 215 L615 190 M385 390 L500 365 L615 390" fill="none" stroke="#66717a" strokeWidth="3"/>
+                <path d="M430 390 L460 240 L540 240 L570 390" fill="none" stroke="#9a754f" strokeOpacity=".55" strokeWidth="3"/>
+                <text x="500" y="300" textAnchor="middle" fill="#d5c6ad" fontSize="18" letterSpacing="5" opacity=".6">PASSAGGIO APERTO</text>
+              </g>
+            ) : (
+              <g>
+                <rect x="350" y="170" width="300" height="220" fill="#41474d" stroke="#78818a" strokeWidth="8"/>
+                <path d="M365 185 H635 V375 H365 Z M365 250 H635 M365 315 H635 M440 185 V375 M560 185 V375" fill="none" stroke="#202a32" strokeWidth="7"/>
+                <path d="M385 205 L480 230 L480 350 L385 370 M615 205 L520 230 L520 350 L615 370" fill="none" stroke="#727b82" strokeWidth="4"/>
+                <text x="500" y="290" textAnchor="middle" fill="#c6b59d" fontSize="18" letterSpacing="4" opacity=".7">PARETE DI PIETRA</text>
+              </g>
+            )}
             <path d="M0 180 L350 245 M1000 180 L650 245 M0 390 L350 330 M1000 390 L650 330" stroke="#87909a" strokeOpacity=".22" strokeWidth="3"/>
             <path d="M0 80 L350 205 M1000 80 L650 205 M0 500 L350 375 M1000 500 L650 375" stroke="#070d12" strokeWidth="12" opacity=".55"/>
             <ellipse cx="500" cy="275" rx="260" ry="180" fill="url(#glow)"/>
