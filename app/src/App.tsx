@@ -35,7 +35,7 @@ function freshAllocation(): Attributes {
 
 export default function App() {
   const [archive, setArchive] = useState<CharacterArchive>(() => loadArchive());
-  const [showCreator, setShowCreator] = useState(false);
+  const [showCreator, setShowCreator] = useState(false);\n  const [showGameDemo, setShowGameDemo] = useState(false);
   const [showDossier, setShowDossier] = useState(false);
   const [creatorStep, setCreatorStep] = useState<"attributes" | "competencies">("attributes");
   const [name, setName] = useState("");
@@ -414,7 +414,7 @@ export default function App() {
             </aside>
           </div>
           <section className="scenario-launch"><div className="scenario-heading"><div><p className="eyebrow">PROSSIMO PASSAGGIO</p><h2>Seleziona uno scenario</h2><p>La scheda è pronta. L'avventura inizierà scegliendo un mondo e il relativo capitolo.</p></div><span className="scenario-symbol">⌘</span></div>
-            <div className="scenario-options">
+            <button type="button" className="primary-button" onClick={() => setShowGameDemo(true)}>▶ AVVIA SUPER ALPHA DEMO</button>\n            <p className="scenario-disclaimer">Demo tecnica locale: movimento, minimappa esplorabile, HUD e pannelli contestuali. I combattimenti e l’inventario sono simulati.</p>\n            <div className="scenario-options">
               <article className="scenario-option free"><span className="scenario-status">PRIMO CAPITOLO · GRATUITO</span><h3>Scenario gratuito</h3><p>Il primo capitolo sarà disponibile gratuitamente quando verrà pubblicato il primo pacchetto narrativo.</p><button type="button" disabled>In preparazione</button></article>
               <article className="scenario-option premium"><span className="scenario-status">CONTENUTI PREMIUM</span><h3>Altri mondi e avventure</h3><p>Gli scenari aggiuntivi saranno acquistabili singolarmente. Prezzo previsto: 2,99 € ciascuno.</p><button type="button" disabled>Catalogo in arrivo</button></article>
             </div><p className="scenario-disclaimer">La selezione e l'acquisto degli scenari non sono ancora attivi: qui verranno collegati il catalogo dei capitoli e il sistema di acquisto.</p>
