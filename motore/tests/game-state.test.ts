@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   GameStateValidationError,
   createGameState,
+  closeRun,
+  findRun,
+  startRun,
   deserializeGameState,
   serializeGameState,
   type GameState
@@ -95,6 +98,58 @@ describe("Game State CORE 0.1", () => {
   it("serializza e ripristina lo stato di gioco", () => {
     const state = createGameState(fixture);
     expect(deserializeGameState(serializeGameState(state))).toEqual(state);
+  });
+
+
+  it("avvia una Run senza modificare il personaggio o il deposito", () => {
+    const state = createGameState(fixture);
+    const next = startRun(state, {
+      id: "run-2",
+      characterId: "character-1",
+      adventureId: "adventure-1",
+      worldState: { location: "landing-zone" }
+    });
+
+    expect(next.runs).toHaveLength(2);
+    expect(next.runs[1]?.status).toBe("active");
+    expect(next.characters).toEqual(state.characters);
+    expect(next.profile.permanentStorage).toEqual(state.profile.permanentStorage);
+    expect(state.runs).toHaveLength(1);
+  });
+
+  it("rifiuta l'avvio con riferimenti inesistenti o ID duplicato", () => {
+    const state = createGameState(fixture);
+    expect(() => startRun(state, {
+      id: "run-2", characterId: "missing", adventureId: "adventure-1"
+    })).toThrow("non esiste");
+    expect(() => startRun(state, {
+      id: "run-1", characterId: "character-1", adventureId: "adventure-1"
+    })).toThrow("Partita duplicata");
+  });
+
+  it("recupera una Run senza esporre riferimenti mutabili allo stato originale", () => {
+    const state = createGameState(fixture);
+    const run = findRun(state, "run-1");
+    expect(run?.worldState.location).toBe("entry");
+    if (run) run.worldState.location = "changed";
+    expect(state.runs[0]?.worldState.location).toBe("entry");
+    expect(findRun(state, "missing")).toBeUndefined();
+  });
+
+  it("conclude o abbandona una Run senza trasferire l'inventario", () => {
+    const state = createGameState(fixture);
+    const completed = closeRun(state, "run-1", "completed");
+    expect(completed.runs[0]?.status).toBe("completed");
+    expect(completed.runs[0]?.localInventory).toEqual(state.runs[0]?.localInventory);
+    expect(completed.profile.permanentStorage).toEqual(state.profile.permanentStorage);
+    expect(state.runs[0]?.status).toBe("active");
+  });
+
+  it("impedisce di concludere due volte una Run o una Run inesistente", () => {
+    const state = createGameState(fixture);
+    const completed = closeRun(state, "run-1", "completed");
+    expect(() => closeRun(completed, "run-1", "abandoned")).toThrow("soltanto una partita attiva");
+    expect(() => closeRun(state, "missing", "completed")).toThrow("Partita non trovata");
   });
 
   it("rifiuta versioni dello schema non supportate", () => {
