@@ -5,6 +5,7 @@ import {
   closeRun,
   findRun,
   startRun,
+  updateRunSnapshot,
   deserializeGameState,
   serializeGameState,
   type GameState
@@ -160,6 +161,34 @@ describe("Game State CORE 0.1", () => {
     const completed = closeRun(state, "run-1", "completed");
     expect(() => closeRun(completed, "run-1", "abandoned")).toThrow("soltanto una partita attiva");
     expect(() => closeRun(state, "missing", "completed")).toThrow("Partita non trovata");
+  });
+
+  it("aggiorna lo snapshot di una Run senza mutare lo stato precedente", () => {
+    const state = createGameState(fixture);
+    const next = updateRunSnapshot(state, "run-1", {
+      worldState: { location: "corridor-2", alarmRaised: true },
+      localInventory: [
+        { id: "local-2", templateId: "keycard", name: "Tessera", quantity: 1, transferPolicy: "local-only" }
+      ]
+    });
+
+    expect(next.runs[0]?.worldState).toEqual({ location: "corridor-2", alarmRaised: true });
+    expect(next.runs[0]?.localInventory[0]?.templateId).toBe("keycard");
+    expect(state.runs[0]?.worldState.location).toBe("entry");
+    expect(state.runs[0]?.localInventory[0]?.templateId).toBe("access-card");
+  });
+
+  it("valida lo snapshot e rifiuta una Run inesistente", () => {
+    const state = createGameState(fixture);
+    expect(() => updateRunSnapshot(state, "run-1", {
+      worldState: { location: "corridor" },
+      localInventory: [{ id: "bad", templateId: "x", name: "Oggetto", quantity: 0, transferPolicy: "portable" }]
+    })).toThrow("maggiore di zero");
+
+    expect(() => updateRunSnapshot(state, "missing", {
+      worldState: {},
+      localInventory: []
+    })).toThrow("Partita non trovata");
   });
 
   it("rifiuta versioni dello schema non supportate", () => {
