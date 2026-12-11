@@ -535,3 +535,22 @@ Questa decisione conferma il principio del sistema misto, non i valori numerici 
 - Le soglie esatte che associano ciascun punteggio al modificatore restano da definire.
 
 La scelta conferma l'intervallo dei modificatori, non ancora la tabella completa di conversione.
+
+## 33. Scala delle difficoltà delle prove — decisione confermata
+
+Le prove basate sul d20 utilizzano la seguente scala di difficoltà:
+
+| Difficoltà | Valore bersaglio |
+|---|---:|
+| Molto facile | 6 |
+| Facile | 9 |
+| Normale | 12 |
+| Impegnativa | 15 |
+| Difficile | 18 |
+| Molto difficile | 21 |
+| Estrema | 24 |
+| Quasi impossibile | 27 |
+
+Il personaggio supera la prova raggiungendo o superando il valore bersaglio con il risultato complessivo del tiro e dei modificatori applicabili.
+
+La scala è approvata come riferimento del sistema. La calibrazione rispetto alla progressione dei bonus delle competenze e alle soglie di successo/fallimento critico resta da verificare quando tali elementi saranno definiti.
