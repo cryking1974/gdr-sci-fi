@@ -218,7 +218,9 @@ export default function App() {
     }
   }
 
-  return (
+  return showGameDemo && character ? (
+    <GameDemo characterName={character.name} onExit={() => setShowGameDemo(false)} />
+  ) : (
     <main className="shell">
       <header className="topbar">
         <a className="brand" href="#" aria-label="GDR SCI-FI home">
