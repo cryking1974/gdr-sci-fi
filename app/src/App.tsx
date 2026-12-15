@@ -398,7 +398,7 @@ export default function App() {
           </div>
           <div className="inventory-profile-actions"><p>Questa è la base della schermata personaggio. Gli slot e gli oggetti verranno collegati all'inventario reale del motore nei prossimi passaggi.</p><button type="button" className="primary-button" onClick={() => setShowGameDemo(true)}>▶ AVVIA SUPER ALPHA DEMO</button></div>
         </section>
-      )}}
+      )}
 
       <footer className="footer">
         <span>GDR SCI-FI</span>
