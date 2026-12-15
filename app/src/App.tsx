@@ -219,7 +219,7 @@ export default function App() {
   }
 
   return showGameDemo && character ? (
-    <GameDemo characterName={character.name} onExit={() => setShowGameDemo(false)} />
+    <GameDemo characterName={character.name} onExit={() => { setShowGameDemo(false); setShowDossier(false); }} />
   ) : (
     <main className="shell">
       <header className="topbar">
