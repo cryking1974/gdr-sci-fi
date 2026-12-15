@@ -391,37 +391,49 @@ Questa sezione registra la direzione tecnica raccomandata e le alternative consi
 
 
 
-## 23. Direzione del gameplay — esplorazione in prima persona
+## 23. Direzione del gameplay — esplorazione 2D dall'alto
+
+**Decisione ufficiale aggiornata:** l'esplorazione del GDR usa una visuale grafica **2D dall'alto**, con mappa a caselle e movimento tile-based. Questa decisione sostituisce la precedente proposta di esplorazione in prima persona e prevale sulle formulazioni storiche eventualmente rimaste nei documenti.
 
 ### Decisioni confermate
 
-- Il GDR adotta una visuale di esplorazione in **prima persona**, con ambienti 2D che simulano la profondità.
-- Il movimento usa una **griglia rigida**: il personaggio occupa una casella e si sposta per passi discreti.
-- Le rotazioni avvengono a scatti di 90 gradi.
-- Il combattimento è una modalità distinta, tattica e a turni.
+- Il personaggio si muove su una mappa 2D osservata dall'alto.
+- Il movimento è a caselle: ogni comando sposta il personaggio di una casella valida, senza movimento libero o diagonale nella modalità attuale.
+- La mappa può rappresentare ambienti interni, dungeon, edifici e spazi aperti.
+- Esplorazione e combattimento sono modalità distinte.
+- Il combattimento si svolge in una schermata dedicata, a turni, con azioni tattiche.
+- Le avventure possono includere missioni, sotto-missioni, dialoghi a scelta, enigmi, porte, oggetti, trappole, incontri e percorsi alternativi.
+- Ogni avventura definisce il proprio punto iniziale preciso sulla mappa.
+- La direzione 2D dall'alto è la base della demo e la direzione di gameplay condivisa da sviluppare; dettagli e sistemi non ancora implementati restano soggetti ai rispettivi requisiti.
 
-### Proposta di funzionamento dell'esplorazione — da approvare
+### Mappa ed esplorazione
 
-- Comandi di movimento: avanti di una casella, indietro di una casella, ruota a sinistra di 90 gradi, ruota a destra di 90 gradi.
-- Niente movimento diagonale o spostamento libero.
-- Pareti, ostacoli e porte chiuse impediscono l'avanzamento finché non vengono superati o aperti.
-- La visuale mostra il corridoio o la stanza dalla posizione e dall'orientamento correnti.
-- Porte, oggetti, personaggi, terminali e punti d'interesse sono elementi interattivi distinti dal movimento.
-- La mappa è composta da caselle e collegamenti; il sistema deve poter registrare posizione, orientamento, aree visitate e passaggi scoperti.
-- L'esplorazione può contenere incontri, enigmi, trappole, dialoghi, risorse e percorsi alternativi. Non ogni stanza deve contenere un combattimento.
+- La posizione del personaggio è riferita a una casella della mappa.
+- Pareti, ostacoli e porte regolano il movimento e possono richiedere oggetti, competenze o condizioni specifiche.
+- Le porte possono avere requisiti precisi; dove previsto dal contenuto, possono esistere alternative rischiose.
+- La minimappa mostra le aree esplorate e applica il principio di fog-of-war, rivelando progressivamente la mappa.
+- L'indicatore del personaggio sulla mappa deve rappresentarne la posizione e l'orientamento.
+- La selezione della minimappa apre una rappresentazione più ampia delle zone già esplorate.
+- Le mappe possono includere interazioni, risorse, dialoghi, enigmi, trappole e combattimenti; non ogni casella o stanza deve contenere uno scontro.
 
-### Aspetti ancora da decidere
+### Interfaccia e dispositivi
 
-- Se il movimento fa avanzare il tempo di gioco e può attivare pattuglie, eventi o pericoli.
-- Se la mappa è sempre disponibile, opzionale o limitata alle aree già esplorate.
-- Se le interazioni avvengono selezionando elementi visibili oppure tramite un elenco di comandi contestuali.
-- Come vengono rappresentati porte, scale, ascensori, passaggi segreti e cambi di piano.
-- Se e come il giocatore può esaminare la visuale senza muoversi.
-- Come l'esplorazione si interrompe e passa al combattimento.
+- L'interfaccia deve essere responsive per smartphone, tablet e desktop.
+- La schermata di gioco deve mantenere gli elementi essenziali entro lo spazio visibile del dispositivo, evitando lo scroll generale della schermata durante il gioco.
+- L'area di gioco deve restare dominante; HUD, indicatori di HP/MP, minimappa, inventario, abilità e comandi devono adattarsi alla dimensione dello schermo.
+- I comandi devono essere utilizzabili sia con input touch sia con i dispositivi di puntamento e tastiera supportati.
 
-Questa sezione registra la direzione approvata e separa le proposte ancora da confermare. Non descrive funzionalità già implementate.
+### Aspetti ancora da definire
 
+- Formato definitivo dei dati delle mappe, livelli e collegamenti tra aree.
+- Regole complete per porte, chiavi, serrature, passaggi segreti, scale e cambi di piano.
+- Regole temporali di pattuglie, eventi e pericoli durante l'esplorazione.
+- Specifiche definitive di animazioni, effetti, interazioni e accessibilità.
+- Regole complete del combattimento, del bilanciamento e delle azioni disponibili.
 
+La demo attuale è una SUPER ALPHA: dimostra la direzione visiva e alcune interazioni, ma non costituisce l'implementazione completa dei sistemi descritti.
+
+ 
 ## 24. Tempo reattivo durante l'esplorazione — decisione confermata
 
 - Durante l'esplorazione il mondo è **reattivo**.
@@ -580,7 +592,7 @@ Il progetto adotta un **unico motore GDR condiviso**, utilizzabile in scenari e 
 - Il motore mantiene un nucleo comune di regole e sistemi.
 - Gli scenari utilizzano il motore comune e possono aggiungere, configurare o sostituire contenuti e componenti specifici dell'ambientazione, entro i limiti definiti dall'architettura.
 - Non si realizzano giochi indipendenti con motori separati per ogni genere.
-- La direzione di gameplay condivisa è quella del dungeon crawler in prima persona su griglia, con riferimenti a Eye of the Beholder e Dungeon Master; le modalità e le regole già approvate restano documentate nelle rispettive sezioni.
+- La direzione di gameplay condivisa è l'esplorazione 2D dall'alto su griglia, con movimento a caselle e combattimento in schermata dedicata a turni. I riferimenti ai dungeon crawler classici sono ispirazioni storiche e non implicano una visuale in prima persona.
 
 ### Scenari previsti
 
