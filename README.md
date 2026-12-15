@@ -2,7 +2,7 @@
 
 Progetto in sviluppo per la creazione di un ecosistema di GDR grafica-testuali basato su un motore condiviso e su avventure ambientate in mondi ed epoche differenti.
 
-L'obiettivo è un'esperienza dungeon crawler in prima persona, con visuale prospettica e movimento su griglia. Il riferimento di gameplay principale è *The Quest* di Redshift; *Eye of the Beholder* e *Dungeon Master* sono riferimenti storici e d'ispirazione.
+L'obiettivo attuale è un GDR grafico-testuale con esplorazione **2D dall'alto**, movimento a caselle e combattimenti in schermata dedicata a turni. La direzione conserva l'attenzione all'esplorazione e alla gestione tattica tipica dei dungeon crawler classici, ma non adotta la visuale in prima persona. *The Quest*, *Eye of the Beholder* e *Dungeon Master* restano riferimenti storici e d'ispirazione, non vincoli per la visuale della demo.
 
 ## Visione del progetto
 
@@ -16,7 +16,7 @@ Le caratteristiche elencate descrivono la direzione progettuale. Non tutte sono 
 
 ## Stato attuale
 
-Il lavoro è concentrato sul motore condiviso e sul suo modello dati. Il CORE 0.1 comprende:
+Il progetto comprende un motore condiviso in evoluzione e una demo grafica SUPER ALPHA separata dal nucleo del motore. La demo attuale esplora una mappa 2D dall'alto a caselle e usa un combattimento a turni in schermata dedicata. Il CORE 0.1 del motore comprende:
 
 - profilo giocatore e deposito permanente;
 - personaggi persistenti con livello ed esperienza;
