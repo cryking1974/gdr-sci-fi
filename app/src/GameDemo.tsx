@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "./game-demo.css";
+import type { Character } from "../../motore/src/index";
 
 type Tile = "wall" | "floor" | "water" | "grass" | "exit";
 type BattleAction = "attack" | "skill" | "item" | "defend";
@@ -26,7 +27,8 @@ const ENEMY_START: Enemy = { x: 10, y: 5, name: "Predone delle rovine", hp: 34, 
 const WALKABLE = new Set<Tile>(["floor", "grass", "exit"]);
 const DECORATIONS: Record<string, string> = { "4:2": "▧", "7:3": "♜", "2:5": "✧", "8:6": "♨", "10:2": "✦", "5:5": "▥" };
 
-export default function GameDemo({ characterName, onExit }: { characterName: string; onExit: () => void }) {
+export default function GameDemo({ character, onExit }: { character: Character; onExit: () => void }) {
+  const characterName = character.name;
   const [position, setPosition] = useState(START);
   const [hp, setHp] = useState(86);
   const [mp, setMp] = useState(24);
@@ -38,6 +40,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   const [heroFacing, setHeroFacing] = useState<"front" | "left" | "right" | "back">("front");
   const [heroFrame, setHeroFrame] = useState(0);
   const [inventoryOpen, setInventoryOpen] = useState(false);
+  const [characterTab, setCharacterTab] = useState<"hero" | "equip" | "skills" | "items" | "extra1" | "extra2">("hero");
   const [generalMenuOpen, setGeneralMenuOpen] = useState(false);
   const [generalMenuView, setGeneralMenuView] = useState<GeneralMenuView>("menu");
   const [confirmExit, setConfirmExit] = useState(false);
@@ -289,7 +292,31 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
           )}
         </section>
       </div>}
-      {inventoryOpen && <div className="game-overlay" role="dialog" aria-modal="true" aria-label="Profilo e inventario"><section className="inventory-panel inventory-banner"><header><div><small>MENU PARTITA · PERSONAGGIO</small><h2>{characterName}</h2></div><button onClick={() => { setConfirmExit(false); setInventoryOpen(false); }} aria-label="Chiudi menu">✕</button></header><nav className="save-menu" aria-label="Gestione partita"><button onClick={() => saveGame(false)}>SALVA</button><button onClick={() => loadGame(false)}>CARICA</button><button onClick={() => saveGame(true)}>QUICKSAVE</button><button className="return-title" onClick={() => setConfirmExit(true)}>TORNA AL TITOLO</button></nav>{saveMessage && <p className="save-feedback" role="status">{saveMessage}</p>}{confirmExit && <div className="general-menu-confirm inventory-exit-confirm" role="alert"><b>Uscire dalla partita?</b><p>La sessione corrente non salvata andrà persa. Puoi salvare o caricare prima di uscire.</p><div><button onClick={() => setConfirmExit(false)}>Resta nella partita</button><button className="confirm-exit-button" onClick={onExit}>Esci al titolo</button></div></div>}<div className="inventory-layout"><section><h3>EQUIPAGGIAMENTO</h3>{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="equipment-slot" key={slot}><span>{slot}</span><b>Vuoto</b></div>)}</section><section><h3>INVENTARIO</h3><div className="inventory-items"><button className="inventory-item"><span>✚</span><b>Pozione curativa</b><small>Quantità: {potions}</small></button><button className="inventory-item empty" disabled><span>＋</span><b>Spazio vuoto</b><small>Nessun oggetto</small></button></div></section></div><footer>Salvataggi locali dimostrativi su questo dispositivo. La sincronizzazione cloud arriverà con il sistema account.</footer></section></div>}
+      {inventoryOpen && <div className="game-overlay" role="dialog" aria-modal="true" aria-label="Scheda personaggio"><section className="inventory-panel inventory-banner character-overlay-panel">
+        <header><div><small>SCHEDA PERSONAGGIO · MENU PARTITA</small><h2>{characterName}</h2></div><button onClick={() => { setConfirmExit(false); setInventoryOpen(false); }} aria-label="Chiudi scheda">✕</button></header>
+        <nav className="save-menu" aria-label="Gestione partita"><button onClick={() => saveGame(false)}>SALVA</button><button onClick={() => loadGame(false)}>CARICA</button><button onClick={() => saveGame(true)}>QUICKSAVE</button><button className="return-title" onClick={() => setConfirmExit(true)}>TORNA AL TITOLO</button></nav>
+        {saveMessage && <p className="save-feedback" role="status">{saveMessage}</p>}
+        {confirmExit && <div className="general-menu-confirm inventory-exit-confirm" role="alert"><b>Uscire dalla partita?</b><p>La sessione corrente non salvata andrà persa. Puoi salvare o caricare prima di uscire.</p><div><button onClick={() => setConfirmExit(false)}>Resta nella partita</button><button className="confirm-exit-button" onClick={onExit}>Esci al titolo</button></div></div>}
+        <div className="character-overlay-layout">
+          <nav className="character-overlay-tabs" aria-label="Sezioni personaggio">
+            <button className={characterTab==="hero"?"active":""} onClick={()=>setCharacterTab("hero")}>Eroe</button>
+            <button className={characterTab==="equip"?"active":""} onClick={()=>setCharacterTab("equip")}>Equip</button>
+            <button className={characterTab==="skills"?"active":""} onClick={()=>setCharacterTab("skills")}>Abilità</button>
+            <button className={characterTab==="items"?"active":""} onClick={()=>setCharacterTab("items")}>Item</button>
+            <button className={characterTab==="extra1"?"active":""} onClick={()=>setCharacterTab("extra1")}>Extra 1</button>
+            <button className={characterTab==="extra2"?"active":""} onClick={()=>setCharacterTab("extra2")}>Extra 2</button>
+          </nav>
+          <div className="character-overlay-content">
+            {characterTab==="hero" && <section><div className="character-overlay-meta"><div><small>LIVELLO</small><b>1</b></div><div><small>ESPERIENZA</small><b>0 XP</b></div><div><small>ORO</small><b>0</b></div></div><h3>CARATTERISTICHE</h3><div className="character-overlay-attributes">{(["forza","destrezza","costituzione","intelligenza","saggezza","carisma"] as const).map(key=><div key={key}><span>{{forza:"Forza",destrezza:"Destrezza",costituzione:"Costituzione",intelligenza:"Intelligenza",saggezza:"Saggezza",carisma:"Carisma"}[key]}</span><b>{character.attributes[key]}</b></div>)}</div></section>}
+            {characterTab==="equip" && <section><h3>EQUIPAGGIAMENTO</h3><div className="character-overlay-attributes">{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div key={slot}><span>{slot}</span><b>Vuoto</b></div>)}</div><p>Gli slot sono predisposti; il catalogo equipaggiamento deve ancora essere collegato.</p></section>}
+            {characterTab==="skills" && <section><h3>ABILITÀ E COMPETENZE</h3>{character.skills.length===0?<p>Nessuna capacità registrata.</p>:character.skills.map(skill=><div className="character-overlay-skill" key={skill.id}><b>{skill.name}</b><small>{skill.kind==="competency"?"Competenza":"Abilità"} · {skill.origin==="starting"?"Scelta iniziale":skill.origin==="acquired"?"Acquisita":"Origine non specificata"}</small></div>)}</section>}
+            {characterTab==="items" && <section><h3>INVENTARIO</h3><p>Il deposito persistente degli oggetti non è ancora collegato. Le pozioni della demo ({potions}) sono risorse temporanee della partita, non oggetti salvati nella scheda.</p></section>}
+            {characterTab==="extra1" && <section><h3>EXTRA 1</h3><p>Sezione provvisoria, contenuto da definire.</p></section>}
+            {characterTab==="extra2" && <section><h3>EXTRA 2</h3><p>Sezione provvisoria, contenuto da definire.</p></section>}
+          </div>
+        </div>
+        <footer>Salvataggi locali dimostrativi su questo dispositivo. La sincronizzazione cloud arriverà con il sistema account.</footer>
+      </section></div>}
       {largeMapOpen && <div className="game-overlay" role="dialog" aria-modal="true" aria-label="Mappa esplorata"><section className="large-map-panel"><header><div><small>ESPLORAZIONE</small><h2>Avamposto abbandonato</h2></div><button onClick={() => setLargeMapOpen(false)} aria-label="Chiudi mappa">✕</button></header><div className="large-map-grid" style={{gridTemplateColumns:`repeat(${MAP[0].length}, minmax(0,1fr))`}}>{MAP.flatMap((row,y)=>row.map((tile,x)=><i key={`${x}-${y}`} className={`${visited.has(`${x}:${y}`)?`mini-${tile}`:"mini-unknown"} ${position.x===x&&position.y===y?"mini-player":""}`} />))}</div><p>Le zone non ancora esplorate restano nascoste.</p></section></div>}
       <footer className="game2d-footer"><span>2D TILEMAP · TURNO A TURNI</span><span>DEMO LOCALE · PROGRESSI NON PERSISTENTI</span></footer>
     </main>
