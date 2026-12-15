@@ -5,6 +5,10 @@ type Tile = "wall" | "floor" | "water" | "grass" | "exit";
 type BattleAction = "attack" | "skill" | "item" | "defend";
 type Enemy = { x: number; y: number; name: string; hp: number; maxHp: number };
 type BattleState = { enemyHp: number; playerHp: number; playerMp: number; log: string[]; defending: boolean; ended: boolean };
+type GeneralMenuView = "menu" | "adventure" | "app";
+const APP_VERSION = "0.1.0";
+const ADVENTURE_TITLE = "Avamposto abbandonato";
+
 type DemoSave = { position: {x:number;y:number}; hp:number; mp:number; potions:number; enemy:Enemy|null; battle:BattleState|null; message:string; moves:number; visited:string[]; heroFacing:"front"|"left"|"right"|"back"; heroFrame:number };
 
 const MAP: Tile[][] = [
@@ -34,6 +38,9 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   const [heroFacing, setHeroFacing] = useState<"front" | "left" | "right" | "back">("front");
   const [heroFrame, setHeroFrame] = useState(0);
   const [inventoryOpen, setInventoryOpen] = useState(false);
+  const [generalMenuOpen, setGeneralMenuOpen] = useState(false);
+  const [generalMenuView, setGeneralMenuView] = useState<GeneralMenuView>("menu");
+  const [confirmExit, setConfirmExit] = useState(false);
   const [largeMapOpen, setLargeMapOpen] = useState(false);
   const [visited, setVisited] = useState<Set<string>>(() => new Set([`${START.x}:${START.y}`]));
   const [saveMessage, setSaveMessage] = useState("");
@@ -45,7 +52,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   }, [enemy, battle, hp, mp]);
 
   const move = useCallback((dx: number, dy: number) => {
-    if (battle) return;
+    if (battle || inventoryOpen || generalMenuOpen || largeMapOpen) return;
     setHeroFacing(dx < 0 ? "left" : dx > 0 ? "right" : dy < 0 ? "back" : "front");
     setHeroFrame(value => (value + 1) % 4);
     const nx = position.x + dx;
@@ -63,7 +70,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
     setVisited(current => new Set(current).add(`${nx}:${ny}`));
     setMoves(value => value + 1);
     setMessage(tile === "exit" ? "Hai raggiunto il passaggio. La demo continua a esplorazione libera." : "Esplorazione in corso.");
-  }, [battle, position, enemy, startBattle]);
+  }, [battle, inventoryOpen, generalMenuOpen, largeMapOpen, position, enemy, startBattle]);
 
   const finishTurn = useCallback((next: BattleState, actionText: string) => {
     if (next.enemyHp <= 0) {
@@ -119,7 +126,14 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   }, [battle, potions, finishTurn]);
 
   const handleKey = useCallback((event: KeyboardEvent) => {
-    if (battle) return;
+    if (event.key === "Escape") {
+      if (confirmExit) setConfirmExit(false);
+      else if (generalMenuOpen) setGeneralMenuOpen(false);
+      else if (inventoryOpen) setInventoryOpen(false);
+      else if (largeMapOpen) setLargeMapOpen(false);
+      return;
+    }
+    if (battle || inventoryOpen || generalMenuOpen || largeMapOpen) return;
     const key = event.key.toLowerCase();
     const directions: Record<string, [number, number]> = {
       arrowup: [0,-1], w: [0,-1], arrowdown: [0,1], s: [0,1],
@@ -130,7 +144,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
       event.preventDefault();
       move(delta[0], delta[1]);
     }
-  }, [battle, move]);
+  }, [battle, confirmExit, generalMenuOpen, inventoryOpen, largeMapOpen, move]);
 
   useEffect(() => {
     window.addEventListener("keydown", handleKey);
@@ -177,13 +191,13 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   return (
     <main className="game2d">
       <header className="game2d-top">
-        <button className="game2d-back" onClick={() => setInventoryOpen(true)}>☰ MENU</button>
+        <button className="game2d-back" onClick={() => { setGeneralMenuView("menu"); setConfirmExit(false); setGeneralMenuOpen(true); }}>☰ MENU</button>
         <div className="game2d-brand"><b>GDR</b> · SUPER ALPHA 2D</div>
         <span className="game2d-tag">PROTOTIPO GIOCABILE</span>
       </header>
 
       <section className="game2d-hud">
-        <button className="game2d-identity game2d-profile-button" onClick={() => setInventoryOpen(true)} aria-label="Apri profilo e inventario"><span className="game2d-avatar">{characterName.trim().slice(0,1).toUpperCase()}</span><span><strong>{characterName}</strong><small>PROFILO · INVENTARIO</small></span></button>
+        <button className="game2d-identity game2d-profile-button" onClick={() => { setConfirmExit(false); setInventoryOpen(true); }} aria-label="Apri profilo e inventario"><span className="game2d-avatar">{characterName.trim().slice(0,1).toUpperCase()}</span><span><strong>{characterName}</strong><small>PROFILO · INVENTARIO</small></span></button>
         <div className="game2d-bars">
           <div className="game2d-bar"><span>HP</span><i><b className="hp" style={{width: `${Math.max(0,hp)/86*100}%`}} /></i><em>{hp}/86</em></div>
           <div className="game2d-bar"><span>MP</span><i><b className="mp" style={{width: `${mp/24*100}%`}} /></i><em>{mp}/24</em></div>
@@ -237,7 +251,45 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
           </div>
         </section>
       )}
-      {inventoryOpen && <div className="game-overlay" role="dialog" aria-modal="true" aria-label="Profilo e inventario"><section className="inventory-panel inventory-banner"><header><div><small>MENU PARTITA · PERSONAGGIO</small><h2>{characterName}</h2></div><button onClick={() => setInventoryOpen(false)} aria-label="Chiudi menu">✕</button></header><nav className="save-menu" aria-label="Gestione partita"><button onClick={() => saveGame(false)}>SALVA</button><button onClick={() => loadGame(false)}>CARICA</button><button onClick={() => saveGame(true)}>QUICKSAVE</button><button className="return-title" onClick={onExit}>TORNA AL TITOLO</button></nav>{saveMessage && <p className="save-feedback" role="status">{saveMessage}</p>}<div className="inventory-layout"><section><h3>EQUIPAGGIAMENTO</h3>{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="equipment-slot" key={slot}><span>{slot}</span><b>Vuoto</b></div>)}</section><section><h3>INVENTARIO</h3><div className="inventory-items"><button className="inventory-item"><span>✚</span><b>Pozione curativa</b><small>Quantità: {potions}</small></button><button className="inventory-item empty" disabled><span>＋</span><b>Spazio vuoto</b><small>Nessun oggetto</small></button></div></section></div><footer>Salvataggi locali dimostrativi su questo dispositivo. La sincronizzazione cloud arriverà con il sistema account.</footer></section></div>}
+      {generalMenuOpen && <div className="game-overlay general-menu-overlay" role="dialog" aria-modal="true" aria-label="Menu generale">
+        <section className="general-menu-panel">
+          <header>
+            <div><small>GDR SCI-FI · MENU GENERALE</small><h2>{generalMenuView === "menu" ? "Menu" : generalMenuView === "adventure" ? "Informazioni avventura" : "Versione applicazione"}</h2></div>
+            <button onClick={() => { setConfirmExit(false); setGeneralMenuOpen(false); }} aria-label="Chiudi menu">✕</button>
+          </header>
+          {generalMenuView === "menu" ? (
+            <>
+              <nav className="general-menu-options" aria-label="Opzioni generali">
+                <button className="general-menu-resume" onClick={() => setGeneralMenuOpen(false)}><span>▶</span><span><b>Riprendi partita</b><small>Chiudi il menu e continua a giocare</small></span></button>
+                <button onClick={() => setGeneralMenuView("adventure")}><span>▤</span><span><b>Informazioni avventura</b><small>Dettagli e stato della release</small></span></button>
+                <button onClick={() => setGeneralMenuView("app")}><span>ⓘ</span><span><b>Versione applicazione</b><small>Informazioni tecniche dell'app</small></span></button>
+                <button className="general-menu-exit" onClick={() => setConfirmExit(true)}><span>↩</span><span><b>Torna al titolo</b><small>Esci dalla partita e torna all'archivio</small></span></button>
+              </nav>
+              {confirmExit && <div className="general-menu-confirm" role="alert">
+                <b>Uscire dalla partita?</b>
+                <p>La sessione corrente non salvata andrà persa. Puoi usare Salva o Quicksave dal menu personaggio prima di uscire.</p>
+                <div><button onClick={() => setConfirmExit(false)}>Resta nella partita</button><button className="confirm-exit-button" onClick={onExit}>Esci al titolo</button></div>
+              </div>}
+            </>
+          ) : generalMenuView === "adventure" ? (
+            <div className="general-menu-info">
+              <div className="general-menu-info-row"><span>AVVENTURA</span><b>{ADVENTURE_TITLE}</b></div>
+              <div className="general-menu-info-row"><span>STATO RELEASE</span><b>SUPER ALPHA · DEMO</b></div>
+              <p>Prototipo di esplorazione 2D tile-based con combattimento a turni. Questa build serve a verificare interfaccia e ciclo di gioco; non rappresenta una release narrativa completa.</p>
+              <button className="general-menu-back" onClick={() => { setConfirmExit(false); setGeneralMenuView("menu"); }}>← Torna al menu</button>
+            </div>
+          ) : (
+            <div className="general-menu-info">
+              <div className="general-menu-version">{APP_VERSION}</div>
+              <div className="general-menu-info-row"><span>APPLICAZIONE</span><b>GDR SCI-FI</b></div>
+              <div className="general-menu-info-row"><span>CANALE</span><b>SUPER ALPHA</b></div>
+              <p>Versione applicazione. Le informazioni di release verranno aggiornate con le successive pubblicazioni.</p>
+              <button className="general-menu-back" onClick={() => setGeneralMenuView("menu")}>← Torna al menu</button>
+            </div>
+          )}
+        </section>
+      </div>}
+      {inventoryOpen && <div className="game-overlay" role="dialog" aria-modal="true" aria-label="Profilo e inventario"><section className="inventory-panel inventory-banner"><header><div><small>MENU PARTITA · PERSONAGGIO</small><h2>{characterName}</h2></div><button onClick={() => { setConfirmExit(false); setInventoryOpen(false); }} aria-label="Chiudi menu">✕</button></header><nav className="save-menu" aria-label="Gestione partita"><button onClick={() => saveGame(false)}>SALVA</button><button onClick={() => loadGame(false)}>CARICA</button><button onClick={() => saveGame(true)}>QUICKSAVE</button><button className="return-title" onClick={() => setConfirmExit(true)}>TORNA AL TITOLO</button></nav>{saveMessage && <p className="save-feedback" role="status">{saveMessage}</p>}{confirmExit && <div className="general-menu-confirm inventory-exit-confirm" role="alert"><b>Uscire dalla partita?</b><p>La sessione corrente non salvata andrà persa. Puoi salvare o caricare prima di uscire.</p><div><button onClick={() => setConfirmExit(false)}>Resta nella partita</button><button className="confirm-exit-button" onClick={onExit}>Esci al titolo</button></div></div>}<div className="inventory-layout"><section><h3>EQUIPAGGIAMENTO</h3>{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="equipment-slot" key={slot}><span>{slot}</span><b>Vuoto</b></div>)}</section><section><h3>INVENTARIO</h3><div className="inventory-items"><button className="inventory-item"><span>✚</span><b>Pozione curativa</b><small>Quantità: {potions}</small></button><button className="inventory-item empty" disabled><span>＋</span><b>Spazio vuoto</b><small>Nessun oggetto</small></button></div></section></div><footer>Salvataggi locali dimostrativi su questo dispositivo. La sincronizzazione cloud arriverà con il sistema account.</footer></section></div>}
       {largeMapOpen && <div className="game-overlay" role="dialog" aria-modal="true" aria-label="Mappa esplorata"><section className="large-map-panel"><header><div><small>ESPLORAZIONE</small><h2>Avamposto abbandonato</h2></div><button onClick={() => setLargeMapOpen(false)} aria-label="Chiudi mappa">✕</button></header><div className="large-map-grid" style={{gridTemplateColumns:`repeat(${MAP[0].length}, minmax(0,1fr))`}}>{MAP.flatMap((row,y)=>row.map((tile,x)=><i key={`${x}-${y}`} className={`${visited.has(`${x}:${y}`)?`mini-${tile}`:"mini-unknown"} ${position.x===x&&position.y===y?"mini-player":""}`} />))}</div><p>Le zone non ancora esplorate restano nascoste.</p></section></div>}
       <footer className="game2d-footer"><span>2D TILEMAP · TURNO A TURNI</span><span>DEMO LOCALE · PROGRESSI NON PERSISTENTI</span></footer>
     </main>
