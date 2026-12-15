@@ -160,3 +160,27 @@
 .save-menu button.return-title{border-color:#9c6657;background:#39251f;color:#f1d4c8}
 .save-feedback{margin:8px 0 0;color:#e5d49a;font-size:11px}
 @media(max-width:520px){.save-menu button{flex:1 1 calc(50% - 8px);font-size:9px}.inventory-banner{padding:14px}}
+
+
+/* Menu generale separato dal menu partita/personaggio. */
+.general-menu-panel{width:min(520px,100%);max-height:min(86dvh,680px);overflow:auto;padding:clamp(16px,3vw,26px);border:1px solid #87936d;border-radius:14px;background:linear-gradient(145deg,#263a2d,#101b16);color:#edf4e9;box-shadow:0 25px 80px #000b}
+.general-menu-panel>header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:1px solid #647454}
+.general-menu-panel header small{color:#d5c17e;font:9px ui-monospace,monospace;letter-spacing:1.5px}
+.general-menu-panel header h2{margin:5px 0 0;font-size:clamp(20px,4vw,27px)}
+.general-menu-panel header button{width:38px;height:38px;border:1px solid #758467;border-radius:8px;background:#18271e;color:#f5ebc8;font-size:18px}
+.general-menu-options{display:grid;gap:9px;padding-top:16px}
+.general-menu-options>button{display:flex;align-items:center;gap:13px;width:100%;min-height:64px;padding:12px;border:1px solid #52634d;border-radius:9px;background:#17271e;color:#e9efdf;text-align:left}
+.general-menu-options>button>span:first-child{display:grid;place-items:center;flex:0 0 38px;height:38px;border:1px solid #74835f;border-radius:8px;color:#e6d39a;font-size:20px}
+.general-menu-options>button>span:last-child{display:grid;gap:4px}
+.general-menu-options b{font-size:13px}
+.general-menu-options small{color:#aab69e;font-size:10px;line-height:1.4}
+.general-menu-options>button:hover{border-color:#d1bd7c;background:#24392a}
+.general-menu-options>button.general-menu-exit{border-color:#93685a;background:#38251f}
+.general-menu-info{display:grid;gap:13px;padding-top:17px}
+.general-menu-info-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 12px;border:1px solid #52634d;border-radius:8px;background:#17271e}
+.general-menu-info-row span{color:#aab69e;font:9px ui-monospace,monospace;letter-spacing:1px}
+.general-menu-info-row b{color:#f0e5bd;font-size:11px;text-align:right}
+.general-menu-info p{margin:0;color:#b8c3ad;font-size:11px;line-height:1.65}
+.general-menu-version{padding:18px;border:1px solid #788765;border-radius:10px;background:linear-gradient(120deg,#1d3025,#111e19);color:#e6d39a;text-align:center;font:700 32px ui-monospace,monospace;letter-spacing:2px}
+.general-menu-back{justify-self:start;min-height:40px;padding:9px 13px;border:1px solid #788765;border-radius:7px;background:#1a2a20;color:#e9e4c9;font-size:11px}
+@media(max-width:520px){.general-menu-panel{padding:15px}.general-menu-info-row{align-items:flex-start;flex-direction:column;gap:6px}.general-menu-info-row b{text-align:left}}
