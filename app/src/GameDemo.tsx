@@ -32,6 +32,9 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   const [moves, setMoves] = useState(0);
   const [heroFacing, setHeroFacing] = useState<"front" | "left" | "right" | "back">("front");
   const [heroFrame, setHeroFrame] = useState(0);
+  const [inventoryOpen, setInventoryOpen] = useState(false);
+  const [largeMapOpen, setLargeMapOpen] = useState(false);
+  const [visited, setVisited] = useState<Set<string>>(() => new Set([`${START.x}:${START.y}`]));
 
   const startBattle = useCallback(() => {
     if (!enemy || battle) return;
@@ -55,6 +58,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
       return;
     }
     setPosition({ x: nx, y: ny });
+    setVisited(current => new Set(current).add(`${nx}:${ny}`));
     setMoves(value => value + 1);
     setMessage(tile === "exit" ? "Hai raggiunto il passaggio. La demo continua a esplorazione libera." : "Esplorazione in corso.");
   }, [battle, position, enemy, startBattle]);
@@ -146,7 +150,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
       </header>
 
       <section className="game2d-hud">
-        <div className="game2d-identity"><span className="game2d-avatar">{characterName.trim().slice(0,1).toUpperCase()}</span><div><strong>{characterName}</strong><small>AVVENTURIERO · LIV 01</small></div></div>
+        <button className="game2d-identity game2d-profile-button" onClick={() => setInventoryOpen(true)} aria-label="Apri profilo e inventario"><span className="game2d-avatar">{characterName.trim().slice(0,1).toUpperCase()}</span><span><strong>{characterName}</strong><small>PROFILO · INVENTARIO</small></span></button>
         <div className="game2d-bars">
           <div className="game2d-bar"><span>HP</span><i><b className="hp" style={{width: `${Math.max(0,hp)/86*100}%`}} /></i><em>{hp}/86</em></div>
           <div className="game2d-bar"><span>MP</span><i><b className="mp" style={{width: `${mp/24*100}%`}} /></i><em>{mp}/24</em></div>
@@ -156,8 +160,9 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
 
       {!battle ? (
         <section className="game2d-explore">
-          <div className="game2d-map-heading"><span>AVAMPOSTO ABBANDONATO</span><small>POSIZIONE {position.x + 1}:{position.y + 1} · PASSI {moves}</small></div>
+          <div className="game2d-map-heading"><span>AVAMPOSTO ABBANDONATO</span><small>POSIZIONE {position.x + 1}:{position.y + 1} · PASSI {moves}</small><button className="minimap-toggle" onClick={() => setLargeMapOpen(true)} aria-label="Apri mappa grande">MAPPA</button></div>
           <div className="game2d-map-wrap">
+            <button className="game2d-minimap" onClick={() => setLargeMapOpen(true)} aria-label="Apri minimappa"> <strong>MAPPA</strong><span className="minimap-grid">{MAP.flatMap((row,y)=>row.map((tile,x)=><i key={`${x}-${y}`} className={`${visited.has(`${x}:${y}`) ? `mini-${tile}` : "mini-unknown"} ${position.x===x&&position.y===y?"mini-player":""}`} />))}</span></button>
             <div className="game2d-map" style={{gridTemplateColumns: `repeat(${MAP[0].length}, minmax(0, 1fr))`}}>
               {mapRows.flat().map(cell => <div key={`${cell.x}-${cell.y}`} className={`tile tile-${cell.tile}`}>
                 {cell.isPlayer && <span className={`sprite-player facing-${heroFacing}`} aria-label={`Protagonista ${characterName}`}><i className="hero-atlas-frame" style={{ backgroundPosition: `${heroFrame * 100 / 3}% ${(heroFacing === "front" ? 0 : heroFacing === "left" ? 1 : heroFacing === "right" ? 2 : 3) * 100 / 3}%` } as React.CSSProperties} /></span>}
@@ -199,6 +204,8 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
           </div>
         </section>
       )}
+      {inventoryOpen && <div className="game-overlay" role="dialog" aria-modal="true" aria-label="Profilo e inventario"><section className="inventory-panel"><header><div><small>PROFILO PERSONAGGIO</small><h2>{characterName}</h2></div><button onClick={() => setInventoryOpen(false)} aria-label="Chiudi inventario">✕</button></header><div className="inventory-layout"><section><h3>EQUIPAGGIAMENTO</h3>{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="equipment-slot" key={slot}><span>{slot}</span><b>Vuoto</b></div>)}</section><section><h3>INVENTARIO</h3><div className="inventory-items"><button className="inventory-item"><span>✚</span><b>Pozione curativa</b><small>Quantità: {potions}</small></button><button className="inventory-item empty" disabled><span>＋</span><b>Spazio vuoto</b><small>Nessun oggetto</small></button></div></section></div><footer>Gli oggetti sono dimostrativi. La gestione completa sarà collegata al motore.</footer></section></div>}
+      {largeMapOpen && <div className="game-overlay" role="dialog" aria-modal="true" aria-label="Mappa esplorata"><section className="large-map-panel"><header><div><small>ESPLORAZIONE</small><h2>Avamposto abbandonato</h2></div><button onClick={() => setLargeMapOpen(false)} aria-label="Chiudi mappa">✕</button></header><div className="large-map-grid" style={{gridTemplateColumns:`repeat(${MAP[0].length}, minmax(0,1fr))`}}>{MAP.flatMap((row,y)=>row.map((tile,x)=><i key={`${x}-${y}`} className={`${visited.has(`${x}:${y}`)?`mini-${tile}`:"mini-unknown"} ${position.x===x&&position.y===y?"mini-player":""}`} />))}</div><p>Le zone non ancora esplorate restano nascoste.</p></section></div>}
       <footer className="game2d-footer"><span>2D TILEMAP · TURNO A TURNI</span><span>DEMO LOCALE · PROGRESSI NON PERSISTENTI</span></footer>
     </main>
   );
