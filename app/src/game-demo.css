@@ -22,7 +22,6 @@
 .tile-decoration{position:relative;z-index:2;color:#d9d4a0;font-size:clamp(10px,2.4vw,25px);line-height:1;text-shadow:0 2px 4px #000b;filter:drop-shadow(0 0 5px #f4df9a55)}
 .sprite-player,.sprite-enemy{position:relative;z-index:3;display:grid;place-items:center;width:74%;height:82%;border-radius:36% 36% 22% 22%;font-weight:900;font-size:clamp(10px,2.4vw,24px);text-shadow:0 2px 4px #000;box-shadow:0 4px 5px #0009;animation:sprite-breathe 2.8s ease-in-out infinite}
 .sprite-player{border:2px solid #f0d99c;background:linear-gradient(#e9c987 0 23%,#657da2 24% 76%,#46523d 77%);color:#fff3d2;box-shadow:inset 0 0 0 2px #344c43,0 4px 5px #0009,0 0 14px #e8d39b33}
-.sprite-player:before{content:"";position:absolute;top:-10%;width:48%;height:30%;border-radius:50% 50% 30% 30%;background:#d9b77d;border:1px solid #f2d9a1}
 .sprite-player i,.sprite-enemy i{font-style:normal;position:relative;z-index:2}
 .sprite-enemy{border:2px solid #d88d73;background:radial-gradient(circle at 50% 30%,#e0a27c,#813f39 68%,#422d2b);color:#ffe0c5;box-shadow:inset 0 0 0 2px #542e2b,0 4px 5px #0009,0 0 16px #db755455}
 .sprite-enemy:before,.sprite-enemy:after{content:"";position:absolute;top:31%;width:17%;height:9%;border-radius:50%;background:#ffe9b2;box-shadow:0 0 7px #fff0a8}.sprite-enemy:before{left:23%}.sprite-enemy:after{right:23%}
@@ -44,7 +43,7 @@
 .battle-monster b,.battle-monster span{position:absolute;bottom:-4%;width:24%;height:27%;border-radius:30%;background:#653b39;border:2px solid #d78a70}.battle-monster b{left:12%;transform:rotate(15deg)}.battle-monster span{right:12%;transform:rotate(-15deg)}
 @keyframes monster-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
 .battle-enemy strong,.battle-hero strong{font-size:clamp(10px,1.7vw,15px)}.battle-hp{display:grid;gap:4px;width:100%;min-width:90px}.battle-hp i{height:7px;background:#25342a}.battle-hp i b{background:linear-gradient(90deg,#b84643,#f18b6e)}.battle-hp small,.battle-hero small{font:9px ui-monospace,monospace;color:#fff8df}
-.battle-hero-sprite{position:relative;width:clamp(62px,11vw,100px);height:auto;aspect-ratio:1;border-radius:15px;font-size:clamp(25px,5vw,48px);box-shadow:0 10px 20px #17231888}.battle-hero-sprite:before{content:"";position:absolute;top:8%;width:44%;height:30%;border-radius:50% 50% 25% 25%;background:#d9b77d;border:2px solid #f1d8a1}.battle-hero-sprite i{position:relative;z-index:1;font-style:normal}
+.battle-hero-sprite{position:relative;width:clamp(62px,11vw,100px);height:auto;aspect-ratio:1;border-radius:15px;font-size:clamp(25px,5vw,48px);box-shadow:0 10px 20px #17231888}.battle-hero-sprite i{position:relative;z-index:1;font-style:normal}
 .battle-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.8fr);gap:12px;flex:0 0 auto}
 .battle-log{min-height:96px;max-height:112px;overflow:hidden;padding:10px 12px;border:1px solid #657653;border-radius:9px;background:linear-gradient(145deg,#1d3025,#111e19);color:#e4ebd8;font-size:10px;line-height:1.5;box-shadow:inset 0 0 20px #0004}.battle-log p{margin:0 0 4px}.battle-log p:last-child{color:#f0d99c}
 .battle-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
