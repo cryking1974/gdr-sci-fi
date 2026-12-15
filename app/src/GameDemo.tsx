@@ -18,7 +18,7 @@ const MAP: Tile[][] = [
 ];
 const START = { x: 2, y: 2 };
 const ENEMY_START: Enemy = { x: 10, y: 5, name: "Predone delle rovine", hp: 34, maxHp: 34 };
-const WALKABLE = new Set<Tile>(["floor", "grass", "exit"]);
+const WALKABLE = new Set<Tile>(["floor", "grass", "exit"]);\nconst DECORATIONS: Record<string, string> = { "4:2": "▧", "7:3": "♜", "2:5": "✧", "8:6": "♨", "10:2": "✦", "5:5": "▥" };
 
 export default function GameDemo({ characterName, onExit }: { characterName: string; onExit: () => void }) {
   const [position, setPosition] = useState(START);
@@ -129,7 +129,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   const mapRows = useMemo(() => MAP.map((row, y) => row.map((tile, x) => {
     const isPlayer = position.x === x && position.y === y;
     const isEnemy = !!enemy && enemy.x === x && enemy.y === y;
-    return { tile, x, y, isPlayer, isEnemy };
+    return { tile, x, y, isPlayer, isEnemy, decoration: DECORATIONS[`${x}:${y}`] ?? "" };
   })), [position, enemy]);
 
   return (
@@ -176,18 +176,18 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
           <div className="battle-heading"><span>INCONTRO · COMBATTIMENTO A TURNI</span><small>{battle.ended ? "SCONTRO CONCLUSO" : "TURNO DEL GIOCATORE"}</small></div>
           <div className="battle-arena">
             <div className="battle-enemy">
-              <div className="battle-monster">♟</div><strong>{enemy?.name ?? "Nemico"}</strong>
+              <div className="battle-monster"><i>☠</i><b /><span /></div><strong>{enemy?.name ?? "Nemico"}</strong>
               <div className="battle-hp"><i><b style={{width: `${battle.enemyHp/34*100}%`}} /></i><small>{battle.enemyHp} / 34 HP</small></div>
             </div>
-            <div className="battle-hero"><span className="battle-hero-sprite">{characterName.trim().slice(0,1).toUpperCase()}</span><strong>{characterName}</strong><small>HP {battle.playerHp} · MP {battle.playerMp}</small></div>
+            <div className="battle-hero"><span className="battle-hero-sprite"><i>{characterName.trim().slice(0,1).toUpperCase()}</i></span><strong>{characterName}</strong><small>HP {battle.playerHp} · MP {battle.playerMp}</small></div>
           </div>
           <div className="battle-bottom">
             <div className="battle-log" aria-live="polite">{battle.log.slice(-4).map((line, index) => <p key={index}>{line}</p>)}</div>
             <div className="battle-actions">
               {battle.ended ? <button className="battle-action primary" onClick={() => {setBattle(null);setMessage(battle.playerHp > 0 ? "Lo scontro è terminato. Prosegui l'esplorazione." : "Sconfitta. Puoi tornare al dossier.");}}>Torna alla mappa</button> : <>
                 <button className="battle-action primary" onClick={() => act("attack")}>⚔ Attacca</button>
-                <button className="battle-action" onClick={() => act("skill")}>✦ Abilità · 6 MP</button>
-                <button className="battle-action" onClick={() => act("item")}>✚ Pozione · {potions}</button>
+                <button className="battle-action" onClick={() => act("skill")} disabled={battle.playerMp < 6}>✦ Impulso · 6 MP</button>
+                <button className="battle-action" onClick={() => act("item")} disabled={potions <= 0 || battle.playerHp >= 86}>✚ Pozione · {potions}</button>
                 <button className="battle-action" onClick={() => act("defend")}>▣ Difendi</button>
               </>}
             </div>
