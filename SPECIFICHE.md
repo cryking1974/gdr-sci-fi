@@ -230,7 +230,7 @@ La pagina comprende:
 
 La pagina usa gli asset SVG presenti in `assets/brand/` e include layout responsive per desktop e smartphone. Le funzioni di login, registrazione, acquisto, libreria e gioco non sono ancora implementate e sono indicate come non disponibili.
 
-La homepage è presente nel repository, ma la pubblicazione tramite GitHub Pages o un altro hosting deve ancora essere configurata e verificata. La pagina non va quindi considerata già online.
+La homepage statica è pubblicata tramite GitHub Pages all'indirizzo https://cryking1974.github.io/gdr-sci-fi/. La pubblicazione è stata verificata dal workflow GitHub Actions sul commit `e9582f10b374874581bb3f8961a7760352037382`. Login, registrazione, acquisti, libreria personale e funzioni account non sono ancora implementati.
 
 ### 8.11 Prime varianti operative del marchio
 
@@ -334,7 +334,7 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
 | Portale pubblico e sezioni informative | Definiti a livello funzionale |\n| Accesso dalla homepage e aree riservate | Definiti a livello funzionale |\n| Dettaglio grafico della schermata catalogo | Da progettare |
-| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato; dettagli da progettare |\n| Primo concept visivo del logo | Generato come riferimento creativo |\n| Varianti operative del marchio | Tre SVG caricati in assets/brand; revisione e integrazione da completare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione homepage | Prima versione realizzata; non ancora pubblicata |\n| Implementazione delle funzioni account, acquisti e gioco | Non iniziata |
+| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato; dettagli da progettare |\n| Primo concept visivo del logo | Generato come riferimento creativo |\n| Varianti operative del marchio | Tre SVG caricati in assets/brand; revisione e integrazione da completare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione homepage | Prima versione statica realizzata e pubblicata su GitHub Pages |\n| Implementazione delle funzioni account, acquisti e gioco | Non iniziata |
 
 ## 12. Ruoli e responsabilità nel progetto
 
@@ -391,35 +391,42 @@ Questa sezione registra la direzione tecnica raccomandata e le alternative consi
 
 
 
-## 23. Direzione del gameplay — esplorazione in prima persona
+## 23. Direzione del gameplay — esplorazione 2D dall'alto a caselle
+
+Questa decisione sostituisce la precedente direzione di esplorazione in prima persona. I riferimenti a *The Quest*, *Eye of the Beholder* e *Dungeon Master* restano riferimenti storici, non definiscono la visuale attuale.
 
 ### Decisioni confermate
 
-- Il GDR adotta una visuale di esplorazione in **prima persona**, con ambienti 2D che simulano la profondità.
-- Il movimento usa una **griglia rigida**: il personaggio occupa una casella e si sposta per passi discreti.
-- Le rotazioni avvengono a scatti di 90 gradi.
-- Il combattimento è una modalità distinta, tattica e a turni.
+- L'esplorazione usa una visuale **2D dall'alto (top-down)**.
+- Il mondo è composto da mappe tile-based; il personaggio occupa una casella e si muove per passi discreti.
+- Il movimento è ortogonale, una casella alla volta; non è previsto lo spostamento libero o diagonale.
+- Il giocatore può esplorare ambienti interni, dungeon e aree all'aperto. Ogni avventura definisce un punto iniziale preciso sulla propria mappa.
+- Il combattimento è una modalità distinta, presentata in una schermata dedicata e gestita a turni.
+- L'interfaccia deve adattarsi a smartphone, tablet e desktop. Nell'area di gioco tutti gli elementi essenziali devono restare contenuti nello schermo, evitando lo scroll generale della schermata durante il gioco.
+- L'area di gioco è l'elemento visivo dominante. L'HUD comprende avatar, indicatori HP/MP, minimappa e comandi di movimento e azione; la disposizione si adatta alla dimensione del dispositivo.
+- La minimappa è sempre disponibile durante l'esplorazione e mostra soltanto le aree conosciute. La scoperta procede con il movimento, una casella alla volta.
+- Selezionando la minimappa si apre una mappa più ampia delle zone già esplorate.
+- Il personaggio conserva il proprio orientamento sulla mappa; l'interfaccia deve renderlo riconoscibile.
+- L'esplorazione può includere porte, oggetti, PNG, nemici, terminali, punti d'interesse, missioni, sotto-missioni, enigmi, trappole, risorse e percorsi alternativi. Non ogni area deve contenere un combattimento.
 
-### Proposta di funzionamento dell'esplorazione — da approvare
+### Regole di movimento e interazione
 
-- Comandi di movimento: avanti di una casella, indietro di una casella, ruota a sinistra di 90 gradi, ruota a destra di 90 gradi.
-- Niente movimento diagonale o spostamento libero.
-- Pareti, ostacoli e porte chiuse impediscono l'avanzamento finché non vengono superati o aperti.
-- La visuale mostra il corridoio o la stanza dalla posizione e dall'orientamento correnti.
-- Porte, oggetti, personaggi, terminali e punti d'interesse sono elementi interattivi distinti dal movimento.
-- La mappa è composta da caselle e collegamenti; il sistema deve poter registrare posizione, orientamento, aree visitate e passaggi scoperti.
-- L'esplorazione può contenere incontri, enigmi, trappole, dialoghi, risorse e percorsi alternativi. Non ogni stanza deve contenere un combattimento.
+- I comandi di movimento spostano il personaggio di una casella nelle direzioni consentite dalla mappa.
+- Pareti, ostacoli e porte non superate impediscono il passaggio.
+- Porte e punti d'interesse sono elementi interattivi distinti dal semplice movimento.
+- Alcune porte richiedono oggetti specifici; altre possono ammettere soluzioni alternative più rischiose, secondo le regole già approvate per *Ombre sul Castello*.
+- Dialoghi ordinari a scelta multipla, esami, ricerche e interazioni seguono le regole temporali delle sezioni successive.
 
-### Aspetti ancora da decidere
+### Aspetti ancora da definire
 
-- Se il movimento fa avanzare il tempo di gioco e può attivare pattuglie, eventi o pericoli.
-- Se la mappa è sempre disponibile, opzionale o limitata alle aree già esplorate.
-- Se le interazioni avvengono selezionando elementi visibili oppure tramite un elenco di comandi contestuali.
-- Come vengono rappresentati porte, scale, ascensori, passaggi segreti e cambi di piano.
-- Se e come il giocatore può esaminare la visuale senza muoversi.
-- Come l'esplorazione si interrompe e passa al combattimento.
+- Dimensioni standard dei tile e risoluzione logica delle mappe.
+- Set definitivo di comandi touch, tastiera e controller.
+- Simboli e livello di dettaglio della minimappa e della mappa estesa.
+- Rappresentazione di piani sovrapposti, scale, ascensori e collegamenti verticali.
+- Regole specifiche di interazione per ciascuna categoria di elemento.
+- Dettagli di transizione tra esplorazione e schermata di combattimento.
 
-Questa sezione registra la direzione approvata e separa le proposte ancora da confermare. Non descrive funzionalità già implementate.
+Questa sezione definisce la direzione di gameplay approvata. La demo corrente è una SUPER ALPHA e non implica che tutti i sistemi elencati siano già implementati.
 
 
 ## 24. Tempo reattivo durante l'esplorazione — decisione confermata
@@ -580,7 +587,7 @@ Il progetto adotta un **unico motore GDR condiviso**, utilizzabile in scenari e 
 - Il motore mantiene un nucleo comune di regole e sistemi.
 - Gli scenari utilizzano il motore comune e possono aggiungere, configurare o sostituire contenuti e componenti specifici dell'ambientazione, entro i limiti definiti dall'architettura.
 - Non si realizzano giochi indipendenti con motori separati per ogni genere.
-- La direzione di gameplay condivisa è quella del dungeon crawler in prima persona su griglia, con riferimenti a Eye of the Beholder e Dungeon Master; le modalità e le regole già approvate restano documentate nelle rispettive sezioni.
+- La direzione di gameplay condivisa è l'esplorazione 2D dall'alto, tile-based, con combattimento tattico a turni in schermata dedicata. Le vecchie ipotesi di esplorazione in prima persona sono superate; le regole correnti sono documentate nella sezione 23.
 
 ### Scenari previsti
 
