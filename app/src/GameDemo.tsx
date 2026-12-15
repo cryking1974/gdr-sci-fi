@@ -18,7 +18,8 @@ const MAP: Tile[][] = [
 ];
 const START = { x: 2, y: 2 };
 const ENEMY_START: Enemy = { x: 10, y: 5, name: "Predone delle rovine", hp: 34, maxHp: 34 };
-const WALKABLE = new Set<Tile>(["floor", "grass", "exit"]);\nconst DECORATIONS: Record<string, string> = { "4:2": "▧", "7:3": "♜", "2:5": "✧", "8:6": "♨", "10:2": "✦", "5:5": "▥" };
+const WALKABLE = new Set<Tile>(["floor", "grass", "exit"]);
+const DECORATIONS: Record<string, string> = { "4:2": "▧", "7:3": "♜", "2:5": "✧", "8:6": "♨", "10:2": "✦", "5:5": "▥" };
 
 export default function GameDemo({ characterName, onExit }: { characterName: string; onExit: () => void }) {
   const [position, setPosition] = useState(START);
