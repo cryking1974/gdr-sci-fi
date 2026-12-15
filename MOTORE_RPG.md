@@ -2,7 +2,7 @@
 
 > Documento vivo dedicato ai sistemi RPG centrali della piattaforma.
 >
-> **Stato: progettazione.** Questo documento registra i requisiti già espressi e distingue ciò che è ancora da decidere. Non descrive funzionalità già implementate e non autorizza ad avviare una partita.
+> **Documento di riferimento.** Questo file raccoglie requisiti, decisioni di design e incrementi implementati. Ogni sezione distingue le regole confermate dalle proposte e dalle funzionalità effettivamente presenti nel codice. La presenza di una regola nel documento non implica che sia già implementata.
 
 ## 1. Scopo
 
@@ -438,7 +438,7 @@ Catalogo universale definitivo, progressione, eventuali differenze tra competenz
 
 
 
-## 18. Suggerimenti delle competenze in base agli attributi — regola canonica
+## 18. Regola superata — suggerimenti delle competenze in base agli attributi
 
 **Regola superata dalle decisioni successive:** i suggerimenti non dipendono più dagli attributi. La proposta iniziale è un gruppo editoriale fisso tratto dal catalogo e viene mostrata prima del catalogo completo. Gli attributi non assegnano, ordinano o modificano le competenze.
 
