@@ -448,28 +448,27 @@ Catalogo universale definitivo, progressione, eventuali differenze tra competenz
 
 ### Sequenza confermata dal Game Designer
 
-La gestione dei personaggi e la creazione seguono questo ordine, senza schermate introduttive intermedie:
+La gestione dei personaggi e la creazione seguono questo ordine:
 
-1. **Archivio personaggi:** elenco dei personaggi locali, comando ADD PERSONAGGIO, accesso/visualizzazione della scheda, eliminazione e importazione. L'importazione e l'archivio cloud collegati al login saranno ampliati in futuro.
-2. **Attribuzione caratteristiche:** tutti e sei gli attributi partono dal valore minimo 6. Il giocatore distribuisce i punti disponibili. Il comando OK per confermare le caratteristiche compare soltanto quando il budget è stato distribuito interamente. Non è possibile passare alle competenze prima della conferma.
-3. **Scelta competenze:** dopo la conferma degli attributi, vengono mostrate le competenze suggerite in base agli attributi migliori e il catalogo completo. Alla creazione il giocatore deve scegliere esattamente una competenza.
-4. **Scheda personaggio:** dopo la conferma delle competenze viene creato e salvato il personaggio; la scheda dossier diventa la schermata di consultazione e gestione.
-5. **Scelta scenario:** dalla scheda il giocatore passa al catalogo delle avventure. Il primo capitolo è previsto gratuito; gli altri capitoli sono previsti acquistabili singolarmente. La selezione, i pacchetti narrativi e gli acquisti non sono ancora implementati.
+1. **Archivio personaggi:** elenco dei personaggi locali, comando ADD PERSONAGGIO, accesso alla scheda, eliminazione e importazione.
+2. **Attribuzione caratteristiche:** i sei attributi partono dal valore minimo 6. Il giocatore distribuisce i punti disponibili; la conferma è disponibile soltanto quando il budget è stato distribuito interamente.
+3. **Scelta competenza:** dopo la conferma degli attributi, il giocatore sceglie esattamente una competenza iniziale. La proposta iniziale è fissa e indipendente dagli attributi; il catalogo completo è esplorabile tramite filtro per area.
+4. **Scheda personaggio:** dopo la conferma della competenza viene creato e salvato il personaggio; la scheda dossier diventa la schermata di consultazione e gestione.
+5. **Scelta scenario:** dalla scheda il giocatore passa al catalogo delle avventure. Il primo capitolo è previsto gratuito; gli altri capitoli sono acquistabili singolarmente secondo il modello commerciale definito.
 
 ### Regole di navigazione
 
 - La scheda non viene mostrata come schermata introduttiva prima della creazione: viene visualizzata dopo il completamento dei passaggi.
-- Dalla selezione delle competenze è possibile tornare alle caratteristiche senza perdere i valori distribuiti.
-- La selezione delle competenze non è automatica: i suggerimenti assistono il giocatore, che mantiene la scelta.
-- Alla creazione si sceglie esattamente una competenza. Le competenze successive si sviluppano tramite progressione e passaggi di livello; non si offre acquisizione illimitata dalla scheda.
-- La competenza scelta alla creazione è una competenza iniziale, non nativa. La distinzione nativa/acquisita precedentemente ipotizzata è da rivedere e non va applicata automaticamente.
-- Il personaggio viene aggiunto all'archivio solo al completamento della selezione delle competenze.
-- Se il giocatore chiude la creazione prima della conferma finale, il personaggio non viene aggiunto all'archivio.
+- Dalla selezione della competenza è possibile tornare alle caratteristiche senza perdere i valori distribuiti.
+- La selezione della competenza non è automatica: il giocatore mantiene la scelta.
+- Alla creazione si sceglie esattamente una competenza. Le competenze successive si sviluppano tramite progressione, secondo regole ancora da definire.
+- La competenza scelta alla creazione è **iniziale, non nativa**. La provenienza non attribuisce bonus speciali.
+- Il personaggio viene aggiunto all'archivio solo al completamento della selezione.
+- Se il giocatore interrompe la creazione prima della conferma finale, il personaggio non viene aggiunto all'archivio.
 
 ### Stato dell'interfaccia
 
-Il prototipo implementa archivio, distribuzione attributi, scelta obbligatoria di 1-2 competenze e scheda dossier. La scheda include un'anteprima strutturata di identità, attributi, competenze, equipaggiamento, progressione, relazioni e diario. Le sezioni non ancora supportate sono segnaposto espliciti. Il pannello scenari è una cornice visiva: catalogo, caricamento capitoli, licenze e acquisti restano da implementare. L'archivio locale supporta selezione/visualizzazione scheda, eliminazione, importazione ed esportazione JSON. Login e sincronizzazione cloud restano futuri.
-
+Queste regole descrivono il flusso approvato. Le schermate e le funzioni non ancora presenti nel prototipo devono restare indicate come non implementate; non dedurre la disponibilità di catalogo avventure, acquisti, login o sincronizzazione cloud dalla sola presenza di elementi grafici.
 
 ## 20. Navigazione tra archivio e scheda — decisione e implementazione
 
@@ -483,30 +482,25 @@ Il prototipo implementa archivio, distribuzione attributi, scelta obbligatoria d
 
 ## 21. Valenza attuale delle competenze nel prototipo
 
-Le competenze selezionate alla creazione hanno attualmente valore **descrittivo e di identità del personaggio**, non producono ancora effetti meccanici.
+Le competenze selezionate alla creazione hanno valore descrittivo e di identità del personaggio nel prototipo. Il loro ruolo meccanico è definito a livello di regola, ma non tutte le azioni e le formule sono ancora implementate.
 
-Il prototipo registra:
-- identificativo stabile della competenza nel catalogo;
-- nome e descrizione;
-- attributo guida associato;
-- selezione iniziale del giocatore.
+Il modello della competenza prevede:
+- identificativo stabile nel catalogo;
+- nome e descrizione localizzabili;
+- provenienza iniziale o acquisita;
+- livello numerico, quando la progressione sarà implementata;
+- eventuali specializzazioni definite dall'ambientazione.
 
-Non sono ancora implementati:
-- livello numerico della competenza;
-- eventuali differenze meccaniche tra competenza iniziale e acquisita;
-- bonus alle prove o ai danni;
-- requisiti minimi per azioni;
-- avanzamento, addestramento e specializzazioni;
-- collegamento operativo a combattimento, esplorazione, dialoghi o uso dei dispositivi.
+Le competenze **non possiedono un attributo guida** e non sono collegate strutturalmente ai sei attributi. Eventuali campi legacy come `governingAttribute` possono essere conservati temporaneamente per compatibilità, ma devono essere ignorati dalle nuove regole.
 
-Le competenze non sono collegate agli attributi. Non hanno un attributo guida e non ricevono bonus automatici. Non devono essere presentate come se già modificassero le probabilità di successo.
+### Ruolo nelle prove
 
-### Direzione di progettazione
+- La singola azione dichiara quale attributo è pertinente alla prova.
+- Una competenza può essere un requisito per accedere o tentare l'azione, eventualmente con un livello minimo.
+- Quando pertinente, il livello della competenza contribuisce con un bonus numerico alla prova.
+- La struttura concettuale approvata è: d20 + modificatore dell'attributo dichiarato dall'azione + bonus della competenza pertinente, contro una difficoltà.
 
-La competenza dovrà diventare una capacità effettivamente utilizzata dalle azioni di gioco: ogni azione pertinente potrà dichiarare se richiede una competenza, quale livello minimo serve e come la competenza interagisce con azione, equipaggiamento e difficoltà. I valori e le formule sono ancora da progettare e approvare.
-
-Le competenze iniziali rappresentano il nucleo distintivo del personaggio. Le ulteriori competenze saranno ottenute attraverso la progressione, secondo regole ancora da definire.
-
+La formula esatta del bonus competenza, la progressione, i livelli e i requisiti delle singole azioni restano da definire. Le competenze non devono essere presentate come già operative in ogni sistema di gioco.
 
 ## 22. Revisione competenze iniziali — decisioni più recenti
 
