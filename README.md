@@ -2,12 +2,12 @@
 
 Progetto in sviluppo per la creazione di un ecosistema di GDR grafica-testuali basato su un motore condiviso e su avventure ambientate in mondi ed epoche differenti.
 
-L'obiettivo è un'esperienza dungeon crawler in prima persona, con visuale prospettica e movimento su griglia. Il riferimento di gameplay principale è *The Quest* di Redshift; *Eye of the Beholder* e *Dungeon Master* sono riferimenti storici e d'ispirazione.
+L'obiettivo è un GDR grafico-testuale con esplorazione **2D dall'alto**, movimento a caselle e combattimenti tattici a turni in una schermata dedicata. La direzione dell'esplorazione si ispira ai GDR tile-based come *Ultima*; il combattimento prende come riferimenti il modello a turni di *Final Fantasy* e *Pokémon*. *The Quest*, *Eye of the Beholder* e *Dungeon Master* restano riferimenti storici del percorso progettuale, non descrivono più la visuale scelta.
 
 ## Visione del progetto
 
 - Un motore comune per avventure fantasy, sci-fi, horror, urban, western e altre ambientazioni.
-- Un personaggio persistente che può affrontare avventure indipendenti e ambientate in epoche diverse.
+- Un personaggio persistente che viaggia tra avventure ambientate in mondi ed epoche differenti, conservando livello, attributi, competenze ed esperienza secondo le regole comuni.
 - Esplorazione, combattimenti, trappole, enigmi, missioni e interazioni.
 - Un hub persistente per preparare i viaggi e gestire il personaggio e gli oggetti trasferibili.
 - Architettura predisposta a un party, senza richiedere un sistema completo di compagni nella prima versione.
@@ -27,7 +27,7 @@ Il lavoro è concentrato sul motore condiviso e sul suo modello dati. Il CORE 0.
 - validazione, serializzazione e deserializzazione del Game State;
 - operazioni immutabili per avviare, recuperare, aggiornare e chiudere una Run.
 
-Il motore non implementa ancora la simulazione completa delle avventure, le regole definitive di progressione, il trasferimento effettivo degli oggetti, l'autenticazione o la persistenza cloud. L'interfaccia esistente è un prototipo e non rappresenta ancora il prodotto completo.
+Il motore non implementa ancora la simulazione completa delle avventure, le regole definitive di progressione, il trasferimento effettivo degli oggetti, l'autenticazione o la persistenza cloud. L'interfaccia esistente è una **SUPER ALPHA**: prototipo giocabile di esplorazione 2D dall'alto a tile e combattimento a turni. Non rappresenta ancora il prodotto completo.
 
 ## Struttura principale
 
