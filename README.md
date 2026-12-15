@@ -36,6 +36,7 @@ Il motore non implementa ancora la simulazione completa delle avventure, le rego
 - `app/src/`: applicazione e interfaccia React.
 - `MOTORE_RPG.md`: documentazione delle decisioni e dell'architettura del motore.
 - `COMPETENZE.md`: documentazione del sistema delle competenze.
+- `docs/PIPELINE_GRAFICA_PERSONAGGI_CREATURE.md`: procedura per generare, preparare, verificare e integrare personaggi, creature e altri asset grafici.
 
 ## Verificare il motore
 
