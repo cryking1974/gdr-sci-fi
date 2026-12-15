@@ -218,11 +218,12 @@ Nessun atlas viene considerato definitivo o integrato automaticamente solo perch
 
 ## Prima integrazione del protagonista nella demo
 
-**Integrato nel branch `feature/hero-sprite-integration`:**
-- l'atlas allegato alla Issue #1 viene usato come sorgente grafica del protagonista;
+**Integrato in `main` tramite la PR #2:**
+- l'atlas allegato alla [Issue #1](https://github.com/cryking1974/gdr-sci-fi/issues/1) viene usato come sorgente grafica del protagonista;
 - le righe sono selezionate come fronte, sinistra, destra e retro;
 - il movimento aggiorna il fotogramma mostrato;
 - il personaggio mantiene il rapporto nativo 2:3 delle celle, sia sulla mappa sia nella schermata di combattimento;
-- la demo carica l'immagine dall'allegato GitHub della Issue. In una fase successiva sarà opportuno copiarla anche nella cartella degli asset versionati del repository, così da non dipendere dall'URL dell'allegato.
+- la demo carica l'immagine dall'allegato GitHub della Issue. Il PNG non è ancora versionato nella cartella degli asset del repository: resta da copiarlo in `app/public/assets/` o in una posizione equivalente, così da eliminare la dipendenza dall'URL dell'allegato.
+- il merge della PR #2 è stato pubblicato su GitHub Pages; il workflow di verifica dell'interfaccia e quello di pubblicazione sono terminati con esito positivo sul commit `e9582f10b374874581bb3f8961a7760352037382`.
 
 **Da verificare nel browser:** caricamento dell'immagine pubblicata su GitHub Pages, allineamento sui diversi dispositivi e fluidità effettiva del ciclo di camminata. L'avanzamento attuale cambia fotogramma a ogni passo e non equivale ancora a un'animazione continua temporizzata.
