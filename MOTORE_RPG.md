@@ -452,7 +452,7 @@ La gestione dei personaggi e la creazione seguono questo ordine, senza schermate
 
 1. **Archivio personaggi:** elenco dei personaggi locali, comando ADD PERSONAGGIO, accesso/visualizzazione della scheda, eliminazione e importazione. L'importazione e l'archivio cloud collegati al login saranno ampliati in futuro.
 2. **Attribuzione caratteristiche:** tutti e sei gli attributi partono dal valore minimo 6. Il giocatore distribuisce i punti disponibili. Il comando OK per confermare le caratteristiche compare soltanto quando il budget è stato distribuito interamente. Non è possibile passare alle competenze prima della conferma.
-3. **Scelta competenze:** dopo la conferma degli attributi, vengono mostrate le competenze suggerite in base agli attributi migliori e il catalogo completo. Alla creazione il giocatore deve scegliere esattamente una competenza.
+3. **Scelta competenze:** dopo la conferma degli attributi, il giocatore vede la proposta iniziale fissa e può esplorare il catalogo tramite il filtro per area. La proposta e il catalogo sono indipendenti dai valori degli attributi. Alla creazione il giocatore deve scegliere esattamente una competenza.
 4. **Scheda personaggio:** dopo la conferma delle competenze viene creato e salvato il personaggio; la scheda dossier diventa la schermata di consultazione e gestione.
 5. **Scelta scenario:** dalla scheda il giocatore passa al catalogo delle avventure. Il primo capitolo è previsto gratuito; gli altri capitoli sono previsti acquistabili singolarmente. La selezione, i pacchetti narrativi e gli acquisti non sono ancora implementati.
 
@@ -468,7 +468,7 @@ La gestione dei personaggi e la creazione seguono questo ordine, senza schermate
 
 ### Stato dell'interfaccia
 
-Il prototipo implementa archivio, distribuzione attributi, scelta obbligatoria di 1-2 competenze e scheda dossier. La scheda include un'anteprima strutturata di identità, attributi, competenze, equipaggiamento, progressione, relazioni e diario. Le sezioni non ancora supportate sono segnaposto espliciti. Il pannello scenari è una cornice visiva: catalogo, caricamento capitoli, licenze e acquisti restano da implementare. L'archivio locale supporta selezione/visualizzazione scheda, eliminazione, importazione ed esportazione JSON. Login e sincronizzazione cloud restano futuri.
+Il prototipo della scheda personaggio implementa archivio, distribuzione attributi, scelta obbligatoria di una competenza e scheda dossier. La scheda include un'anteprima strutturata di identità, attributi, competenze, equipaggiamento, progressione, relazioni e diario. Le sezioni non ancora supportate sono segnaposto espliciti. Il pannello scenari è una cornice visiva: catalogo, caricamento capitoli, licenze e acquisti restano da implementare. L'archivio locale supporta selezione/visualizzazione scheda, eliminazione, importazione ed esportazione JSON. Login e sincronizzazione cloud restano futuri.
 
 
 ## 20. Navigazione tra archivio e scheda — decisione e implementazione
@@ -485,21 +485,20 @@ Il prototipo implementa archivio, distribuzione attributi, scelta obbligatoria d
 
 Le competenze selezionate alla creazione hanno attualmente valore **descrittivo e di identità del personaggio**, non producono ancora effetti meccanici.
 
-Il prototipo registra:
+Il modello registra:
 - identificativo stabile della competenza nel catalogo;
 - nome e descrizione;
-- attributo guida associato;
-- selezione iniziale del giocatore.
+- selezione e provenienza della competenza (iniziale o acquisita);
+- eventuale campo `governingAttribute` soltanto come dato legacy per la compatibilità con vecchi salvataggi.
 
-Non sono ancora implementati:
-- livello numerico della competenza;
-- eventuali differenze meccaniche tra competenza iniziale e acquisita;
-- bonus alle prove o ai danni;
-- requisiti minimi per azioni;
+Le competenze non possiedono un attributo guida fisso e non sono strutturalmente collegate ai sei attributi. La singola azione dichiara quale attributo è pertinente alla prova; quando pertinente, la competenza richiesta contribuisce con il proprio bonus. Questa è la regola di design approvata e documentata in `COMPETENZE.md`, sezione 18.
+
+Non sono ancora implementati nel motore:
+- livelli e progressione numerica delle competenze;
+- formula del bonus competenza e modificatore degli attributi;
+- requisiti minimi e collegamenti operativi delle singole azioni;
 - avanzamento, addestramento e specializzazioni;
-- collegamento operativo a combattimento, esplorazione, dialoghi o uso dei dispositivi.
-
-Le competenze non sono collegate agli attributi. Non hanno un attributo guida e non ricevono bonus automatici. Non devono essere presentate come se già modificassero le probabilità di successo.
+- integrazione completa con combattimento, esplorazione, dialoghi e dispositivi.
 
 ### Direzione di progettazione
 
