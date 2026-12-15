@@ -144,3 +144,9 @@
 .inventory-profile-actions p{margin:0;color:#aab69e;font-size:11px;max-width:620px}
 @media(max-width:720px){.inventory-profile-grid{grid-template-columns:1fr 1fr}.inventory-profile-grid>aside{grid-column:1/-1}.inventory-profile-actions{align-items:stretch;flex-direction:column}.game2d-minimap{width:clamp(88px,25vw,120px)}.inventory-layout{grid-template-columns:1fr}.inventory-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.inventory-profile-grid{grid-template-columns:1fr}.inventory-profile-grid>aside{grid-column:auto}.inventory-profile-head{align-items:flex-start;flex-direction:column}.game2d-minimap{top:5px;right:5px;width:86px;padding:5px}.game2d-minimap>strong{font-size:7px}.minimap-grid{gap:1px}}
+
+/* Camera tile-based: il protagonista resta al centro mentre il mondo scorre. */
+.game2d-map-wrap{display:block;position:relative;overflow:hidden;isolation:isolate}
+.game2d-map{--tile-size:clamp(38px,6.2vw,68px);position:absolute;left:0;top:0;display:grid;grid-template-rows:repeat(8,var(--tile-size));gap:3px;width:calc(13 * var(--tile-size));height:calc(8 * var(--tile-size));max-height:none;aspect-ratio:auto;padding:8px;transform:translate(calc(50% - (var(--player-x) + .5) * (var(--tile-size) + 3px) - 8px),calc(50% - (var(--player-y) + .5) * (var(--tile-size) + 3px) - 8px));transition:transform .16s ease-out}
+.game2d-map .tile{width:var(--tile-size);height:var(--tile-size)}
+@media(max-width:600px){.game2d-map{--tile-size:clamp(34px,10vw,48px)}}
