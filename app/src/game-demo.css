@@ -89,3 +89,64 @@
   width: 100%;
   height: 100%;
 }
+
+
+/* Cornice standard: minimappa, inventario e consultazione mappa */
+.game2d-profile-button{border:0;background:transparent;color:inherit;text-align:left;padding:0;cursor:pointer}
+.game2d-profile-button:hover .game2d-avatar{border-color:#f0d99c;box-shadow:0 0 16px #e4d28a55}
+.game2d-map-heading{position:relative;padding-right:2px}
+.minimap-toggle{border:1px solid #72845f;border-radius:6px;background:#1a2a20;color:#e8dfb8;padding:5px 8px;font:8px ui-monospace,monospace;letter-spacing:1px}
+.game2d-map-wrap{position:relative}
+.game2d-minimap{position:absolute;z-index:5;right:clamp(7px,2vw,18px);top:clamp(7px,2vw,18px);width:clamp(104px,17vw,156px);padding:7px;border:1px solid #9a9b70;border-radius:8px;background:#101a16eF;color:#e7e5c7;box-shadow:0 5px 18px #0009;cursor:pointer}
+.game2d-minimap>strong{display:block;text-align:left;margin-bottom:5px;font:8px ui-monospace,monospace;letter-spacing:1px}
+.minimap-grid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;aspect-ratio:13/8}
+.minimap-grid i,.large-map-grid i{display:block;min-width:0;min-height:0;border-radius:1px;background:#17211b}
+.mini-unknown{background:#101713!important}
+.mini-wall{background:#78806b!important}
+.mini-grass{background:#55794d!important}
+.mini-floor{background:#b3a477!important}
+.mini-water{background:#477b8a!important}
+.mini-exit{background:#e2c36e!important}
+.minimap-grid .mini-player,.large-map-grid .mini-player{background:#f4e69a!important;box-shadow:0 0 5px #fff3a8}
+.game-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:clamp(12px,3vw,32px);background:#050b09d9;backdrop-filter:blur(5px)}
+.inventory-panel,.large-map-panel{width:min(820px,100%);max-height:min(90dvh,760px);overflow:auto;padding:clamp(16px,3vw,28px);border:1px solid #7d8c65;border-radius:14px;background:linear-gradient(145deg,#24382b,#101b16);color:#edf4e9;box-shadow:0 25px 80px #000b}
+.inventory-panel>header,.large-map-panel>header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:1px solid #647454}
+.inventory-panel header small,.large-map-panel header small{color:#d5c17e;font:9px ui-monospace,monospace;letter-spacing:1.5px}
+.inventory-panel header h2,.large-map-panel header h2{margin:5px 0 0;font-size:clamp(20px,4vw,30px)}
+.inventory-panel header button,.large-map-panel header button{width:36px;height:36px;border:1px solid #758467;border-radius:8px;background:#18271e;color:#f5ebc8;font-size:18px}
+.inventory-layout{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);gap:18px;padding:18px 0}
+.inventory-layout h3,.inventory-profile-card h3{margin:0 0 10px;color:#dfcc8f;font:10px ui-monospace,monospace;letter-spacing:1.3px}
+.equipment-slot{display:flex;justify-content:space-between;gap:12px;padding:10px;margin-bottom:6px;border:1px solid #52634d;border-radius:7px;background:#142219}
+.equipment-slot span{color:#c3ceb7;font-size:12px}.equipment-slot b{color:#8e9c85;font-size:11px;font-weight:500}
+.inventory-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.inventory-item{display:grid;justify-items:start;gap:5px;min-height:112px;padding:12px;border:1px solid #9a8959;border-radius:8px;background:#344331;color:#f2e9c8;text-align:left}
+.inventory-item>span,.profile-item>span{font-size:22px;color:#e7d38f}
+.inventory-item small,.profile-item small{color:#aab69e;font-size:10px}
+.inventory-item.empty{border-style:dashed;background:#17241b;color:#879481}
+.inventory-panel>footer,.large-map-panel>p{padding-top:12px;border-top:1px solid #52634d;color:#aab69e;font-size:11px}
+.large-map-grid{display:grid;grid-template-rows:repeat(8,minmax(0,1fr));gap:4px;width:min(100%,720px);margin:22px auto;aspect-ratio:13/8;padding:10px;border:1px solid #73815f;border-radius:9px;background:#0d1712}
+.inventory-profile{width:min(1100px,100%);margin:18px auto;padding:clamp(12px,2.5vw,26px);color:#eaf0e4}
+.inventory-profile-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.inventory-profile-head h2{margin:0;font-size:clamp(24px,4vw,38px)}
+.inventory-profile-head>div>p:last-child{margin:6px 0 0;color:#aab69e;font-size:12px}
+.inventory-profile-mark{padding:8px 11px;border:1px solid #a08d58;border-radius:6px;color:#e6d39a;font:9px ui-monospace,monospace;letter-spacing:1px}
+.inventory-profile-grid{display:grid;grid-template-columns:1fr 1fr minmax(180px,.8fr);gap:12px}
+.inventory-profile-card{padding:16px;border:1px solid #53634c;border-radius:10px;background:linear-gradient(145deg,#1d3025,#111e19);min-width:0}
+.profile-equipment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.profile-equipment-slot{display:grid;gap:8px;min-height:64px;padding:10px;border:1px solid #53634c;border-radius:7px;background:#142219}
+.profile-equipment-slot small{color:#aab69e}.profile-equipment-slot b{font-size:11px;color:#8e9c85}
+.profile-item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.profile-item{display:grid;gap:6px;min-height:104px;padding:12px;border:1px solid #9a8959;border-radius:7px;background:#344331}
+.profile-item b{font-size:11px}.profile-item.empty{border-style:dashed;background:#17241b}
+.profile-attribute{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #40513e;font-size:11px}
+.profile-skills-title{margin-top:16px!important}.profile-skill{margin:0;color:#e4d39d;font-size:12px}
+.inventory-profile-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:14px;border:1px solid #53634c;border-radius:9px;background:#18281f}
+.inventory-profile-actions p{margin:0;color:#aab69e;font-size:11px;max-width:620px}
+@media(max-width:720px){.inventory-profile-grid{grid-template-columns:1fr 1fr}.inventory-profile-grid>aside{grid-column:1/-1}.inventory-profile-actions{align-items:stretch;flex-direction:column}.game2d-minimap{width:clamp(88px,25vw,120px)}.inventory-layout{grid-template-columns:1fr}.inventory-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.inventory-profile-grid{grid-template-columns:1fr}.inventory-profile-grid>aside{grid-column:auto}.inventory-profile-head{align-items:flex-start;flex-direction:column}.game2d-minimap{top:5px;right:5px;width:86px;padding:5px}.game2d-minimap>strong{font-size:7px}.minimap-grid{gap:1px}}
+
+/* Camera tile-based: il protagonista resta al centro mentre il mondo scorre. */
+.game2d-map-wrap{display:block;position:relative;overflow:hidden;isolation:isolate}
+.game2d-map{--tile-size:clamp(38px,6.2vw,68px);position:absolute;left:0;top:0;display:grid;grid-template-rows:repeat(8,var(--tile-size));gap:3px;width:calc(13 * var(--tile-size));height:calc(8 * var(--tile-size));max-height:none;aspect-ratio:auto;padding:8px;transform:translate(calc(50% - (var(--player-x) + .5) * (var(--tile-size) + 3px) - 8px),calc(50% - (var(--player-y) + .5) * (var(--tile-size) + 3px) - 8px));transition:transform .16s ease-out}
+.game2d-map .tile{width:var(--tile-size);height:var(--tile-size)}
+@media(max-width:600px){.game2d-map{--tile-size:clamp(34px,10vw,48px)}}
