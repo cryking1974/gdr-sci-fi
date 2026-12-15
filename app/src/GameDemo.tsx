@@ -163,7 +163,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
           <div className="game2d-map-heading"><span>AVAMPOSTO ABBANDONATO</span><small>POSIZIONE {position.x + 1}:{position.y + 1} · PASSI {moves}</small><button className="minimap-toggle" onClick={() => setLargeMapOpen(true)} aria-label="Apri mappa grande">MAPPA</button></div>
           <div className="game2d-map-wrap">
             <button className="game2d-minimap" onClick={() => setLargeMapOpen(true)} aria-label="Apri minimappa"> <strong>MAPPA</strong><span className="minimap-grid">{MAP.flatMap((row,y)=>row.map((tile,x)=><i key={`${x}-${y}`} className={`${visited.has(`${x}:${y}`) ? `mini-${tile}` : "mini-unknown"} ${position.x===x&&position.y===y?"mini-player":""}`} />))}</span></button>
-            <div className="game2d-map" style={{gridTemplateColumns: `repeat(${MAP[0].length}, minmax(0, 1fr))`}}>
+            <div className="game2d-map" style={{gridTemplateColumns: `repeat(${MAP[0].length}, var(--tile-size))`, gridTemplateRows: `repeat(${MAP.length}, var(--tile-size))`, "--player-x": position.x, "--player-y": position.y} as React.CSSProperties}>
               {mapRows.flat().map(cell => <div key={`${cell.x}-${cell.y}`} className={`tile tile-${cell.tile}`}>
                 {cell.isPlayer && <span className={`sprite-player facing-${heroFacing}`} aria-label={`Protagonista ${characterName}`}><i className="hero-atlas-frame" style={{ backgroundPosition: `${heroFrame * 100 / 3}% ${(heroFacing === "front" ? 0 : heroFacing === "left" ? 1 : heroFacing === "right" ? 2 : 3) * 100 / 3}%` } as React.CSSProperties} /></span>}
                 {cell.isEnemy && <span className="sprite-enemy" aria-label="Nemico">♟</span>}
