@@ -389,44 +389,16 @@ export default function App() {
       )}
 
       {character && showDossier && !showCreator && (
-        <section className="dossier">
-          <div className="dossier-topline"><div><p className="eyebrow">PERSONAL CHARACTER DOSSIER</p><h2>Scheda personaggio</h2></div><span className="dossier-version">PROFILE · LV 01</span></div>
-          <div className="dossier-grid">
-            <aside className="dossier-column dossier-left">
-              <section className="dossier-card identity-card">
-                <div className="dossier-card-title"><span>01</span> IDENTITÀ</div>
-                <div className="dossier-identity"><div className="dossier-avatar"><span>{character.name.trim().slice(0,1).toUpperCase()}</span><small>RITRATTO</small></div><div className="dossier-name"><h3>{character.name}</h3><span>Profilo in definizione</span><small>ID · {character.id.slice(0,8).toUpperCase()}</small></div></div>
-                <div className="dossier-data-row"><span>Livello</span><b>01</b></div><div className="dossier-data-row"><span>Stato</span><b className="neon-text">Pronto</b></div>
-              </section>
-              <section className="dossier-card"><div className="dossier-card-title"><span>02</span> ATTRIBUTI</div>
-                <div className="dossier-stats">{ATTRIBUTE_KEYS.map((key) => <div className="dossier-stat" key={key}><span>{ATTRIBUTE_LABELS[key]}</span><div className="stat-track"><i style={{width:`${Math.min(100, character.attributes[key] / CHARACTER_CREATION_RULES.maximumAtCreation * 100)}%`}}/></div><b>{character.attributes[key]}</b></div>)}</div>
-              </section>
-              <section className="dossier-card"><div className="dossier-card-title"><span>03</span> PROFILO</div><p className="dossier-placeholder">Storia personale, origine, motivazioni e tratti caratteriali verranno definiti nei prossimi passaggi della creazione.</p></section>
-            </aside>
-            <section className="dossier-center">
-              <div className="dossier-portrait"><div className="portrait-orbit orbit-one"/><div className="portrait-orbit orbit-two"/><div className="portrait-emblem">{character.name.trim().slice(0,1).toUpperCase()}</div><span className="portrait-caption">IDENTITÀ VISIVA DA DEFINIRE</span><span className="portrait-corner corner-a"/><span className="portrait-corner corner-b"/></div>
-              <section className="dossier-card core-card"><div className="dossier-card-title"><span>04</span> SINTESI OPERATIVA</div><p>Profilo di livello 1. Le caratteristiche e le competenze iniziali definiscono il punto di partenza dell'avventura.</p><div className="core-tags"><span>NUOVO PERSONAGGIO</span><span>ARCHIVIO LOCALE</span></div></section>
-            </section>
-            <aside className="dossier-column dossier-right">
-              <section className="dossier-card"><div className="dossier-card-title"><span>05</span> COMPETENZE INIZIALI</div>
-                <div className="dossier-competencies">{character.skills.filter((skill) => skill.kind === "competency").map((skill) => <div className="dossier-competency" key={skill.id}><span className="competency-glyph">✧</span><div><b>{skill.name}</b><small>(Competenza iniziale, non nativa e indipendente dagli attributi)</small></div><strong>INIZIALE</strong></div>)}</div>
-                <p className="dossier-footnote">Le competenze iniziali identificano ciò che il personaggio sa fare. In questa versione sono descrittive: livelli, bonus e requisiti che ne determinano gli effetti saranno definiti nel sistema di gioco e nella progressione.</p>
-              </section>
-              <section className="dossier-card"><div className="dossier-card-title"><span>06</span> EQUIPAGGIAMENTO</div><div className="dossier-empty-row"><b>Nessun equipaggiamento</b><small>Armi, armature e oggetti saranno definiti nello scenario.</small></div></section>
-              <section className="dossier-card"><div className="dossier-card-title"><span>07</span> PROGRESSIONE</div><div className="dossier-data-row"><span>Esperienza</span><b>0 XP</b></div><div className="dossier-data-row"><span>Prossimo livello</span><b>Da definire</b></div></section>
-              <section className="dossier-card"><div className="dossier-card-title"><span>08</span> RELAZIONI E DIARIO</div><p className="dossier-placeholder">Incontri, alleati, avversari e diario di avventura compariranno qui.</p></section>
-            </aside>
+        <section className="inventory-profile">
+          <header className="inventory-profile-head"><div><p className="eyebrow">PERSONAGGIO · LIVELLO 01</p><h2>{character.name}</h2><p>Gestione dell'equipaggiamento e degli oggetti</p></div><span className="inventory-profile-mark">INVENTARIO</span></header>
+          <div className="inventory-profile-grid">
+            <section className="inventory-profile-card"><h3>EQUIPAGGIAMENTO</h3><div className="profile-equipment-grid">{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="profile-equipment-slot" key={slot}><small>{slot}</small><b>Vuoto</b></div>)}</div></section>
+            <section className="inventory-profile-card"><h3>OGGETTI</h3><div className="profile-item-grid"><div className="profile-item"><span>✚</span><b>Pozione curativa</b><small>2 unità · dimostrative</small></div><div className="profile-item empty"><span>＋</span><b>Spazio libero</b><small>Nessun oggetto</small></div></div></section>
+            <aside className="inventory-profile-card"><h3>CARATTERISTICHE</h3>{ATTRIBUTE_KEYS.map(key=><div className="profile-attribute" key={key}><span>{ATTRIBUTE_LABELS[key]}</span><b>{character.attributes[key]}</b></div>)}<h3 className="profile-skills-title">COMPETENZA INIZIALE</h3>{character.skills.filter(skill=>skill.kind==="competency").map(skill=><p className="profile-skill" key={skill.id}>{skill.name}</p>)}</aside>
           </div>
-          <section className="scenario-launch"><div className="scenario-heading"><div><p className="eyebrow">PROSSIMO PASSAGGIO</p><h2>Seleziona uno scenario</h2><p>La scheda è pronta. L'avventura inizierà scegliendo un mondo e il relativo capitolo.</p></div><span className="scenario-symbol">⌘</span></div>
-            <button type="button" className="primary-button" onClick={() => setShowGameDemo(true)}>▶ AVVIA SUPER ALPHA DEMO</button>
-            <p className="scenario-disclaimer">Demo tecnica locale: movimento, minimappa esplorabile, HUD e pannelli contestuali. I combattimenti e l’inventario sono simulati.</p>
-            <div className="scenario-options">
-              <article className="scenario-option free"><span className="scenario-status">PRIMO CAPITOLO · GRATUITO</span><h3>Scenario gratuito</h3><p>Il primo capitolo sarà disponibile gratuitamente quando verrà pubblicato il primo pacchetto narrativo.</p><button type="button" disabled>In preparazione</button></article>
-              <article className="scenario-option premium"><span className="scenario-status">CONTENUTI PREMIUM</span><h3>Altri mondi e avventure</h3><p>Gli scenari aggiuntivi saranno acquistabili singolarmente. Prezzo previsto: 2,99 € ciascuno.</p><button type="button" disabled>Catalogo in arrivo</button></article>
-            </div><p className="scenario-disclaimer">La selezione e l'acquisto degli scenari non sono ancora attivi: qui verranno collegati il catalogo dei capitoli e il sistema di acquisto.</p>
-          </section>
+          <div className="inventory-profile-actions"><p>Questa è la base della schermata personaggio. Gli slot e gli oggetti verranno collegati all'inventario reale del motore nei prossimi passaggi.</p><button type="button" className="primary-button" onClick={() => setShowGameDemo(true)}>▶ AVVIA SUPER ALPHA DEMO</button></div>
         </section>
-      )}
+      )}}
 
       <footer className="footer">
         <span>GDR SCI-FI</span>
