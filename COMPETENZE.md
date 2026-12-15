@@ -90,7 +90,7 @@ Le competenze sono **indipendenti dai sei attributi** del personaggio.
 - Gli attributi non assegnano bonus automatici alle competenze.
 - Le competenze non vengono ordinate o filtrate in base ai valori degli attributi.
 
-L'eventuale interazione tra attributi e risoluzione di una specifica azione potrà essere progettata in futuro, ma non costituisce un legame permanente tra competenza e attributo e richiederà una decisione esplicita.
+Nelle prove, la singola azione dichiara l'attributo pertinente; quando applicabile, la competenza contribuisce con il proprio bonus. La struttura concettuale approvata è d20 + modificatore dell'attributo pertinente + bonus della competenza pertinente, contro una difficoltà. Questo non crea un legame permanente tra competenza e attributo. Le formule numeriche e i valori restano da definire.
 ## 7. Separazione tra competenza, specializzazione, azione ed equipaggiamento
 
 - La **competenza** rappresenta una capacità del personaggio.
@@ -157,7 +157,7 @@ Le voci già presenti nei salvataggi non devono essere cancellate automaticament
 ### Da definire
 
 - Elenco definitivo delle aree e delle competenze universali.
-- Eventuale interazione tra attributi e singole azioni, senza legame strutturale competenza-attributo.
+- Formula esatta del modificatore attributo e del bonus competenza nelle singole prove, senza legame strutturale competenza-attributo.
 - Eventuali differenze tra competenze iniziali e acquisite, se necessarie.
 - Livello iniziale, livelli minimi/massimi e progressione.
 - Intervalli delle fasce descrittive.
