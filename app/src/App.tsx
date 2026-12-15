@@ -39,6 +39,7 @@ export default function App() {
   const [showCreator, setShowCreator] = useState(false);
   const [showGameDemo, setShowGameDemo] = useState(false);
   const [showDossier, setShowDossier] = useState(false);
+  const [characterTab, setCharacterTab] = useState<"hero" | "equip" | "skills" | "items" | "extra1" | "extra2">("hero");
   const [creatorStep, setCreatorStep] = useState<"attributes" | "competencies">("attributes");
   const [name, setName] = useState("");
   const [allocation, setAllocation] = useState<Attributes>(freshAllocation);
@@ -219,7 +220,7 @@ export default function App() {
   }
 
   return showGameDemo && character ? (
-    <GameDemo characterName={character.name} onExit={() => { setShowGameDemo(false); setShowDossier(false); }} />
+    <GameDemo character={character} onExit={() => { setShowGameDemo(false); setShowDossier(false); }} />
   ) : (
     <main className="shell">
       <header className="topbar">
@@ -389,14 +390,84 @@ export default function App() {
       )}
 
       {character && showDossier && !showCreator && (
-        <section className="inventory-profile">
-          <header className="inventory-profile-head"><div><p className="eyebrow">PERSONAGGIO · LIVELLO 01</p><h2>{character.name}</h2><p>Gestione dell'equipaggiamento e degli oggetti</p></div><span className="inventory-profile-mark">INVENTARIO</span></header>
-          <div className="inventory-profile-grid">
-            <section className="inventory-profile-card"><h3>EQUIPAGGIAMENTO</h3><div className="profile-equipment-grid">{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="profile-equipment-slot" key={slot}><small>{slot}</small><b>Vuoto</b></div>)}</div></section>
-            <section className="inventory-profile-card"><h3>OGGETTI</h3><div className="profile-item-grid"><div className="profile-item"><span>✚</span><b>Pozione curativa</b><small>2 unità · dimostrative</small></div><div className="profile-item empty"><span>＋</span><b>Spazio libero</b><small>Nessun oggetto</small></div></div></section>
-            <aside className="inventory-profile-card"><h3>CARATTERISTICHE</h3>{ATTRIBUTE_KEYS.map(key=><div className="profile-attribute" key={key}><span>{ATTRIBUTE_LABELS[key]}</span><b>{character.attributes[key]}</b></div>)}<h3 className="profile-skills-title">COMPETENZA INIZIALE</h3>{character.skills.filter(skill=>skill.kind==="competency").map(skill=><p className="profile-skill" key={skill.id}>{skill.name}</p>)}</aside>
+        <section className="character-sheet">
+          <header className="character-sheet-head">
+            <div>
+              <p className="eyebrow">SCHEDA PERSONAGGIO</p>
+              <h2>{character.name}</h2>
+              <p>Livello 1 · Personaggio dell'archivio</p>
+            </div>
+            <button type="button" className="primary-button character-sheet-start" onClick={() => setShowGameDemo(true)}>▶ AVVIA DEMO</button>
+          </header>
+
+          <div className="character-sheet-frame">
+            <nav className="character-sheet-tabs" aria-label="Sezioni della scheda personaggio">
+              <button type="button" className={characterTab === "hero" ? "active" : ""} onClick={() => setCharacterTab("hero")}>Eroe</button>
+              <button type="button" className={characterTab === "equip" ? "active" : ""} onClick={() => setCharacterTab("equip")}>Equip</button>
+              <button type="button" className={characterTab === "skills" ? "active" : ""} onClick={() => setCharacterTab("skills")}>Abilità</button>
+              <button type="button" className={characterTab === "items" ? "active" : ""} onClick={() => setCharacterTab("items")}>Item</button>
+              <button type="button" className={characterTab === "extra1" ? "active" : ""} onClick={() => setCharacterTab("extra1")}>Extra 1</button>
+              <button type="button" className={characterTab === "extra2" ? "active" : ""} onClick={() => setCharacterTab("extra2")}>Extra 2</button>
+            </nav>
+
+            <div className="character-sheet-content">
+              {characterTab === "hero" && (
+                <section>
+                  <div className="character-sheet-summary">
+                    <div className="character-sheet-portrait"><span>{character.name.trim().slice(0,1).toUpperCase()}</span><small>EROE</small></div>
+                    <div className="character-sheet-identity">
+                      <p className="eyebrow">IDENTITÀ</p><h3>{character.name}</h3>
+                      <div className="character-sheet-resources">
+                        <div><small>LIVELLO</small><b>1</b></div>
+                        <div><small>ESPERIENZA</small><b>0 XP</b></div>
+                        <div><small>ORO</small><b>0</b></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="character-sheet-section-title"><div><p className="eyebrow">I SEI ATTRIBUTI UNIVERSALI</p><h3>Caratteristiche</h3></div><small>Valori assegnati in creazione</small></div>
+                  <div className="character-sheet-attributes">
+                    {ATTRIBUTE_KEYS.map(key => <div className="character-sheet-attribute" key={key}><span>{ATTRIBUTE_LABELS[key]}</span><b>{character.attributes[key]}</b></div>)}
+                  </div>
+                  <p className="character-sheet-note">Livello, esperienza e oro sono valori iniziali provvisori. Le regole di progressione e di economia non sono ancora collegate.</p>
+                </section>
+              )}
+
+              {characterTab === "equip" && (
+                <section>
+                  <div className="character-sheet-section-title"><div><p className="eyebrow">DOTAZIONE</p><h3>Equipaggiamento</h3></div><small>Slot del personaggio</small></div>
+                  <div className="character-sheet-equipment">
+                    {["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot => <div className="character-sheet-slot" key={slot}><small>{slot}</small><b>Slot vuoto</b></div>)}
+                  </div>
+                  <p className="character-sheet-note">Gli slot sono predisposti. Il catalogo degli equipaggiamenti e le regole per indossare gli oggetti saranno collegati al sistema Item.</p>
+                </section>
+              )}
+
+              {characterTab === "skills" && (
+                <section>
+                  <div className="character-sheet-section-title"><div><p className="eyebrow">CAPACITÀ DEL PERSONAGGIO</p><h3>Abilità e competenze</h3></div><small>{character.skills.length} registrate</small></div>
+                  {character.skills.length === 0 ? <div className="character-sheet-empty">Nessuna abilità o competenza registrata.</div> : (
+                    <div className="character-sheet-skill-list">
+                      {character.skills.map(skill => <article className="character-sheet-skill" key={skill.id}>
+                        <div><b>{skill.name}</b><small>{skill.kind === "competency" ? "Competenza" : "Abilità"} · {skill.origin === "starting" ? "Scelta iniziale" : skill.origin === "acquired" ? "Acquisita" : "Origine non specificata"}</small></div>
+                        <span>{skill.kind === "competency" ? "COMPETENZA" : "ABILITÀ"}</span>
+                      </article>)}
+                    </div>
+                  )}
+                  <p className="character-sheet-note">La scheda mostra i dati realmente salvati nel personaggio. Il catalogo e le regole delle abilità restano da revisionare.</p>
+                </section>
+              )}
+
+              {characterTab === "items" && (
+                <section>
+                  <div className="character-sheet-section-title"><div><p className="eyebrow">OGGETTI TRASPORTATI</p><h3>Inventario</h3></div><small>0 oggetti registrati</small></div>
+                  <div className="character-sheet-empty">L'inventario persistente non è ancora collegato al modello del personaggio. Qui compariranno gli oggetti reali, con quantità e comandi di gestione. Non mostro oggetti dimostrativi come se fossero già salvati.</div>
+                </section>
+              )}
+
+              {characterTab === "extra1" && <section><div className="character-sheet-section-title"><div><p className="eyebrow">SEZIONE PROVVISORIA</p><h3>Extra 1</h3></div></div><div className="character-sheet-empty">Sezione riservata. Contenuto da definire.</div></section>}
+              {characterTab === "extra2" && <section><div className="character-sheet-section-title"><div><p className="eyebrow">SEZIONE PROVVISORIA</p><h3>Extra 2</h3></div></div><div className="character-sheet-empty">Sezione riservata. Contenuto da definire.</div></section>}
+            </div>
           </div>
-          <div className="inventory-profile-actions"><p>Questa è la base della schermata personaggio. Gli slot e gli oggetti verranno collegati all'inventario reale del motore nei prossimi passaggi.</p><button type="button" className="primary-button" onClick={() => setShowGameDemo(true)}>▶ AVVIA SUPER ALPHA DEMO</button></div>
         </section>
       )}
 
