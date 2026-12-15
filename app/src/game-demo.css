@@ -184,3 +184,14 @@
 .general-menu-version{padding:18px;border:1px solid #788765;border-radius:10px;background:linear-gradient(120deg,#1d3025,#111e19);color:#e6d39a;text-align:center;font:700 32px ui-monospace,monospace;letter-spacing:2px}
 .general-menu-back{justify-self:start;min-height:40px;padding:9px 13px;border:1px solid #788765;border-radius:7px;background:#1a2a20;color:#e9e4c9;font-size:11px}
 @media(max-width:520px){.general-menu-panel{padding:15px}.general-menu-info-row{align-items:flex-start;flex-direction:column;gap:6px}.general-menu-info-row b{text-align:left}}
+
+
+/* Comandi completi del menu generale e conferma di uscita. */
+.general-menu-options>button.general-menu-resume{border-color:#9b925d;background:linear-gradient(110deg,#34482f,#24392a)}
+.general-menu-options>button.general-menu-resume>span:first-child{border-color:#c5b16d;color:#f0d99c}
+.general-menu-confirm{display:grid;gap:10px;margin-top:14px;padding:14px;border:1px solid #a36c58;border-radius:9px;background:#35251f}
+.general-menu-confirm>b{color:#f2d5a9;font-size:12px}
+.general-menu-confirm p{margin:0;color:#d0b9a9;font-size:10px;line-height:1.55}
+.general-menu-confirm>div{display:flex;flex-wrap:wrap;gap:8px}
+.general-menu-confirm button{flex:1 1 130px;min-height:38px;padding:8px 11px;border:1px solid #788765;border-radius:7px;background:#1a2a20;color:#e9e4c9;font-size:10px;font-weight:700}
+.general-menu-confirm button.confirm-exit-button{border-color:#b17a65;background:#713c30;color:#fff0e7}
