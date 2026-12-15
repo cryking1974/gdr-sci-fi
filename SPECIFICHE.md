@@ -263,7 +263,7 @@ Il concept è un riferimento creativo iniziale, non ancora il pacchetto definiti
 - Il nome **GDR SCI-FI** sarà integrato nella composizione.
 - Il marchio dovrà funzionare sia nell'intestazione del portale web sia come icona dell'applicazione.
 
-La direzione del logo dovrà essere coerente con lo stile Multiverso: base scura, resa moderna e accenti cromatici luminosi. Forma definitiva, tipografia e varianti del marchio saranno definite nella fase di progettazione grafica. Il logo non è ancora stato realizzato.
+La direzione del logo è stata tradotta in un primo concept visivo e in tre varianti SVG versionate in `assets/brand/`: logo principale, logo orizzontale e icona app. Questi asset sono prime versioni operative, non ancora il pacchetto definitivo; restano da verificare tipografia, leggibilità a dimensioni ridotte e resa su sfondi diversi.
 
 ### 8.8 Palette cromatica dei generi
 
@@ -317,24 +317,35 @@ I dettagli narrativi, le stanze, gli oggetti, i personaggi e le regole non ancor
 
 | Area | Stato |
 |---|---|
-| Obiettivo e piattaforme | Definiti |
-| Account Apple e Google | Requisito definito |
-| Collegamento provider allo stesso profilo | Definito |
-| Profilo giocatore | Definito |
-| Categorie impostazioni | Definite |\n| Rilevamento lingua e preferenze separate per interfaccia/contenuti | Definiti a livello funzionale |\n| Traduzione AI dei capitoli, glossario e controlli di coerenza | Decisi a livello funzionale; implementazione da progettare |
-| Salvataggi locali e cloud | Definiti |
-| Modalità offline | Definita |
+| Obiettivo e piattaforme | Definiti a livello funzionale |
+| Account Apple e Google | Requisito definito; implementazione non iniziata |
+| Collegamento provider allo stesso profilo | Definito a livello funzionale |
+| Profilo giocatore | Definito a livello funzionale |
+| Categorie impostazioni | Definite |
+| Rilevamento lingua e preferenze separate per interfaccia/contenuti | Definiti a livello funzionale |
+| Traduzione AI dei capitoli, glossario e controlli di coerenza | Decisi a livello funzionale; implementazione da progettare |
+| Salvataggi locali e cloud | Requisiti definiti; sincronizzazione cloud non implementata |
+| Modalità offline | Requisito definito; implementazione da progettare |
 | Motore indipendente dai capitoli | Definito come principio architetturale |
 | Capitoli separati e scaricabili | Definiti come requisito |
 | Generi delle avventure | Elenco iniziale definito e aperto |
 | Struttura del catalogo | Definita a livello funzionale |
 | Modello commerciale | Primo capitolo gratuito, tutti gli altri a pagamento |
 | Prezzo standard dei capitoli premium | 2,99 € |
-| Prezzi e sistema di pagamento | Prezzo base definito, implementazione e aspetti fiscali/store da progettare |
+| Prezzi e sistema di pagamento | Prezzo base definito; implementazione e aspetti fiscali/store da progettare |
 | Strategia conflitti di sincronizzazione | Da progettare |
 | Stack tecnologico | Proposto, da confermare |
-| Portale pubblico e sezioni informative | Definiti a livello funzionale |\n| Accesso dalla homepage e aree riservate | Definiti a livello funzionale |\n| Dettaglio grafico della schermata catalogo | Da progettare |
-| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |\n| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |\n| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato; dettagli da progettare |\n| Primo concept visivo del logo | Generato come riferimento creativo |\n| Varianti operative del marchio | Tre SVG caricati in assets/brand; revisione e integrazione da completare |\n| Struttura tecnica del portale | Da progettare |\n| Implementazione homepage | Prima versione statica realizzata e pubblicata su GitHub Pages |\n| Implementazione delle funzioni account, acquisti e gioco | Non iniziata |
+| Portale pubblico e sezioni informative | Definiti a livello funzionale |
+| Accesso dalla homepage e aree riservate | Definiti a livello funzionale |
+| Dettaglio grafico della schermata catalogo | Da progettare |
+| Direzione grafica del portale | Multiverso scelta; dettagli da progettare |
+| Palette cromatica dei generi | Prima palette approvata; codici esatti da definire |
+| Direzione del logo | Portale dimensionale circolare con frattura luminosa e nome integrato |
+| Concept e varianti operative del marchio | Concept realizzato; tre SVG versionati in `assets/brand/`, revisione ancora necessaria |
+| Struttura tecnica del portale | Da progettare |
+| Homepage pubblica | Prima versione statica realizzata e pubblicata su GitHub Pages |
+| Demo applicativa | SUPER ALPHA: esplorazione 2D dall'alto a tile e combattimento a turni |
+| Account, acquisti, libreria e funzioni cloud | Non implementati |
 
 ## 12. Ruoli e responsabilità nel progetto
 
@@ -403,7 +414,7 @@ Questa decisione sostituisce la precedente direzione di esplorazione in prima pe
 - Il giocatore può esplorare ambienti interni, dungeon e aree all'aperto. Ogni avventura definisce un punto iniziale preciso sulla propria mappa.
 - Il combattimento è una modalità distinta, presentata in una schermata dedicata e gestita a turni.
 - L'interfaccia deve adattarsi a smartphone, tablet e desktop. Nell'area di gioco tutti gli elementi essenziali devono restare contenuti nello schermo, evitando lo scroll generale della schermata durante il gioco.
-- L'area di gioco è l'elemento visivo dominante. L'HUD comprende avatar, indicatori HP/MP, minimappa e comandi di movimento e azione; la disposizione si adatta alla dimensione del dispositivo.
+- L'area di gioco è l'elemento visivo dominante e l'avatar resta proporzionato e poco ingombrante. L'HUD comprende indicatori HP/MP, minimappa in alto a destra e comandi di movimento e azione nella fascia inferiore; la disposizione si adatta alla dimensione del dispositivo.
 - La minimappa è sempre disponibile durante l'esplorazione e mostra soltanto le aree conosciute. La scoperta procede con il movimento, una casella alla volta.
 - Selezionando la minimappa si apre una mappa più ampia delle zone già esplorate.
 - Il personaggio conserva il proprio orientamento sulla mappa; l'interfaccia deve renderlo riconoscibile.
