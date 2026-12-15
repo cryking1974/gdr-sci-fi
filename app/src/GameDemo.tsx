@@ -40,6 +40,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   const [inventoryOpen, setInventoryOpen] = useState(false);
   const [generalMenuOpen, setGeneralMenuOpen] = useState(false);
   const [generalMenuView, setGeneralMenuView] = useState<GeneralMenuView>("menu");
+  const [confirmExit, setConfirmExit] = useState(false);
   const [largeMapOpen, setLargeMapOpen] = useState(false);
   const [visited, setVisited] = useState<Set<string>>(() => new Set([`${START.x}:${START.y}`]));
   const [saveMessage, setSaveMessage] = useState("");
@@ -51,7 +52,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   }, [enemy, battle, hp, mp]);
 
   const move = useCallback((dx: number, dy: number) => {
-    if (battle) return;
+    if (battle || inventoryOpen || generalMenuOpen || largeMapOpen) return;
     setHeroFacing(dx < 0 ? "left" : dx > 0 ? "right" : dy < 0 ? "back" : "front");
     setHeroFrame(value => (value + 1) % 4);
     const nx = position.x + dx;
@@ -69,7 +70,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
     setVisited(current => new Set(current).add(`${nx}:${ny}`));
     setMoves(value => value + 1);
     setMessage(tile === "exit" ? "Hai raggiunto il passaggio. La demo continua a esplorazione libera." : "Esplorazione in corso.");
-  }, [battle, position, enemy, startBattle]);
+  }, [battle, inventoryOpen, generalMenuOpen, largeMapOpen, position, enemy, startBattle]);
 
   const finishTurn = useCallback((next: BattleState, actionText: string) => {
     if (next.enemyHp <= 0) {
@@ -125,7 +126,14 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   }, [battle, potions, finishTurn]);
 
   const handleKey = useCallback((event: KeyboardEvent) => {
-    if (battle) return;
+    if (event.key === "Escape") {
+      if (confirmExit) setConfirmExit(false);
+      else if (generalMenuOpen) setGeneralMenuOpen(false);
+      else if (inventoryOpen) setInventoryOpen(false);
+      else if (largeMapOpen) setLargeMapOpen(false);
+      return;
+    }
+    if (battle || inventoryOpen || generalMenuOpen || largeMapOpen) return;
     const key = event.key.toLowerCase();
     const directions: Record<string, [number, number]> = {
       arrowup: [0,-1], w: [0,-1], arrowdown: [0,1], s: [0,1],
@@ -136,7 +144,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
       event.preventDefault();
       move(delta[0], delta[1]);
     }
-  }, [battle, move]);
+  }, [battle, confirmExit, generalMenuOpen, inventoryOpen, largeMapOpen, move]);
 
   useEffect(() => {
     window.addEventListener("keydown", handleKey);
@@ -183,7 +191,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   return (
     <main className="game2d">
       <header className="game2d-top">
-        <button className="game2d-back" onClick={() => { setGeneralMenuView("menu"); setGeneralMenuOpen(true); }}>☰ MENU</button>
+        <button className="game2d-back" onClick={() => { setGeneralMenuView("menu"); setConfirmExit(false); setGeneralMenuOpen(true); }}>☰ MENU</button>
         <div className="game2d-brand"><b>GDR</b> · SUPER ALPHA 2D</div>
         <span className="game2d-tag">PROTOTIPO GIOCABILE</span>
       </header>
@@ -247,20 +255,28 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
         <section className="general-menu-panel">
           <header>
             <div><small>GDR SCI-FI · MENU GENERALE</small><h2>{generalMenuView === "menu" ? "Menu" : generalMenuView === "adventure" ? "Informazioni avventura" : "Versione applicazione"}</h2></div>
-            <button onClick={() => setGeneralMenuOpen(false)} aria-label="Chiudi menu">✕</button>
+            <button onClick={() => { setConfirmExit(false); setGeneralMenuOpen(false); }} aria-label="Chiudi menu">✕</button>
           </header>
           {generalMenuView === "menu" ? (
-            <nav className="general-menu-options" aria-label="Opzioni generali">
-              <button className="general-menu-exit" onClick={onExit}><span>↩</span><span><b>Torna al titolo</b><small>Esci dalla partita e torna all'archivio</small></span></button>
-              <button onClick={() => setGeneralMenuView("adventure")}><span>▤</span><span><b>Informazioni avventura</b><small>Dettagli e stato della release</small></span></button>
-              <button onClick={() => setGeneralMenuView("app")}><span>ⓘ</span><span><b>Versione applicazione</b><small>Informazioni tecniche dell'app</small></span></button>
-            </nav>
+            <>
+              <nav className="general-menu-options" aria-label="Opzioni generali">
+                <button className="general-menu-resume" onClick={() => setGeneralMenuOpen(false)}><span>▶</span><span><b>Riprendi partita</b><small>Chiudi il menu e continua a giocare</small></span></button>
+                <button onClick={() => setGeneralMenuView("adventure")}><span>▤</span><span><b>Informazioni avventura</b><small>Dettagli e stato della release</small></span></button>
+                <button onClick={() => setGeneralMenuView("app")}><span>ⓘ</span><span><b>Versione applicazione</b><small>Informazioni tecniche dell'app</small></span></button>
+                <button className="general-menu-exit" onClick={() => setConfirmExit(true)}><span>↩</span><span><b>Torna al titolo</b><small>Esci dalla partita e torna all'archivio</small></span></button>
+              </nav>
+              {confirmExit && <div className="general-menu-confirm" role="alert">
+                <b>Uscire dalla partita?</b>
+                <p>La sessione corrente non salvata andrà persa. Puoi usare Salva o Quicksave dal menu personaggio prima di uscire.</p>
+                <div><button onClick={() => setConfirmExit(false)}>Resta nella partita</button><button className="confirm-exit-button" onClick={onExit}>Esci al titolo</button></div>
+              </div>}
+            </>
           ) : generalMenuView === "adventure" ? (
             <div className="general-menu-info">
               <div className="general-menu-info-row"><span>AVVENTURA</span><b>{ADVENTURE_TITLE}</b></div>
               <div className="general-menu-info-row"><span>STATO RELEASE</span><b>SUPER ALPHA · DEMO</b></div>
               <p>Prototipo di esplorazione 2D tile-based con combattimento a turni. Questa build serve a verificare interfaccia e ciclo di gioco; non rappresenta una release narrativa completa.</p>
-              <button className="general-menu-back" onClick={() => setGeneralMenuView("menu")}>← Torna al menu</button>
+              <button className="general-menu-back" onClick={() => { setConfirmExit(false); setGeneralMenuView("menu"); }}>← Torna al menu</button>
             </div>
           ) : (
             <div className="general-menu-info">
