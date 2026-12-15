@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import GameDemo from "./GameDemo";
+import SpriteLab from "./SpriteLab";
 import {
   ATTRIBUTE_KEYS,
   CHARACTER_CREATION_RULES,
@@ -217,6 +218,8 @@ export default function App() {
       event.target.value = "";
     }
   }
+
+  if (new URLSearchParams(window.location.search).has("sprite-lab")) return <SpriteLab />;
 
   return showGameDemo && character ? (
     <GameDemo characterName={character.name} onExit={() => setShowGameDemo(false)} />
