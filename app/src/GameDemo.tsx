@@ -1,274 +1,200 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "./game-demo.css";
 
-type Direction = 0 | 1 | 2 | 3;
-type Panel = "attack" | "skills" | "items" | "map" | null;
-type Point = { x: number; y: number };
+type Tile = "wall" | "floor" | "water" | "grass" | "exit";
+type BattleAction = "attack" | "skill" | "item" | "defend";
+type Enemy = { x: number; y: number; name: string; hp: number; maxHp: number };
+type BattleState = { enemyHp: number; playerHp: number; playerMp: number; log: string[]; defending: boolean; ended: boolean };
 
-const MAP = [
-  "###########",
-  "#.........#",
-  "#.###.....#",
-  "#...#..##.#",
-  "###.#.....#",
-  "#...#.###.#",
-  "#.....#...#",
-  "#.##..#...#",
-  "#........#",
-  "###########"
+const MAP: Tile[][] = [
+  ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+  ["wall","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","wall"],
+  ["wall","grass","floor","floor","floor","floor","grass","grass","floor","floor","floor","grass","wall"],
+  ["wall","grass","floor","wall","wall","floor","grass","grass","floor","floor","floor","grass","wall"],
+  ["wall","grass","floor","floor","wall","floor","floor","floor","floor","wall","floor","grass","wall"],
+  ["wall","grass","grass","floor","floor","floor","grass","grass","floor","wall","floor","grass","wall"],
+  ["wall","wall","grass","grass","grass","grass","grass","grass","floor","floor","floor","grass","wall"],
+  ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"]
 ];
-const DELTAS: Record<Direction, Point> = {
-  0: { x: 0, y: -1 }, 1: { x: 1, y: 0 }, 2: { x: 0, y: 1 }, 3: { x: -1, y: 0 }
-};
-const DIR_NAMES = ["NORD", "EST", "SUD", "OVEST"];
-
-function key(p: Point) { return `${p.x},${p.y}`; }
-function isOpen(p: Point) { return MAP[p.y]?.[p.x] === "."; }
+const START = { x: 2, y: 2 };
+const ENEMY_START: Enemy = { x: 10, y: 5, name: "Predone delle rovine", hp: 34, maxHp: 34 };
+const WALKABLE = new Set<Tile>(["floor", "grass", "exit"]);
 
 export default function GameDemo({ characterName, onExit }: { characterName: string; onExit: () => void }) {
-  const [position, setPosition] = useState<Point>({ x: 5, y: 8 });
-  const [facing, setFacing] = useState<Direction>(0);
-  const [visited, setVisited] = useState<string[]>(["5,8"]);
-  const [hp] = useState(86);
-  const [mp, setMp] = useState(42);
-  const [panel, setPanel] = useState<Panel>(null);
-  const [notice, setNotice] = useState("Ti trovi nell'Avamposto abbandonato. Esplora il complesso.");
-  const [attacks, setAttacks] = useState(0);
+  const [position, setPosition] = useState(START);
+  const [hp, setHp] = useState(86);
+  const [mp, setMp] = useState(24);
+  const [potions, setPotions] = useState(2);
+  const [enemy, setEnemy] = useState<Enemy | null>(ENEMY_START);
+  const [battle, setBattle] = useState<BattleState | null>(null);
+  const [message, setMessage] = useState("Avamposto abbandonato. Esplora le rovine e raggiungi il passaggio a est.");
+  const [moves, setMoves] = useState(0);
 
-  const reveal = useCallback((p: Point) => {
-    if (!isOpen(p)) return;
-    const discoveredCell = key(p);
-    setVisited((old) => old.includes(discoveredCell) ? old : [...old, discoveredCell]);
-  }, []);
+  const startBattle = useCallback(() => {
+    if (!enemy || battle) return;
+    setBattle({ enemyHp: enemy.hp, playerHp: hp, playerMp: mp, log: [`${enemy.name} ti sbarra la strada!`, "È il tuo turno."], defending: false, ended: false });
+    setMessage("Un nemico ti ha individuato!");
+  }, [enemy, battle, hp, mp]);
 
-  const move = useCallback((step: number) => {
-    const delta = DELTAS[facing];
-    const target = { x: position.x + delta.x * step, y: position.y + delta.y * step };
-    if (!isOpen(target)) {
-      setNotice("Il passaggio è bloccato. Devi trovare un'altra strada.");
+  const move = useCallback((dx: number, dy: number) => {
+    if (battle) return;
+    const nx = position.x + dx;
+    const ny = position.y + dy;
+    const tile = MAP[ny]?.[nx];
+    if (!tile || !WALKABLE.has(tile)) {
+      setMessage("Il passaggio è bloccato.");
       return;
     }
-    setPosition(target);
-    reveal(target);
-    setNotice(step > 0 ? "Ti sposti in avanti." : "Indietreggi con cautela.");
-  }, [facing, position, reveal]);
+    if (enemy && nx === enemy.x && ny === enemy.y) {
+      startBattle();
+      return;
+    }
+    setPosition({ x: nx, y: ny });
+    setMoves(value => value + 1);
+    setMessage(tile === "exit" ? "Hai raggiunto il passaggio. La demo continua a esplorazione libera." : "Esplorazione in corso.");
+  }, [battle, position, enemy, startBattle]);
 
-  const turn = useCallback((amount: number) => {
-    setFacing((old) => ((old + amount + 4) % 4) as Direction);
-    setNotice(amount < 0 ? "Ruoti a sinistra." : "Ruoti a destra.");
-  }, []);
+  const finishTurn = useCallback((next: BattleState, actionText: string) => {
+    if (next.enemyHp <= 0) {
+      setBattle({ ...next, ended: true, log: [...next.log, actionText, `${enemy?.name ?? "Il nemico"} è stato sconfitto. Vittoria!`] });
+      setHp(next.playerHp);
+      setMp(next.playerMp);
+      setEnemy(null);
+      setMessage("Vittoria! Il passaggio è libero. Puoi tornare a esplorare.");
+      return;
+    }
+    const damage = next.defending ? 3 : 7;
+    const remainingHp = Math.max(0, next.playerHp - damage);
+    const log = [...next.log, actionText, `${enemy?.name ?? "Il nemico"} contrattacca: ${damage} danni.`];
+    if (remainingHp <= 0) {
+      setBattle({ ...next, playerHp: 0, ended: true, log: [...log, "Sei stato sconfitto."] });
+      setHp(0);
+      setMessage("Sei stato sconfitto. La demo può essere riavviata tornando al dossier.");
+    } else {
+      setBattle({ ...next, playerHp: remainingHp, defending: false, log: [...log, "È di nuovo il tuo turno."] });
+      setHp(remainingHp);
+      setMp(next.playerMp);
+    }
+  }, [enemy]);
 
-  const interact = useCallback(() => {
-    const d = DELTAS[facing];
-    const target = { x: position.x + d.x, y: position.y + d.y };
-    if (!isOpen(target)) setNotice("Davanti a te c'è una parete di pietra. Nessuna interazione disponibile.");
-    else setNotice("Non rilevi nulla da attivare in questo punto.");
-  }, [facing, position]);
-
-  const attack = useCallback(() => {
-    setAttacks((n) => n + 1);
-    setMp((n) => Math.max(0, n - 2));
-    setNotice("Colpo di prova eseguito. Il sistema di combattimento è in preparazione.");
-    setPanel(null);
-  }, []);
+  const act = useCallback((action: BattleAction) => {
+    if (!battle || battle.ended) return;
+    if (action === "skill" && battle.playerMp < 6) {
+      setBattle(old => old ? { ...old, log: [...old.log, "MP insufficienti."] } : old);
+      return;
+    }
+    if (action === "item" && potions <= 0) {
+      setBattle(old => old ? { ...old, log: [...old.log, "Non hai pozioni."] } : old);
+      return;
+    }
+    let next = { ...battle, log: [...battle.log] };
+    let text = "";
+    if (action === "attack") {
+      next.enemyHp = Math.max(0, next.enemyHp - 10);
+      text = "Attacco: infliggi 10 danni.";
+    } else if (action === "skill") {
+      next.enemyHp = Math.max(0, next.enemyHp - 18);
+      next.playerMp -= 6;
+      text = "Impulso energetico: infliggi 18 danni. -6 MP.";
+    } else if (action === "item") {
+      next.playerHp = Math.min(86, next.playerHp + 28);
+      setPotions(value => value - 1);
+      text = "Usi una pozione e recuperi fino a 28 HP.";
+    } else {
+      next.defending = true;
+      text = "Ti metti in difesa: il prossimo attacco sarà ridotto.";
+    }
+    finishTurn(next, text);
+  }, [battle, potions, finishTurn]);
 
   const handleKey = useCallback((event: KeyboardEvent) => {
-    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "w", "a", "s", "d", " "].includes(event.key)) event.preventDefault();
-    if (event.key === "ArrowUp" || event.key.toLowerCase() === "w") move(1);
-    else if (event.key === "ArrowDown" || event.key.toLowerCase() === "s") move(-1);
-    else if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") turn(-1);
-    else if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") turn(1);
-    else if (event.key === " " || event.key.toLowerCase() === "e") interact();
-    else if (event.key.toLowerCase() === "f") attack();
-  }, [attack, interact, move, turn]);
+    if (battle) return;
+    const key = event.key.toLowerCase();
+    const directions: Record<string, [number, number]> = {
+      arrowup: [0,-1], w: [0,-1], arrowdown: [0,1], s: [0,1],
+      arrowleft: [-1,0], a: [-1,0], arrowright: [1,0], d: [1,0]
+    };
+    const delta = directions[key];
+    if (delta) {
+      event.preventDefault();
+      move(delta[0], delta[1]);
+    }
+  }, [battle, move]);
 
   useEffect(() => {
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [handleKey]);
 
-  const depthView = useMemo(() => {
-    const forward = DELTAS[facing];
-    const left = DELTAS[((facing + 3) % 4) as Direction];
-    const right = DELTAS[((facing + 1) % 4) as Direction];
-    const visible = [];
-    for (let distance = 1; distance <= 4; distance += 1) {
-      const cell = { x: position.x + forward.x * distance, y: position.y + forward.y * distance };
-      const open = isOpen(cell);
-      visible.push({
-        distance,
-        open,
-        leftOpen: open && isOpen({ x: cell.x + left.x, y: cell.y + left.y }),
-        rightOpen: open && isOpen({ x: cell.x + right.x, y: cell.y + right.y })
-      });
-      if (!open) break;
-    }
-    return visible;
-  }, [facing, position]);
+  const mapRows = useMemo(() => MAP.map((row, y) => row.map((tile, x) => {
+    const isPlayer = position.x === x && position.y === y;
+    const isEnemy = !!enemy && enemy.x === x && enemy.y === y;
+    return { tile, x, y, isPlayer, isEnemy };
+  })), [position, enemy]);
 
   return (
-    <main className="game-demo">
-      <header className="demo-topbar">
-        <button className="demo-back" onClick={onExit}>← Scheda personaggio</button>
-        <div className="demo-title"><span className="demo-mark">G</span><span>GDR SCI-FI <b>· SUPER ALPHA</b></span></div>
-        <span className="demo-build">PROTOTIPO 0.1 · LOCALE</span>
+    <main className="game2d">
+      <header className="game2d-top">
+        <button className="game2d-back" onClick={onExit}>← Dossier</button>
+        <div className="game2d-brand"><b>GDR</b> · SUPER ALPHA 2D</div>
+        <span className="game2d-tag">PROTOTIPO GIOCABILE</span>
       </header>
 
-      <section className="demo-hud">
-        <div className="demo-player">
-          <div className="demo-avatar">{characterName.trim().slice(0, 1).toUpperCase()}</div>
-          <div className="demo-vitals">
-            <strong>{characterName}</strong><small>LV 01 · ESPLORATORE</small>
-            <div className="vital-line"><span>HP</span><i><b className="hp-fill" style={{ width: hp + "%" }} /></i><em>{hp}/100</em></div>
-            <div className="vital-line"><span>MP</span><i><b className="mp-fill" style={{ width: mp + "%" }} /></i><em>{mp}/100</em></div>
-          </div>
+      <section className="game2d-hud">
+        <div className="game2d-identity"><span className="game2d-avatar">{characterName.trim().slice(0,1).toUpperCase()}</span><div><strong>{characterName}</strong><small>AVVENTURIERO · LIV 01</small></div></div>
+        <div className="game2d-bars">
+          <div className="game2d-bar"><span>HP</span><i><b className="hp" style={{width: `${Math.max(0,hp)/86*100}%`}} /></i><em>{hp}/86</em></div>
+          <div className="game2d-bar"><span>MP</span><i><b className="mp" style={{width: `${mp/24*100}%`}} /></i><em>{mp}/24</em></div>
         </div>
-        <button className="demo-map" onClick={() => setPanel(panel === "map" ? null : "map")} aria-label="Apri minimappa">
-          <span className="map-label">MINIMAPPA <small>ESPLORAZIONE</small></span>
-          <span className="map-grid">{MAP.map((line, y) => line.split("").map((cell, x) => {
-            const id = `${x},${y}`;
-            const seen = visited.includes(id);
-            return <i key={id} className={id === key(position) ? `map-cell player-cell facing-${facing}` : cell === "#" ? (seen ? "map-cell map-wall seen" : "map-cell map-hidden") : seen ? "map-cell map-floor" : "map-cell map-hidden"} />;
-          }))}</span>
-        </button>
+        <div className="game2d-inventory"><span>POZIONI</span><b>✚ {potions}</b></div>
       </section>
 
-      <section className="demo-world" aria-label="Visuale in prima persona">
-        <div className="world-meta"><span>AVAMPOSTO ABBANDONATO</span><span>{DIR_NAMES[facing]} · {position.x + 1}:{position.y + 1}</span></div>
-        <div className="dungeon-view">
-          <svg className="dungeon-svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Corridoio dungeon in prospettiva dinamica, con profondità e passaggi laterali">
-            <defs>
-              <linearGradient id="corridorCeiling" x2="0" y2="1"><stop stopColor="#111a22"/><stop offset="1" stopColor="#46535b"/></linearGradient>
-              <linearGradient id="corridorLeft" x2="1" y2="0"><stop stopColor="#18232b"/><stop offset="1" stopColor="#69747a"/></linearGradient>
-              <linearGradient id="corridorRight" x2="0" y2="0"><stop stopColor="#18232b"/><stop offset="1" stopColor="#626f76"/></linearGradient>
-              <linearGradient id="corridorFloor" x2="0" y2="1"><stop stopColor="#73787a"/><stop offset="1" stopColor="#20282e"/></linearGradient>
-              <linearGradient id="corridorGlass" x2="0" y2="1"><stop stopColor="#a8d1d8" stopOpacity=".8"/><stop offset="1" stopColor="#193747"/></linearGradient>
-              <linearGradient id="corridorDoor" x2="1" y2="0"><stop stopColor="#263943"/><stop offset=".5" stopColor="#87969a"/><stop offset="1" stopColor="#26343d"/></linearGradient>
-              <radialGradient id="corridorGlow"><stop stopColor="#e4c28c" stopOpacity=".28"/><stop offset="1" stopColor="#e4c28c" stopOpacity="0"/></radialGradient>
-              <pattern id="stoneWall" patternUnits="userSpaceOnUse" width="142" height="290"><image href="./assets/dungeon/wall.svg" width="142" height="290" preserveAspectRatio="xMidYMid slice"/></pattern>
-              <pattern id="stoneFloor" patternUnits="userSpaceOnUse" width="440" height="200"><image href="./assets/dungeon/floor.svg" width="440" height="200" preserveAspectRatio="xMidYMid slice"/></pattern>
-              <pattern id="stoneCeiling" patternUnits="userSpaceOnUse" width="490" height="125"><image href="./assets/dungeon/ceiling.svg" width="490" height="125" preserveAspectRatio="xMidYMid slice"/></pattern>
-              <pattern id="stoneShadow" patternUnits="userSpaceOnUse" width="100" height="295"><image href="./assets/dungeon/shadow.svg" width="100" height="295" preserveAspectRatio="xMidYMid slice"/></pattern>
-            </defs>
-            <rect width="1000" height="560" fill="#080f15"/>
-            <polygon points="0,0 1000,0 650,158 350,158" fill="url(#stoneCeiling)"/>
-            <polygon points="0,0 350,158 350,365 0,560" fill="url(#stoneWall)"/>
-            <polygon points="1000,0 650,158 650,365 1000,560" fill="url(#stoneWall)"/>
-            <polygon points="0,560 350,365 650,365 1000,560" fill="url(#stoneFloor)"/>
-            <path d="M0 125 L350 205 M0 275 L350 275 M0 430 L350 330 M1000 125 L650 205 M1000 275 L650 275 M1000 430 L650 330" fill="none" stroke="#111b22" strokeWidth="5" opacity=".72"/>
-            <path d="M0 560 L350 365 M1000 560 L650 365 M120 560 L425 365 M300 560 L465 365 M700 560 L535 365 M880 560 L575 365" fill="none" stroke="#c1c9c8" strokeWidth="2" opacity=".16"/>
-            <path d="M0 0 L350 158 L650 158 L1000 0 M0 560 L350 365 L650 365 L1000 560" fill="none" stroke="#aab5b7" strokeWidth="3" opacity=".22"/>
-            {[...depthView].reverse().map((segment) => {
-              const frames = [
-                { l: 350, t: 158, r: 650, b: 365 },
-                { l: 414, t: 190, r: 586, b: 342 },
-                { l: 452, t: 215, r: 548, b: 320 },
-                { l: 474, t: 232, r: 526, b: 298 }
-              ];
-              const index = segment.distance - 1;
-              const frame = frames[index];
-              const inset = Math.max(5, 15 - index * 2);
-              const il = frame.l + inset;
-              const ir = frame.r - inset;
-              const it = frame.t + inset;
-              const ib = frame.b - inset;
-              return (
-                <g key={segment.distance}>
-                  <path d={`M${frame.l} ${frame.t} H${frame.r} V${frame.b} H${frame.l} Z`} fill="url(#stoneWall)" stroke="#aab5b7" strokeWidth={Math.max(2, 8 - index * 1.4)}/>
-                  {segment.open ? (
-                    <>
-                      <path d={`M${il} ${it} H${ir} V${ib} H${il} Z`} fill="#071018" stroke="#293b45" strokeWidth="3"/>
-                      <path d={`M${il} ${it} L${il + (ir-il)*.22} ${it + (ib-it)*.12} V${ib} H${il} Z`} fill="url(#corridorDoor)" opacity=".92"/>
-                      <path d={`M${ir} ${it} L${ir - (ir-il)*.22} ${it + (ib-it)*.12} V${ib} H${ir} Z`} fill="url(#corridorDoor)" opacity=".92"/>
-                      <path d={`M${il + (ir-il)*.22} ${it + (ib-it)*.12} H${ir - (ir-il)*.22} V${ib - 4} H${il + (ir-il)*.22} Z`} fill="url(#stoneShadow)"/>
-                      <path d={`M${frame.l + 5} ${frame.t + 7} L${il} ${it} M${frame.r - 5} ${frame.t + 7} L${ir} ${it}`} stroke="#d4d9d4" strokeOpacity=".35" strokeWidth="3"/>
-                      {segment.leftOpen && (
-                        <g>
-                          <path d={`M${frame.l+8} ${frame.t+30} l-${Math.max(8, 24-index*4)} ${Math.max(8, 18-index*3)} v${Math.max(22, 72-index*12)} l${Math.max(8, 24-index*4)} -${Math.max(5, 10-index*2)} Z`} fill="#050c12" stroke="#9eaaab" strokeWidth="2"/>
-                          <path d={`M${frame.l+10} ${frame.t+38} l-${Math.max(5, 14-index*2)} ${Math.max(6, 12-index*2)} v${Math.max(14, 48-index*8)}`} stroke="#d0b27d" strokeWidth="2" opacity=".7"/>
-                        </g>
-                      )}
-                      {segment.rightOpen && (
-                        <g>
-                          <path d={`M${frame.r-8} ${frame.t+30} l${Math.max(8, 24-index*4)} ${Math.max(8, 18-index*3)} v${Math.max(22, 72-index*12)} l-${Math.max(8, 24-index*4)} -${Math.max(5, 10-index*2)} Z`} fill="#050c12" stroke="#9eaaab" strokeWidth="2"/>
-                          <path d={`M${frame.r-10} ${frame.t+38} l${Math.max(5, 14-index*2)} ${Math.max(6, 12-index*2)} v${Math.max(14, 48-index*8)}`} stroke="#d0b27d" strokeWidth="2" opacity=".7"/>
-                        </g>
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <path d={`M${il} ${it} H${ir} V${ib} H${il} Z`} fill="url(#stoneWall)" stroke="#25343d" strokeWidth="4"/>
-                      <path d={`M${il+5} ${it+5} L${ir-5} ${ib-5} M${ir-5} ${it+5} L${il+5} ${ib-5}`} stroke="#0a1117" strokeOpacity=".28" strokeWidth="2"/>
-                    </>
-                  )}
-                </g>
-              );
-            })}
-            <ellipse cx="500" cy="275" rx="340" ry="230" fill="url(#corridorGlow)"/>
-            <g fill="#9a6337" stroke="#d09a5e" strokeWidth="3">
-              <path d="M76 117 l27 -25 18 29 -28 22z"/>
-              <path d="M879 117 l27 -25 18 29 -28 22z"/>
-            </g>
-            <path d="M0 0 L350 158 M1000 0 L650 158" stroke="#080d12" strokeWidth="10" opacity=".65"/>
-          </svg>
-          <div className="world-vignette" />
-          <div className="world-crosshair">+</div>
-        </div>
-        <div className="demo-message" aria-live="polite"><span>COMUNICAZIONE</span>{notice}</div>
-      </section>
-
-      <section className="demo-controls">
-        <div className="move-cluster">
-          <span className="control-caption">MOVIMENTO <small>WASD / FRECCE</small></span>
-          <div className="direction-pad">
-            <span />
-            <button onClick={() => move(1)} aria-label="Avanti">↑</button>
-            <span />
-            <button onClick={() => turn(-1)} aria-label="Ruota a sinistra">↶</button>
-            <button onClick={() => move(-1)} aria-label="Indietro">↓</button>
-            <button onClick={() => turn(1)} aria-label="Ruota a destra">↷</button>
+      {!battle ? (
+        <section className="game2d-explore">
+          <div className="game2d-map-heading"><span>AVAMPOSTO ABBANDONATO</span><small>POSIZIONE {position.x + 1}:{position.y + 1} · PASSI {moves}</small></div>
+          <div className="game2d-map-wrap">
+            <div className="game2d-map" style={{gridTemplateColumns: `repeat(${MAP[0].length}, minmax(0, 1fr))`}}>
+              {mapRows.flat().map(cell => <div key={`${cell.x}-${cell.y}`} className={`tile tile-${cell.tile}`}>
+                {cell.isPlayer && <span className="sprite-player" aria-label="Protagonista">{characterName.trim().slice(0,1).toUpperCase()}</span>}
+                {cell.isEnemy && <span className="sprite-enemy" aria-label="Nemico">♟</span>}
+              </div>)}
+            </div>
           </div>
-        </div>
-        <div className="action-cluster">
-          <span className="control-caption">AZIONI <small>F ATTACCO · E INTERAZIONE</small></span>
-          <div className="action-buttons">
-            <button onClick={attack}><b>⚔</b><span>Attacco</span></button>
-            <button onClick={() => { setPanel(panel === "skills" ? null : "skills"); }}><b>✧</b><span>Abilità</span></button>
-            <button onClick={() => setPanel(panel === "items" ? null : "items")}><b>▣</b><span>Items</span></button>
-            <button onClick={interact}><b>◉</b><span>Usa</span></button>
+          <p className="game2d-message" aria-live="polite">{message}</p>
+          <div className="game2d-explore-controls">
+            <div className="game2d-dpad" aria-label="Controlli movimento">
+              <button onClick={() => move(0,-1)} aria-label="Muovi a nord">▲</button>
+              <button onClick={() => move(-1,0)} aria-label="Muovi a ovest">◀</button>
+              <button onClick={() => move(0,1)} aria-label="Muovi a sud">▼</button>
+              <button onClick={() => move(1,0)} aria-label="Muovi a est">▶</button>
+            </div>
+            <div className="game2d-hint"><b>ESPLORAZIONE</b><span>Frecce direzionali o WASD</span><span>Raggiungi il nemico sulla mappa per iniziare lo scontro.</span></div>
           </div>
-        </div>
-      </section>
-
-      {panel && <div className="demo-panel-backdrop" onClick={() => setPanel(null)}>
-        <section className={`demo-panel ${panel === "map" ? "demo-map-panel" : ""}`} onClick={(event) => event.stopPropagation()}>
-          <button className="panel-close" onClick={() => setPanel(null)}>×</button>
-          <span className="panel-kicker">INTERFACCIA CONTESTUALE</span>
-          <h2>{panel === "map" ? "Mappa del settore" : panel === "skills" ? "Abilità" : panel === "items" ? "Inventario" : "Combattimento"}</h2>
-          {panel === "map" ? (
-            <>
-              <p className="expanded-map-caption">SETTORE ESPLORATO · {visited.length} CELLE SCOPERTE</p>
-              <div className="expanded-map-grid" aria-label="Mappa delle celle esplorate">
-                {MAP.map((line, y) => line.split("").map((cell, x) => {
-                  const id = `${x},${y}`;
-                  const seen = visited.includes(id);
-                  const className = id === key(position)
-                    ? `map-cell player-cell facing-${facing}`
-                    : cell === "#" ? (seen ? "map-cell map-wall seen" : "map-cell map-hidden")
-                    : seen ? "map-cell map-floor" : "map-cell map-hidden";
-                  return <i key={id} className={className} />;
-                }))}
-              </div>
-              <p className="expanded-map-legend"><span><i className="legend-player" /> Tu</span><span><i className="legend-floor" /> Esplorato</span><span><i className="legend-hidden" /> Ignoto</span></p>
-            </>
-          ) :
-            panel === "skills" ? <p>Le abilità del personaggio verranno collegate al sistema competenze. Punti MP disponibili: {mp}.</p> :
-            panel === "items" ? <p>Inventario vuoto. Gli oggetti raccolti appariranno qui.</p> :
-            <p>Attacchi di prova eseguiti: {attacks}. Il combattimento completo non è ancora implementato.</p>}
-          <button className="panel-action" onClick={() => setPanel(null)}>Chiudi</button>
         </section>
-      </div>}
-      <footer className="demo-footer"><span>ALPHA DIMOSTRATIVA · DATI NON PERSISTENTI</span><span>Movimento su griglia · visuale fissa · HUD responsive</span></footer>
+      ) : (
+        <section className="battle-screen">
+          <div className="battle-heading"><span>INCONTRO · COMBATTIMENTO A TURNI</span><small>{battle.ended ? "SCONTRO CONCLUSO" : "TURNO DEL GIOCATORE"}</small></div>
+          <div className="battle-arena">
+            <div className="battle-enemy">
+              <div className="battle-monster">♟</div><strong>{enemy?.name ?? "Nemico"}</strong>
+              <div className="battle-hp"><i><b style={{width: `${battle.enemyHp/34*100}%`}} /></i><small>{battle.enemyHp} / 34 HP</small></div>
+            </div>
+            <div className="battle-hero"><span className="battle-hero-sprite">{characterName.trim().slice(0,1).toUpperCase()}</span><strong>{characterName}</strong><small>HP {battle.playerHp} · MP {battle.playerMp}</small></div>
+          </div>
+          <div className="battle-bottom">
+            <div className="battle-log" aria-live="polite">{battle.log.slice(-4).map((line, index) => <p key={index}>{line}</p>)}</div>
+            <div className="battle-actions">
+              {battle.ended ? <button className="battle-action primary" onClick={() => {setBattle(null);setMessage(battle.playerHp > 0 ? "Lo scontro è terminato. Prosegui l'esplorazione." : "Sconfitta. Puoi tornare al dossier.");}}>Torna alla mappa</button> : <>
+                <button className="battle-action primary" onClick={() => act("attack")}>⚔ Attacca</button>
+                <button className="battle-action" onClick={() => act("skill")}>✦ Abilità · 6 MP</button>
+                <button className="battle-action" onClick={() => act("item")}>✚ Pozione · {potions}</button>
+                <button className="battle-action" onClick={() => act("defend")}>▣ Difendi</button>
+              </>}
+            </div>
+          </div>
+        </section>
+      )}
+      <footer className="game2d-footer"><span>2D TILEMAP · TURNO A TURNI</span><span>DEMO LOCALE · PROGRESSI NON PERSISTENTI</span></footer>
     </main>
   );
 }
