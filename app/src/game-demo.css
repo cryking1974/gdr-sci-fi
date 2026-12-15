@@ -150,3 +150,13 @@
 .game2d-map{--tile-size:clamp(38px,6.2vw,68px);position:absolute;left:0;top:0;display:grid;grid-template-rows:repeat(8,var(--tile-size));gap:3px;width:calc(13 * var(--tile-size));height:calc(8 * var(--tile-size));max-height:none;aspect-ratio:auto;padding:8px;transform:translate(calc(50% - (var(--player-x) + .5) * (var(--tile-size) + 3px) - 8px),calc(50% - (var(--player-y) + .5) * (var(--tile-size) + 3px) - 8px));transition:transform .16s ease-out}
 .game2d-map .tile{width:var(--tile-size);height:var(--tile-size)}
 @media(max-width:600px){.game2d-map{--tile-size:clamp(34px,10vw,48px)}}
+
+/* Menu partita: banner in primo piano, mondo sfocato sullo sfondo */
+.game-overlay{background:rgba(4,9,7,.48);backdrop-filter:blur(8px) brightness(.48);-webkit-backdrop-filter:blur(8px) brightness(.48)}
+.inventory-banner{width:min(980px,100%);max-height:min(88dvh,780px);overflow:auto}
+.save-menu{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 4px;border-bottom:1px solid #53634c}
+.save-menu button{flex:1 1 130px;min-height:42px;padding:10px 12px;border:1px solid #788765;border-radius:7px;background:#1a2a20;color:#e9e4c9;font:10px ui-monospace,monospace;letter-spacing:1px;cursor:pointer}
+.save-menu button:hover{background:#344a35;border-color:#d1bd7c}
+.save-menu button.return-title{border-color:#9c6657;background:#39251f;color:#f1d4c8}
+.save-feedback{margin:8px 0 0;color:#e5d49a;font-size:11px}
+@media(max-width:520px){.save-menu button{flex:1 1 calc(50% - 8px);font-size:9px}.inventory-banner{padding:14px}}

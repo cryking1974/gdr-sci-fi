@@ -417,6 +417,8 @@ Questa decisione sostituisce la precedente direzione di esplorazione in prima pe
 - L'area di gioco è l'elemento visivo dominante e l'avatar resta proporzionato e poco ingombrante. L'HUD comprende indicatori HP/MP, minimappa in alto a destra e comandi di movimento e azione nella fascia inferiore; la disposizione si adatta alla dimensione del dispositivo.
 - La minimappa è sempre disponibile durante l'esplorazione e mostra soltanto le aree conosciute. La scoperta procede con il movimento, una casella alla volta.
 - Selezionando la minimappa si apre una mappa più ampia delle zone già esplorate.
+- Il menu inventario/equipaggiamento si apre come banner/overlay sopra la schermata di gioco: la scena sottostante resta visibile ma sfocata e inattiva; chiudendo il banner si riprende immediatamente il controllo.
+- Nel menu di gioco sono disponibili le azioni Salva, Carica, Quicksave e Torna al titolo. Nella SUPER ALPHA i salvataggi sono locali al dispositivo; la persistenza cloud e la gestione dei salvataggi multipli saranno definite con il sistema account.
 - Il personaggio conserva il proprio orientamento sulla mappa; l'interfaccia deve renderlo riconoscibile.
 - L'esplorazione può includere porte, oggetti, PNG, nemici, terminali, punti d'interesse, missioni, sotto-missioni, enigmi, trappole, risorse e percorsi alternativi. Non ogni area deve contenere un combattimento.
 
