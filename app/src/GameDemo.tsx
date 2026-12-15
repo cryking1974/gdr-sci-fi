@@ -30,6 +30,8 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   const [battle, setBattle] = useState<BattleState | null>(null);
   const [message, setMessage] = useState("Avamposto abbandonato. Esplora le rovine e raggiungi il passaggio a est.");
   const [moves, setMoves] = useState(0);
+  const [heroFacing, setHeroFacing] = useState<"front" | "left" | "right" | "back">("front");
+  const [heroFrame, setHeroFrame] = useState(0);
 
   const startBattle = useCallback(() => {
     if (!enemy || battle) return;
@@ -39,6 +41,8 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
 
   const move = useCallback((dx: number, dy: number) => {
     if (battle) return;
+    setHeroFacing(dx < 0 ? "left" : dx > 0 ? "right" : dy < 0 ? "back" : "front");
+    setHeroFrame(value => (value + 1) % 4);
     const nx = position.x + dx;
     const ny = position.y + dy;
     const tile = MAP[ny]?.[nx];
@@ -156,7 +160,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
           <div className="game2d-map-wrap">
             <div className="game2d-map" style={{gridTemplateColumns: `repeat(${MAP[0].length}, minmax(0, 1fr))`}}>
               {mapRows.flat().map(cell => <div key={`${cell.x}-${cell.y}`} className={`tile tile-${cell.tile}`}>
-                {cell.isPlayer && <span className="sprite-player" aria-label={`Protagonista ${characterName}`}><i className="hero-pixel-sprite"><b className="hero-head" /><b className="hero-scarf" /><b className="hero-armor" /><b className="hero-sword" /></i></span>}
+                {cell.isPlayer && <span className={`sprite-player facing-${heroFacing}`} aria-label={`Protagonista ${characterName}`}><i className="hero-atlas-frame" style={{ "--frame-x": heroFrame, "--frame-y": heroFacing === "front" ? 0 : heroFacing === "left" ? 1 : heroFacing === "right" ? 2 : 3 } as React.CSSProperties} /></span>}
                 {cell.isEnemy && <span className="sprite-enemy" aria-label="Nemico">♟</span>}
               </div>)}
             </div>
@@ -180,7 +184,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
               <div className="battle-monster"><i>☠</i><b /><span /></div><strong>{enemy?.name ?? "Nemico"}</strong>
               <div className="battle-hp"><i><b style={{width: `${battle.enemyHp/34*100}%`}} /></i><small>{battle.enemyHp} / 34 HP</small></div>
             </div>
-            <div className="battle-hero"><span className="battle-hero-sprite" aria-label={`Protagonista ${characterName}`}><i className="hero-pixel-sprite"><b className="hero-head" /><b className="hero-scarf" /><b className="hero-armor" /><b className="hero-sword" /></i></span><strong>{characterName}</strong><small>HP {battle.playerHp} · MP {battle.playerMp}</small></div>
+            <div className="battle-hero"><span className="battle-hero-sprite facing-left" aria-label={`Protagonista ${characterName}`}><i className="hero-atlas-frame" style={{ "--frame-x": 0, "--frame-y": 1 } as React.CSSProperties} /></span><strong>{characterName}</strong><small>HP {battle.playerHp} · MP {battle.playerMp}</small></div>
           </div>
           <div className="battle-bottom">
             <div className="battle-log" aria-live="polite">{battle.log.slice(-4).map((line, index) => <p key={index}>{line}</p>)}</div>
