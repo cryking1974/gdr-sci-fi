@@ -156,7 +156,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
           <div className="game2d-map-wrap">
             <div className="game2d-map" style={{gridTemplateColumns: `repeat(${MAP[0].length}, minmax(0, 1fr))`}}>
               {mapRows.flat().map(cell => <div key={`${cell.x}-${cell.y}`} className={`tile tile-${cell.tile}`}>
-                {cell.isPlayer && <span className="sprite-player" aria-label="Protagonista">{characterName.trim().slice(0,1).toUpperCase()}</span>}
+                {cell.isPlayer && <span className="sprite-player" aria-label={`Protagonista ${characterName}`}><i className="hero-pixel-sprite"><b className="hero-head" /><b className="hero-scarf" /><b className="hero-armor" /><b className="hero-sword" /></i></span>}
                 {cell.isEnemy && <span className="sprite-enemy" aria-label="Nemico">♟</span>}
               </div>)}
             </div>
@@ -180,7 +180,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
               <div className="battle-monster"><i>☠</i><b /><span /></div><strong>{enemy?.name ?? "Nemico"}</strong>
               <div className="battle-hp"><i><b style={{width: `${battle.enemyHp/34*100}%`}} /></i><small>{battle.enemyHp} / 34 HP</small></div>
             </div>
-            <div className="battle-hero"><span className="battle-hero-sprite"><i>{characterName.trim().slice(0,1).toUpperCase()}</i></span><strong>{characterName}</strong><small>HP {battle.playerHp} · MP {battle.playerMp}</small></div>
+            <div className="battle-hero"><span className="battle-hero-sprite" aria-label={`Protagonista ${characterName}`}><i className="hero-pixel-sprite"><b className="hero-head" /><b className="hero-scarf" /><b className="hero-armor" /><b className="hero-sword" /></i></span><strong>{characterName}</strong><small>HP {battle.playerHp} · MP {battle.playerMp}</small></div>
           </div>
           <div className="battle-bottom">
             <div className="battle-log" aria-live="polite">{battle.log.slice(-4).map((line, index) => <p key={index}>{line}</p>)}</div>
