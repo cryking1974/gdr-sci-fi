@@ -218,9 +218,10 @@ Nessun atlas viene considerato definitivo o integrato automaticamente solo perch
 
 ## Prima integrazione del protagonista nella demo
 
-**Integrato nel branch `feature/hero-sprite-integration`:**
+**Integrato in `main` tramite PR #2 (`e9582f10b374874581bb3f8961a7760352037382`):**
 - l'atlas allegato alla Issue #1 viene usato come sorgente grafica del protagonista;
 - le righe sono selezionate come fronte, sinistra, destra e retro;
+- l'integrazione è stata unita in `main`; il branch di feature non è il riferimento dello stato corrente;
 - il movimento aggiorna il fotogramma mostrato;
 - il personaggio mantiene il rapporto nativo 2:3 delle celle, sia sulla mappa sia nella schermata di combattimento;
 - la demo carica l'immagine dall'allegato GitHub della Issue. In una fase successiva sarà opportuno copiarla anche nella cartella degli asset versionati del repository, così da non dipendere dall'URL dell'allegato.
