@@ -294,9 +294,9 @@ export default function GameDemo({ character, onExit }: { character: Character; 
       </div>}
       {inventoryOpen && <div className="game-overlay" role="dialog" aria-modal="true" aria-label="Scheda personaggio"><section className="inventory-panel inventory-banner character-overlay-panel">
         <header><div><small>SCHEDA PERSONAGGIO · MENU PARTITA</small><h2>{characterName}</h2></div><button onClick={() => { setConfirmExit(false); setInventoryOpen(false); }} aria-label="Chiudi scheda">✕</button></header>
-        <nav className="save-menu" aria-label="Gestione partita"><button onClick={() => saveGame(false)}>SALVA</button><button onClick={() => loadGame(false)}>CARICA</button><button onClick={() => saveGame(true)}>QUICKSAVE</button><button className="return-title" onClick={() => setConfirmExit(true)}>TORNA AL TITOLO</button></nav>
+        <nav className="save-menu" aria-label="Gestione partita"><button onClick={() => saveGame(false)}>SALVA</button><button onClick={() => loadGame(false)}>CARICA</button><button onClick={() => saveGame(true)}>QUICKSAVE</button></nav>
         {saveMessage && <p className="save-feedback" role="status">{saveMessage}</p>}
-        {confirmExit && <div className="general-menu-confirm inventory-exit-confirm" role="alert"><b>Uscire dalla partita?</b><p>La sessione corrente non salvata andrà persa. Puoi salvare o caricare prima di uscire.</p><div><button onClick={() => setConfirmExit(false)}>Resta nella partita</button><button className="confirm-exit-button" onClick={onExit}>Esci al titolo</button></div></div>}
+        
         <div className="character-overlay-layout">
           <nav className="character-overlay-tabs" aria-label="Sezioni personaggio">
             <button className={characterTab==="hero"?"active":""} onClick={()=>setCharacterTab("hero")}>Eroe</button>
