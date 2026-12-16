@@ -80,18 +80,6 @@ export default function App() {
   const remainingPoints = CHARACTER_CREATION_RULES.totalPoints - spentPoints;
   const allocationValid = remainingPoints === 0;
   const creationCatalogAreas = Array.from(new Set(COMPETENCY_CATALOG.map((entry) => entry.area)));
-  const creationCatalog = creationCatalogFilter
-    ? COMPETENCY_CATALOG.filter((entry) => entry.area === creationCatalogFilter)
-    : [];
-
-    function toggleInitialCompetency(id: string) {
-    setSelectedCompetencyIds((current) => {
-      if (current.includes(id)) return current.filter((entry) => entry !== id);
-      if (current.length >= CHARACTER_CREATION_RULES.maximumInitialCompetencies) return current;
-      return [...current, id];
-    });
-  }
-
   function changeAllocation(key: AttributeKey, delta: number) {
     setAllocation((current) => {
       const nextValue = current[key] + delta;
