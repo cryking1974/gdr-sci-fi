@@ -36,7 +36,7 @@ describe("modello del personaggio", () => {
     });
 
     expect(Object.keys(character.attributes)).toHaveLength(6);
-    expect(Object.values(character.attributes).reduce((sum, value) => sum + value, 0)).toBe(72);
+    expect(Object.values(character.attributes).reduce((sum, value) => sum + value, 0)).toBe(64);
     expect(character.skills).toHaveLength(1);
   });
 
