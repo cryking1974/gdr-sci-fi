@@ -19,8 +19,9 @@ export type Attributes = Record<AttributeKey, number>;
 
 export const CHARACTER_CREATION_RULES = {
   // Valori di prova, da bilanciare con il Game Designer.
-  totalPoints: 72,
-  minimumPerAttribute: 6,
+  totalPoints: 64,
+  startingPerAttribute: 7,
+  minimumPerAttribute: 1,
   maximumAtCreation: 18,
   minimumInitialCompetencies: 1,
   maximumInitialCompetencies: 1
@@ -37,12 +38,17 @@ export interface CharacterSkill {
   catalogId?: string;
   /** Provenienza della competenza: scelta iniziale o acquisita durante il gioco. */
   origin?: "starting" | "acquired";
+  initialType?: "native" | "alternative";
+  level?: number;
+  bonus?: number;
 }
 
 export interface Character {
   schemaVersion: 1;
   id: string;
   name: string;
+  sex?: string;
+  background?: string;
   attributes: Attributes;
   skills: CharacterSkill[];
 }
@@ -50,6 +56,8 @@ export interface Character {
 export interface CreateCharacterInput {
   id: string;
   name: string;
+  sex?: string;
+  background?: string;
   attributes: Attributes;
   skills?: CharacterSkill[];
 }
@@ -144,6 +152,15 @@ function validateSkills(value: unknown): asserts value is CharacterSkill[] {
     if (candidate.origin !== undefined && candidate.origin !== "starting" && candidate.origin !== "acquired") {
       throw new CharacterValidationError("La provenienza della competenza non è valida.");
     }
+    if (candidate.initialType !== undefined && candidate.initialType !== "native" && candidate.initialType !== "alternative") {
+      throw new CharacterValidationError("Il tipo di competenza iniziale non è valido.");
+    }
+    if (candidate.level !== undefined && (!Number.isInteger(candidate.level) || candidate.level < 1)) {
+      throw new CharacterValidationError("Il livello della competenza deve essere un intero positivo.");
+    }
+    if (candidate.bonus !== undefined && (!Number.isInteger(candidate.bonus))) {
+      throw new CharacterValidationError("Il bonus della competenza deve essere un numero intero.");
+    }
   }
 }
 
@@ -159,6 +176,8 @@ export function createCharacter(input: CreateCharacterInput): Character {
     schemaVersion: 1,
     id: input.id.trim(),
     name: input.name.trim(),
+    ...(input.sex ? { sex: input.sex.trim() } : {}),
+    ...(input.background ? { background: input.background.trim() } : {}),
     attributes: { ...input.attributes },
     skills: skills.map((skill) => ({ ...skill }))
   };
@@ -241,6 +260,8 @@ export function deserializeCharacter(serialized: string): Character {
   return createCharacter({
     id: candidate.id as string,
     name: candidate.name as string,
+    sex: typeof candidate.sex === "string" ? candidate.sex : undefined,
+    background: typeof candidate.background === "string" ? candidate.background : undefined,
     attributes: candidate.attributes as Attributes,
     skills: candidate.skills as CharacterSkill[]
   });
