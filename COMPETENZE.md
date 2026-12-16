@@ -1,12 +1,12 @@
-# Competenze, specializzazioni e azioni
+# Competenze, specializzazioni e progressione
 
-> Documento di progettazione del sistema di competenze. Registra le decisioni confermate dal Game Designer e separa da esse le proposte e i parametri ancora da definire.
+> Documento di progettazione del sistema di competenze. Distingue le decisioni confermate dal Game Designer dagli esempi e dai parametri ancora da definire.
 >
-> Stato: modello concettuale approvato nei principi. Catalogo, progressione numerica e formule non ancora definiti. Nessuna regola numerica contenuta negli esempi è da considerare approvata.
+> Stato: principi del modello e direzione della progressione confermati. Formule, soglie XP, catalogo definitivo e dettagli di bilanciamento ancora da definire.
 
 ## 1. Obiettivo
 
-Il motore deve offrire un sistema standard di competenze, condiviso tra i generi e le ambientazioni del progetto. Il giocatore non deve creare liberamente competenze scrivendo nomi arbitrari nella scheda.
+Il motore deve offrire un sistema standard di competenze, condiviso tra generi e ambientazioni. Le competenze rappresentano capacità sviluppate dal personaggio e possono essere utilizzate in combattimento, esplorazione, interazione e in altri contesti previsti dal capitolo.
 
 Il sistema deve mantenere una struttura riconoscibile e stabile, consentendo ai singoli capitoli di adattare specializzazioni, strumenti e applicazioni al proprio mondo narrativo.
 
@@ -21,7 +21,7 @@ La struttura concettuale è:
 3. **Specializzazione:** declinazione della competenza nel contesto di un genere o di un'ambientazione, per esempio archi, armi da fuoco o armi energetiche.
 4. **Applicazione/azione:** operazione concreta prevista dalle regole del capitolo, con eventuali requisiti e risultati.
 
-Le aree e le competenze costituiscono il nucleo comune. Le specializzazioni sono definite in relazione all'ambientazione. Le applicazioni sono contenuti/regole del capitolo e non devono richiedere eccezioni ad hoc nel codice centrale.
+Le aree e le competenze costituiscono il nucleo comune. Le specializzazioni sono definite in relazione all'ambientazione. Le applicazioni sono contenuti e regole del capitolo e non devono richiedere eccezioni ad hoc nel codice centrale.
 
 ### Esempio illustrativo: combattimento a distanza
 
@@ -34,66 +34,103 @@ Le aree e le competenze costituiscono il nucleo comune. Le specializzazioni sono
 
 L'esempio descrive la struttura, non un catalogo approvato né regole di combattimento definitive.
 
-## 3. Competenze iniziali e competenze acquisite
+## 3. Competenze suggerite e scelta libera alla creazione
 
-La competenza scelta durante la creazione è **iniziale, ma non nativa**. "Iniziale" indica soltanto che il personaggio la possiede dall'inizio della partita. Non implica talento innato, superiorità o bonus speciale.
+Durante la creazione del personaggio, il sistema individua competenze coerenti con il profilo del personaggio. Gli **attributi e le abilità più sviluppate** contribuiscono a determinare quali competenze suggerire.
 
-Le competenze potranno essere acquisite anche durante il gioco, attraverso meccanismi di progressione ancora da progettare.
+Le competenze suggerite rappresentano le inclinazioni e le capacità più naturali del personaggio e partono con una condizione iniziale migliore.
 
-### Decisione aggiornata
+Il giocatore mantiene comunque la libertà di scegliere una competenza diversa da quelle suggerite. Questa scelta è consentita, ma comporta uno svantaggio iniziale: la competenza scelta fuori dalle proposte coerenti parte meno sviluppata e con un valore numerico inferiore.
 
-La precedente ipotesi secondo cui le competenze native dovessero essere più potenti di quelle acquisite è sospesa e non va implementata. Non consideriamo la competenza iniziale come una categoria nativa.
+### Esempio iniziale, non ancora bilanciato
 
-### Da definire
+| Tipo di scelta | Livello iniziale d'esempio | Valore iniziale d'esempio |
+|---|---:|---:|
+| Competenza suggerita (nativa) | 3 | +2 |
+| Competenza scelta liberamente fuori dai suggerimenti (alternativa) | 1 | 0 |
 
-- Come si acquisiscono nuove competenze durante il gioco.
-- Se esistano differenze meccaniche tra competenze possedute dall'inizio e competenze apprese successivamente.
-- Come vengono gestiti livelli, addestramento e progressione.
+L'esempio rende esplicita la differenza iniziale di un livello e di un punto nel valore numerico. I valori 3, 2, +2 e +1 sono riferimenti di progettazione e non costituiscono ancora una scala definitiva.
 
-Nessun bonus o vantaggio è attualmente associato alla provenienza iniziale.
-## 4. Livello numerico e fascia descrittiva
+La scelta libera non rende la competenza inutilizzabile né la esclude dalla progressione: il personaggio potrà svilupparla attraverso il gioco.
 
-Ogni competenza possiede un **livello numerico**, utilizzato dalle regole per verificare requisiti e determinare gli effetti.
+## 4. Livello, valore numerico e punti esperienza
 
-Può inoltre avere una **fascia descrittiva** (per esempio principiante, praticante, esperto, specialista, maestro).
+Ogni competenza deve possedere tre elementi distinti:
 
-La fascia descrittiva è esclusivamente scenica e comunicativa: non produce autonomamente bonus, malus, modificatori o requisiti. Il suo rapporto con gli intervalli numerici resta da definire.
+- **Livello della competenza:** indica il grado di sviluppo e padronanza.
+- **Valore numerico:** bonus utilizzabile nelle prove quando la competenza è pertinente.
+- **XP della competenza:** esperienza accumulata dalla singola competenza verso il proprio avanzamento.
 
-Non è ancora approvato un livello minimo, massimo, un valore iniziale o una curva di progressione.
+Questi elementi non devono essere confusi con il livello generale del personaggio.
 
-## 5. Requisiti delle azioni
+### 4.1 Progressione tramite utilizzo
+
+Ogni competenza possiede una propria barra XP.
+
+Quando il personaggio utilizza una competenza, questa può ricevere XP. La quantità assegnata dipende dal tipo di utilizzo e dalla natura dell'azione: usi differenti possono quindi produrre quantità differenti di esperienza.
+
+La progressione della competenza è legata al suo impiego e non avviene automaticamente a ogni avanzamento del livello generale del personaggio.
+
+Restano da stabilire:
+- quali tipi di utilizzo assegnano XP;
+- quanti XP assegna ciascun tipo di utilizzo;
+- quanta XP serve per raggiungere il livello successivo;
+- se e come la difficoltà, il risultato o il contesto dell'azione incidano sugli XP assegnati.
+
+### 4.2 Avanzamento collegato al livello del personaggio
+
+È prevista anche una cadenza di avanzamento collegata alla progressione generale: la competenza sale di livello ogni **3 level-up del personaggio**.
+
+Questo avanzamento non significa che livello generale e livello della competenza procedano di pari passo. La competenza conserva una propria progressione e una propria barra XP.
+
+Il rapporto operativo tra gli avanzamenti ottenuti tramite XP d'uso e quelli collegati ai tre level-up del personaggio deve essere precisato prima dell'implementazione, così da evitare doppi conteggi o avanzamenti involontari.
+
+### 4.3 Rapporto tra livello e valore numerico
+
+Il livello della competenza e il suo valore numerico sono dati distinti. È confermato che il valore numerico iniziale delle competenze suggerite è superiore di un punto rispetto a quello delle competenze scelte liberamente fuori dai suggerimenti.
+
+Non è ancora stabilito se il valore numerico aumenti automaticamente a ogni livello della competenza oppure segua una tabella di crescita separata.
+
+## 5. Uso delle competenze
+
+Una competenza può essere utilizzata in contesti diversi. In particolare, alcune competenze possono avere applicazioni:
+
+- in combattimento;
+- durante l'esplorazione della mappa;
+- in entrambi i contesti;
+- in altre situazioni definite dalle regole del capitolo.
+
+Le applicazioni concrete dipendono dall'ambientazione e dalle regole dell'azione.
+
+Esempi di possibili applicazioni durante l'esplorazione:
+- individuare un dungeon in una mappa ancora inesplorata;
+- individuare un villaggio in una mappa ancora inesplorata.
+
+Questi esempi indicano il tipo di funzione desiderata, ma non assegnano ancora tali azioni a una competenza specifica né ne definiscono requisiti o probabilità.
+
+## 6. Requisiti delle azioni e prove
 
 Un'azione può richiedere:
-
 - il possesso di una specifica competenza;
 - un livello minimo della competenza;
 - eventualmente una specializzazione;
 - eventuali ulteriori condizioni stabilite dal capitolo.
 
-Il motore deve poter verificare i requisiti prima di consentire l'azione.
+Il livello della competenza può quindi avere due ruoli:
+1. contribuire al bonus numerico di una prova, quando la competenza è pertinente;
+2. soddisfare un requisito minimo per consentire un'azione o un effetto.
 
-Esempi forniti dal Game Designer, puramente illustrativi:
+La singola azione dichiara l'attributo pertinente. La stessa competenza può concorrere a prove basate su attributi diversi, in funzione dell'azione: non esiste un'associazione rigida e permanente tra una competenza e un solo attributo.
 
-- **Scassinare livello 5:** consente di aprire serrature fino al livello di difficoltà 5.
-- **Colpo preciso livello 5:** può attribuire un effetto aggiuntivo, nell'esempio +5 punti danno.
+La struttura concettuale delle prove resta:
 
-Questi esempi chiariscono che livello della competenza, soglia dell'azione ed effetto prodotto sono dati distinti. I numeri e gli effetti citati non sono regole approvate.
+**d20 + modificatore dell'attributo pertinente all'azione + bonus della competenza pertinente**, contro una difficoltà.
 
-Non tutte le azioni richiedono necessariamente una specializzazione. Alcune azioni possono pretendere una competenza e un determinato grado/livello. Il requisito è definito per singola azione.
+Formula definitiva, modificatori, bonus e scala delle difficoltà sono ancora da definire.
 
-## 6. Indipendenza dagli attributi
-
-Le competenze sono **indipendenti dai sei attributi** del personaggio.
-
-- Nessuna competenza possiede un attributo guida obbligatorio.
-- I valori di Forza, Destrezza, Costituzione, Intelligenza, Saggezza e Carisma non determinano quali competenze vengono proposte.
-- Gli attributi non assegnano bonus automatici alle competenze.
-- Le competenze non vengono ordinate o filtrate in base ai valori degli attributi.
-
-Nelle prove, la singola azione dichiara l'attributo pertinente; quando applicabile, la competenza contribuisce con il proprio bonus. La struttura concettuale approvata è d20 + modificatore dell'attributo pertinente + bonus della competenza pertinente, contro una difficoltà. Questo non crea un legame permanente tra competenza e attributo. Le formule numeriche e i valori restano da definire.
 ## 7. Separazione tra competenza, specializzazione, azione ed equipaggiamento
 
-- La **competenza** rappresenta una capacità del personaggio.
+- La **competenza** rappresenta una capacità sviluppata dal personaggio.
 - La **specializzazione** precisa un ambito della competenza nel mondo di gioco.
 - L'**azione** è ciò che il personaggio tenta di fare e dichiara requisiti ed effetti.
 - L'**equipaggiamento** è costituito dagli strumenti posseduti o utilizzati.
@@ -102,36 +139,37 @@ Possedere un oggetto o un'arma non attribuisce automaticamente la competenza nec
 
 ## 8. Continuità tra ambientazioni
 
-Le competenze e i relativi progressi restano nella scheda permanente quando il personaggio cambia ambientazione.
+Le competenze e i relativi progressi devono poter restare nella scheda permanente quando il personaggio cambia ambientazione.
 
-Si applica la decisione già registrata nel documento del motore sulla compatibilità contestuale delle capacità:
-
+Si applica la compatibilità contestuale delle capacità:
 - disponibile;
 - adattata;
 - non disponibile.
 
-Un adattamento non deve cancellare o sovrascrivere la definizione originale, la provenienza iniziale/acquisita o i progressi permanenti. Una specializzazione appresa in un mondo non conferisce automaticamente una specializzazione diversa in un altro.
+Un adattamento non deve cancellare o sovrascrivere la definizione originale o i progressi permanenti. Una specializzazione appresa in un mondo non conferisce automaticamente una specializzazione diversa in un altro.
 
 ## 9. Catalogo controllato e strumenti editoriali
 
 Il giocatore seleziona competenze e specializzazioni da cataloghi controllati; non crea liberamente voci arbitrarie nella scheda.
 
-Gli autori possono configurare specializzazioni e applicazioni per le proprie ambientazioni entro la struttura supportata dal motore. La possibilità di introdurre nuove competenze universali deve restare governata dal catalogo centrale e dal processo editoriale, non da input libero durante il gioco.
+Gli autori possono configurare specializzazioni e applicazioni per le proprie ambientazioni entro la struttura supportata dal motore. L'introduzione di nuove competenze universali resta governata dal catalogo centrale e dal processo editoriale.
+
+Il documento CATALOGO_COMPETENZE.md contiene una proposta editoriale v0.1 di 8 aree e 23 competenze universali, con identificativi tecnici proposti e specializzazioni esemplificative. È una base di lavoro e non un elenco congelato.
 
 ## 10. Dati da prevedere nel modello tecnico
 
 Il futuro modello dovrà poter rappresentare almeno:
-
 - identificativo stabile della competenza;
-- identificativo e definizione della competenza;
-- provenienza: iniziale o acquisita;
-- livello numerico;
-- fascia descrittiva derivata o memorizzata secondo la futura scelta tecnica;
+- definizione e area della competenza;
+- provenienza o modalità di acquisizione;
+- livello della competenza;
+- valore numerico/bonus;
+- XP correnti e soglia per il livello successivo;
 - specializzazioni possedute e relativa ambientazione;
-- identificativi delle azioni;
-- requisiti di competenza/livello/specializzazione delle azioni;
-- eventuali parametri richiesti da una singola azione, senza associare stabilmente la competenza a un attributo;
-- progressi persistenti e versione dello schema.
+- applicazioni e azioni associate;
+- requisiti di competenza, livello e specializzazione delle azioni;
+- storico o contatori necessari a gestire gli avanzamenti collegati ai level-up del personaggio;
+- versione dello schema.
 
 Gli identificativi tecnici non devono dipendere dalle etichette tradotte. Le traduzioni possono cambiare il testo mostrato senza modificare l'identità della competenza.
 
@@ -141,70 +179,40 @@ L'interfaccia attuale consente di inserire abilità e competenze con testo liber
 
 Le voci già presenti nei salvataggi non devono essere cancellate automaticamente. In una futura migrazione dovranno essere conservate come voci legacy da verificare o associare al catalogo, senza inventare equivalenze automatiche non giustificate.
 
-## 12. Decisioni confermate e punti aperti
+## 12. Decisioni confermate
 
-### Confermato
+- Il sistema adotta un nucleo universale di competenze con specializzazioni per ambientazione.
+- Le competenze suggerite alla creazione sono individuate considerando gli attributi e le abilità più sviluppate del personaggio.
+- Il giocatore sceglie una sola competenza iniziale: può essere una competenza nativa suggerita oppure una competenza alternativa scelta liberamente da qualsiasi area del catalogo, senza restrizioni legate ad abilità o background.
+- La competenza nativa parte al livello 3 con bonus +2; la competenza alternativa parte al livello 1 con bonus 0.
+- Ogni competenza possiede un livello, un valore numerico e una propria barra XP.
+- L'utilizzo della competenza assegna XP in base al tipo di utilizzo.
+- È previsto un avanzamento della competenza ogni 3 level-up del personaggio, senza sincronizzare le due progressioni.
+- Le competenze possono essere utilizzate in combattimento, nell'esplorazione o in entrambi i contesti.
+- Le azioni possono richiedere una competenza e un livello minimo.
+- L'attributo pertinente è dichiarato dalla singola azione; una competenza non è legata permanentemente a un solo attributo.
+- Il catalogo selezionabile è controllato e non prevede l'inserimento libero di nuove competenze da parte del giocatore.
 
-- Catalogo con nucleo universale e specializzazioni per ambientazione (opzione B).
-- Competenze ottenibili sia alla creazione sia durante il gioco.
-- La competenza scelta alla creazione è iniziale, ma non nativa; non le è attribuito alcun vantaggio speciale.
-- Ogni competenza ha un livello numerico.
-- Le fasce descrittive sono soltanto sceniche e non modificano le regole.
-- Alcune azioni richiedono una competenza specifica e un livello minimo.
-- Il catalogo selezionabile dal giocatore è controllato; niente inserimento libero di nuove competenze nella scheda.
-- Le competenze e i progressi persistono tra ambientazioni secondo le regole di compatibilità già approvate.
-
-### Da definire
+## 13. Punti ancora da definire
 
 - Elenco definitivo delle aree e delle competenze universali.
-- Formula esatta del modificatore attributo e del bonus competenza nelle singole prove, senza legame strutturale competenza-attributo.
-- Eventuali differenze tra competenze iniziali e acquisite, se necessarie.
-- Livello iniziale, livelli minimi/massimi e progressione.
-- Intervalli delle fasce descrittive.
-- Metodo di acquisizione, costi, addestramento e avanzamento.
-- Regole per acquisire e sviluppare specializzazioni.
-- Requisiti e struttura delle azioni.
-- Formule di prova, difficoltà, successo e fallimento.
-- Interazione con equipaggiamento e condizioni.
+- Regole esatte con cui attributi e abilità contribuiscono a suggerire le competenze.
+- Numero e composizione delle competenze native suggerite per ciascun profilo.
+- Formula precisa che genera le competenze native suggerite dalle abilità e modalità con cui il background aggiunge o modifica i suggerimenti.
+- Conferma della curva di progressione successiva ai valori iniziali definiti.
+- Formula che collega il livello della competenza al suo bonus numerico.
+- Soglie XP e quantità assegnate ai diversi tipi di utilizzo.
+- Rapporto preciso tra avanzamento tramite XP e avanzamento ogni 3 level-up del personaggio.
+- Livello massimo, eventuali limiti e curva di progressione.
+- Requisiti e progressione delle specializzazioni.
+- Requisiti, difficoltà ed effetti delle singole azioni.
+- Interazione con equipaggiamento, condizioni e contesto.
 - Strumenti editoriali e processo di revisione del catalogo.
 
-Nessun valore numerico presente negli esempi è da considerare approvato.
+Nessun valore numerico indicato come esempio in questo documento deve essere implementato come regola definitiva finché non viene approvato esplicitamente.
 
-## 13. Regola di processo
+## 14. Regola di processo
 
-Le decisioni confermate dal Game Designer sono requisiti. Le proposte tecniche e gli esempi restano tali finché non vengono approvati. Prima di implementare il sistema, il modello dati e le regole di progressione devono essere coerenti con questo documento e con `MOTORE_RPG.md`.
+Le decisioni riportate come confermate costituiscono requisiti di progettazione. Gli esempi e i parametri ancora aperti non devono essere trasformati in regole implementate senza approvazione.
 
-
-## 14. Catalogo universale: stato della proposta
-
-Il documento **`CATALOGO_COMPETENZE.md`** contiene una proposta editoriale v0.1 di 8 aree e 23 competenze universali, con identificativi tecnici proposti e specializzazioni esemplificative. Il catalogo è una base di lavoro per la revisione del Game Designer, non un elenco congelato.
-
-La regola di indipendenza dagli attributi è invece confermata: nessuna competenza ha un attributo guida strutturale. Le associazioni agli attributi presenti in vecchie bozze o nei dati legacy non hanno valore meccanico e non devono essere reintrodotte. Le singole voci del catalogo e le specializzazioni restano modificabili fino all'approvazione editoriale.
-
-
-
-## 15. Regole superate
-
-Le precedenti ipotesi che collegavano le competenze agli attributi e consentivano la scelta di una o due competenze sono superate dalle decisioni più recenti riportate nella sezione 17. Non devono essere utilizzate per nuove implementazioni.
-
-## 17. Scelta iniziale e presentazione nel prototipo
-
-- Alla creazione il giocatore sceglie **esattamente una competenza**.
-- Il catalogo non viene mostrato tutto insieme: le alternative restano nascoste finché il giocatore non seleziona un'area dal filtro.
-- Se non è selezionata un'area, la sezione delle competenze resta vuota e invita a usare il filtro.
-- Le voci mostrate dopo il filtro sono indicate esplicitamente come **alternative non native**. Non rappresentano talenti innati e non concedono bonus automatici.
-- La scelta di una di queste alternative la rende la competenza posseduta dall'inizio della partita; nel modello viene registrata con provenienza "starting". "Non nativa" esclude un'origine innata, "iniziale" indica da quando il personaggio la possiede.
-- Le competenze non sono collegate agli attributi. Il vecchio attributo guida eventualmente presente nei salvataggi è un dato legacy, conservato solo per compatibilità e ignorato dalle nuove regole.
-
-
-## 18. Ruolo meccanico delle competenze nelle prove — decisione confermata
-
-Le competenze hanno un ruolo misto:
-
-- Una competenza può essere un requisito per accedere a un'azione o per tentarla a un determinato livello.
-- Quando pertinente all'azione, il livello della competenza contribuisce anche a un bonus numerico alla prova.
-- La competenza non possiede un attributo guida fisso e non è strutturalmente collegata a un attributo.
-- È la singola azione a dichiarare l'attributo pertinente. La medesima competenza può quindi concorrere a prove basate su attributi diversi, in funzione dell'azione.
-- La struttura concettuale è: d20 + modificatore dell'attributo dichiarato dalla singola azione + bonus della competenza pertinente, contro la difficoltà.
-
-Restano da definire i livelli, la progressione, la formula del bonus competenza, il modificatore degli attributi e la scala delle difficoltà. Nessun valore numerico è approvato da questa decisione.
+Prima di implementare il sistema, il modello dati e le regole di progressione devono essere coerenti con questo documento e con MOTORE_RPG.md.
