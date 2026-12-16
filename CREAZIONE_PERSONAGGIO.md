@@ -101,34 +101,32 @@ Il passaggio successivo è disponibile solo quando il totale dei sei valori è e
 
 ## 5. Passaggio 3 — Competenze
 
-Le competenze vengono proposte in base ai valori delle sei abilità del personaggio. Le abilità più sviluppate contribuiscono a determinare quali competenze risultano coerenti con il profilo creato.
+Il giocatore sceglie **una sola competenza iniziale**. Le abilità più sviluppate generano un insieme di competenze suggerite come native; il background può aggiungere o modificare queste proposte. Abilità e background orientano i suggerimenti, ma non impongono la scelta: la decisione finale appartiene sempre al giocatore.
 
 ### 5.1 Competenze consigliate e native
 
-Le competenze suggerite dal profilo vengono presentate subito come scelte consigliate, in riquadri selezionabili.
+Le competenze suggerite dal profilo vengono presentate come **native** e mostrate in riquadri selezionabili. I suggerimenti derivano dalle abilità più sviluppate e possono essere aggiunti o modificati dal background.
 
-Le competenze native hanno maggiore valenza e potere iniziale rispetto alle competenze selezionate liberamente fuori dai suggerimenti, secondo il principio già registrato in COMPETENZE.md.
+Il giocatore può scegliere liberamente una delle competenze native suggerite. La scelta non è automatica e non viene imposta né dalle abilità né dal background.
 
-Sotto i riquadri di scelta deve comparire una spiegazione chiara del vantaggio delle competenze **NATIVE**. Il testo deve informare il giocatore della differenza iniziale senza presentare come definitive formule o valori ancora da bilanciare.
-
-Il numero di competenze native selezionabili e i loro valori iniziali definitivi restano da stabilire.
+Le competenze native partono con livello e valore/bonus iniziali superiori rispetto alle competenze non suggerite. I valori numerici esatti restano da definire.
 
 ### 5.2 Altre competenze per area
 
-Il giocatore deve poter consultare anche le competenze non suggerite.
+Il giocatore può ignorare completamente i suggerimenti e scegliere una competenza alternativa da **qualsiasi area dell'intero catalogo**, senza limitazioni imposte dalle abilità o dal background.
 
 Non utilizzare un menu a tendina. La navigazione del catalogo avviene tramite pulsanti/riquadri per le diverse aree di competenza.
 
 - Inizialmente sono visibili i pulsanti delle aree.
 - Selezionando un'area, vengono mostrate le competenze appartenenti a quell'area.
 - Il giocatore può selezionare una competenza tra quelle mostrate.
-- Deve essere possibile cambiare area senza perdere una selezione già effettuata.
+- Deve essere possibile cambiare area senza perdere la selezione corrente.
 
-Le competenze scelte fuori dai suggerimenti sono consentite, ma partono con una condizione iniziale meno favorevole rispetto alle competenze native. I valori esatti e il numero di scelte restano soggetti alle regole di COMPETENZE.md e alle decisioni ancora da confermare.
+La competenza alternativa scelta liberamente parte con livello e valore/bonus iniziali inferiori rispetto a una competenza nativa. La scelta resta comunque valida: il malus rappresenta il minore addestramento iniziale, non un divieto. I valori numerici esatti restano da definire.
 
 ### 5.3 Validazione
 
-Non si può completare la creazione senza aver effettuato le scelte di competenza richieste. Il numero esatto di competenze da selezionare, tra native e alternative, deve essere definito prima di implementare la validazione.
+La creazione richiede esattamente **una competenza iniziale**. Il giocatore può selezionare una competenza nativa tra quelle suggerite oppure una competenza alternativa da qualsiasi area del catalogo. La validazione impedisce di proseguire senza una scelta o con più di una competenza selezionata.
 
 ## 6. Passaggio 4 — Scheda personaggio
 
@@ -139,7 +137,7 @@ La scheda deve riportare almeno i dati raccolti durante la creazione:
 - sesso;
 - background;
 - sei abilità;
-- competenze selezionate, distinguendo quelle native dalle altre.
+- l'unica competenza iniziale selezionata, indicando se è nativa o alternativa.
 
 Questa fase mostra il risultato della creazione. La revisione più ampia della scheda e l'avvio della partita sono fuori dallo scopo di questa release.
 
@@ -181,18 +179,19 @@ Non rientrano in questo incremento:
 - Il giocatore può abbassare un'abilità sotto 7 e riallocare i punti liberati.
 - I modificatori sono progressivi: da 13 a 18 vanno da +1 a +6; da 6 a 1 vanno da -1 a -6; da 7 a 12 sono pari a 0.
 - Tutti i punti delle abilità devono essere distribuiti per proseguire.
-- Le competenze suggerite sono determinate considerando i valori delle abilità.
-- Le competenze native hanno maggiore valenza iniziale.
-- Le altre competenze sono consultabili per area tramite pulsanti, non tramite menu a tendina.
+- Il giocatore sceglie una sola competenza iniziale.
+- Le abilità più sviluppate generano i suggerimenti di competenze native; il background può aggiungere o modificare tali suggerimenti.
+- Abilità e background suggeriscono, ma non impongono la competenza scelta.
+- Il giocatore può scegliere una competenza alternativa da qualsiasi area del catalogo, senza restrizioni legate ad abilità o background.
+- La competenza nativa ha valori iniziali superiori; quella alternativa parte con livello e bonus inferiori.
+- Le aree del catalogo sono consultabili tramite pulsanti, non tramite menu a tendina.
 - Completate le scelte, viene mostrata la scheda personaggio; la revisione della scheda si farà in seguito.
 - La versione visualizzata viene aggiornata a 0.9.1.
 
 ### Da definire prima o durante l'implementazione
 
 - Verificare tramite playtest il bilanciamento del budget di 64 punti e della scala dei modificatori.
-- Numero e selezione delle competenze native.
-- Numero di competenze alternative selezionabili.
-- Formula che genera le competenze consigliate a partire dalle abilità.
+- Formula precisa che genera le competenze native suggerite a partire dalle abilità e modalità con cui il background aggiunge o modifica i suggerimenti.
 - Valori iniziali e differenze meccaniche esatte tra native e non native.
 - Opzioni disponibili nel campo sesso, mantenendolo obbligatorio e privo di modificatori.
 - Effetti concreti dei cinque background.
