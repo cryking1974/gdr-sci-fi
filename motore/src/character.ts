@@ -155,10 +155,10 @@ function validateSkills(value: unknown): asserts value is CharacterSkill[] {
     if (candidate.initialType !== undefined && candidate.initialType !== "native" && candidate.initialType !== "alternative") {
       throw new CharacterValidationError("Il tipo di competenza iniziale non è valido.");
     }
-    if (candidate.level !== undefined && (!Number.isInteger(candidate.level) || candidate.level < 1)) {
+    if (candidate.level !== undefined && (typeof candidate.level !== "number" || !Number.isInteger(candidate.level) || candidate.level < 1)) {
       throw new CharacterValidationError("Il livello della competenza deve essere un intero positivo.");
     }
-    if (candidate.bonus !== undefined && (!Number.isInteger(candidate.bonus))) {
+    if (candidate.bonus !== undefined && (typeof candidate.bonus !== "number" || !Number.isInteger(candidate.bonus))) {
       throw new CharacterValidationError("Il bonus della competenza deve essere un numero intero.");
     }
   }
