@@ -46,8 +46,8 @@ Il giocatore mantiene comunque la libertà di scegliere una competenza diversa d
 
 | Tipo di scelta | Livello iniziale d'esempio | Valore iniziale d'esempio |
 |---|---:|---:|
-| Competenza suggerita | 3 | +2 |
-| Competenza scelta liberamente fuori dai suggerimenti | 2 | +1 |
+| Competenza suggerita (nativa) | 3 | +2 |
+| Competenza scelta liberamente fuori dai suggerimenti (alternativa) | 1 | 0 |
 
 L'esempio rende esplicita la differenza iniziale di un livello e di un punto nel valore numerico. I valori 3, 2, +2 e +1 sono riferimenti di progettazione e non costituiscono ancora una scala definitiva.
 
@@ -183,8 +183,8 @@ Le voci già presenti nei salvataggi non devono essere cancellate automaticament
 
 - Il sistema adotta un nucleo universale di competenze con specializzazioni per ambientazione.
 - Le competenze suggerite alla creazione sono individuate considerando gli attributi e le abilità più sviluppate del personaggio.
-- Il giocatore può scegliere anche una competenza fuori dai suggerimenti, ma questa parte con un livello e un valore numerico inferiori.
-- Come riferimento iniziale, la differenza proposta è di un livello e un punto di bonus; 3/+2 contro 2/+1 è un esempio, non una scala numerica definitiva.
+- Il giocatore sceglie una sola competenza iniziale: può essere una competenza nativa suggerita oppure una competenza alternativa scelta liberamente da qualsiasi area del catalogo, senza restrizioni legate ad abilità o background.
+- La competenza nativa parte al livello 3 con bonus +2; la competenza alternativa parte al livello 1 con bonus 0.
 - Ogni competenza possiede un livello, un valore numerico e una propria barra XP.
 - L'utilizzo della competenza assegna XP in base al tipo di utilizzo.
 - È previsto un avanzamento della competenza ogni 3 level-up del personaggio, senza sincronizzare le due progressioni.
@@ -197,8 +197,9 @@ Le voci già presenti nei salvataggi non devono essere cancellate automaticament
 
 - Elenco definitivo delle aree e delle competenze universali.
 - Regole esatte con cui attributi e abilità contribuiscono a suggerire le competenze.
-- Numero di competenze suggerite e modalità con cui il giocatore effettua la scelta iniziale.
-- Livelli e valori iniziali definitivi.
+- Numero e composizione delle competenze native suggerite per ciascun profilo.
+- Formula precisa che genera le competenze native suggerite dalle abilità e modalità con cui il background aggiunge o modifica i suggerimenti.
+- Conferma della curva di progressione successiva ai valori iniziali definiti.
 - Formula che collega il livello della competenza al suo bonus numerico.
 - Soglie XP e quantità assegnate ai diversi tipi di utilizzo.
 - Rapporto preciso tra avanzamento tramite XP e avanzamento ogni 3 level-up del personaggio.
