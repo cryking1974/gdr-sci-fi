@@ -1,8 +1,10 @@
-name: Pubblica portale e applicazione GDR SCI-FI
+name: Pubblica demo ufficiale e anteprima personaggio
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - preview/character-creation
     paths:
       - "index.html"
       - "assets/**"
@@ -25,33 +27,58 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Scarica il repository
+      - name: Scarica la versione ufficiale
         uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-src
+
+      - name: Scarica la versione da provare
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          path: preview-src
+
       - name: Configura Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Configura GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: false
-      - name: Installa dipendenze dell'app
-        working-directory: app
+
+      - name: Installa dipendenze della versione ufficiale
+        working-directory: main-src/app
         run: npm install
-      - name: Compila applicazione
-        working-directory: app
+
+      - name: Compila la versione ufficiale
+        working-directory: main-src/app
         run: npm run build
-      - name: Prepara portale e applicazione
+
+      - name: Installa dipendenze dell'anteprima
+        working-directory: preview-src/app
+        run: npm install
+
+      - name: Compila l'anteprima
+        working-directory: preview-src/app
+        run: npm run build
+
+      - name: Prepara sito ufficiale e anteprima separata
         run: |
-          mkdir -p _site/app
-          cp index.html _site/index.html
-          if [ -d assets ]; then cp -R assets _site/assets; fi
-          cp -R app/dist/. _site/app/
+          mkdir -p _site/app _site/preview/app
+          cp main-src/index.html _site/index.html
+          if [ -d main-src/assets ]; then cp -R main-src/assets _site/assets; fi
+          cp -R main-src/app/dist/. _site/app/
+          cp -R preview-src/app/dist/. _site/preview/app/
           touch _site/.nojekyll
+
       - name: Carica il sito
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
   deploy:
     environment:
       name: github-pages
