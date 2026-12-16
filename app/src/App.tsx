@@ -232,7 +232,7 @@ export default function App() {
           <span className="brand-mark">G</span>
           <span>GDR <b>SCI-FI</b></span>
         </a>
-        {showDossier && character && !showCreator ? <button type="button" className="small-button return-archive-button" onClick={() => setShowDossier(false)}>← Torna all'archivio</button> : <span className="build-tag">ALPHA · CREAZIONE 0.8</span>}
+        {showDossier && character && !showCreator ? <button type="button" className="small-button return-archive-button" onClick={() => setShowDossier(false)}>← Torna all'archivio</button> : <span className="build-tag">ALPHA · OBSIDIAN 0.9.2</span>}
       </header>
 
       {!showDossier && !showCreator && <section className="intro">
