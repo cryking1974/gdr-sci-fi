@@ -109,7 +109,7 @@ Le competenze suggerite dal profilo vengono presentate come **native** e mostrat
 
 Il giocatore può scegliere liberamente una delle competenze native suggerite. La scelta non è automatica e non viene imposta né dalle abilità né dal background.
 
-Le competenze native partono con livello e valore/bonus iniziali superiori rispetto alle competenze non suggerite. I valori numerici esatti restano da definire.
+La competenza nativa parte al **livello 3 con bonus +2**.
 
 ### 5.2 Altre competenze per area
 
@@ -122,7 +122,7 @@ Non utilizzare un menu a tendina. La navigazione del catalogo avviene tramite pu
 - Il giocatore può selezionare una competenza tra quelle mostrate.
 - Deve essere possibile cambiare area senza perdere la selezione corrente.
 
-La competenza alternativa scelta liberamente parte con livello e valore/bonus iniziali inferiori rispetto a una competenza nativa. La scelta resta comunque valida: il malus rappresenta il minore addestramento iniziale, non un divieto. I valori numerici esatti restano da definire.
+La competenza alternativa scelta liberamente parte al **livello 1 con bonus 0**. Il malus rappresenta il minore addestramento iniziale, non un divieto.
 
 ### 5.3 Validazione
 
@@ -183,7 +183,7 @@ Non rientrano in questo incremento:
 - Le abilità più sviluppate generano i suggerimenti di competenze native; il background può aggiungere o modificare tali suggerimenti.
 - Abilità e background suggeriscono, ma non impongono la competenza scelta.
 - Il giocatore può scegliere una competenza alternativa da qualsiasi area del catalogo, senza restrizioni legate ad abilità o background.
-- La competenza nativa ha valori iniziali superiori; quella alternativa parte con livello e bonus inferiori.
+- La competenza nativa parte al livello 3 con bonus +2; quella alternativa parte al livello 1 con bonus 0.
 - Le aree del catalogo sono consultabili tramite pulsanti, non tramite menu a tendina.
 - Completate le scelte, viene mostrata la scheda personaggio; la revisione della scheda si farà in seguito.
 - La versione visualizzata viene aggiornata a 0.9.1.
@@ -192,7 +192,7 @@ Non rientrano in questo incremento:
 
 - Verificare tramite playtest il bilanciamento del budget di 64 punti e della scala dei modificatori.
 - Formula precisa che genera le competenze native suggerite a partire dalle abilità e modalità con cui il background aggiunge o modifica i suggerimenti.
-- Valori iniziali e differenze meccaniche esatte tra native e non native.
+- Formula precisa che genera le competenze native suggerite dalle abilità e modalità con cui il background aggiunge o modifica i suggerimenti.
 - Opzioni disponibili nel campo sesso, mantenendolo obbligatorio e privo di modificatori.
 - Effetti concreti dei cinque background.
 
