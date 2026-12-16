@@ -18,7 +18,7 @@ export type AttributeKey = (typeof ATTRIBUTE_KEYS)[number];
 export type Attributes = Record<AttributeKey, number>;
 
 export const CHARACTER_CREATION_RULES = {
-  // Valori di prova, da bilanciare con il Game Designer.
+  // Parametri di creazione confermati dal Game Designer.
   totalPoints: 64,
   startingPerAttribute: 7,
   minimumPerAttribute: 1,
