@@ -31,12 +31,30 @@ const INITIAL_ATTRIBUTES: Attributes = Object.fromEntries(
 ) as Attributes;
 
 const BACKGROUNDS = [
-  "Famiglia ricca",
-  "Istruzione clericale",
-  "Vagabondo",
-  "Studioso",
-  "Orfano"
+  { name: "Erede decaduto", description: "Nato nell'oro, hai perso il potere e le ricchezze del casato.", advantage: "Educazione aristocratica e accesso ai codici dell'alta società.", rewards: ["Cimelio di famiglia", "Riserva nascosta", "Vecchio alleato"] },
+  { name: "Figlio illegittimo (Bastardo)", description: "Il tuo sangue ti lega a una dinastia che ti ha riconosciuto solo a metà.", advantage: "Conosci usi, simboli e dinamiche delle famiglie potenti.", rewards: ["Sigillo di discendenza", "Istruzione privata", "Identità protetta"] },
+  { name: "Rampollo ribelle", description: "Hai abbandonato privilegi e protezione per vivere secondo le tue regole.", advantage: "Sai cavartela senza servitori e conosci strada e aristocrazia.", rewards: ["Equipaggiamento da viaggio", "Risparmi segreti", "Contatto nei bassifondi"] },
+  { name: "Pecora nera dell'aristocrazia", description: "Il casato ti ha ripudiato per scandalo, crimine o idee eretiche.", advantage: "Riconosci ricatti, giochi di potere e rivalità nobiliari.", rewards: ["Dossier compromettente", "Oggetto proibito", "Alleato scomodo"] },
+  { name: "Pupillo di un mecenate", description: "Una figura potente ti ha accolto, istruito e forse destinato a diventare una pedina.", advantage: "Istruzione privilegiata e familiarità con ambienti influenti.", rewards: ["Strumento specialistico", "Fondo personale", "Lettera di presentazione"] },
+  { name: "Orfano di strada", description: "Sei cresciuto tra vicoli, rifugi improvvisati e quartieri dimenticati.", advantage: "Conosci bassifondi, vie di fuga, rifugi ed espedienti urbani.", rewards: ["Kit da scasso", "Riserva di crediti", "Rete di strada"] },
+  { name: "Schiavo / Servo affrancato", description: "Hai trascorso la vita in catene o al servizio di qualcuno. Ora sei libero.", advantage: "Conosci gerarchie, strutture di servizio e sistemi di controllo.", rewards: ["Strumento da lavoro", "Documenti di libertà", "Compagno di fuga"] },
+  { name: "Figlio di contadini / Operai", description: "Sei nato tra lavoro manuale, turni massacranti e sacrifici.", advantage: "Conosci manutenzione, strumenti e ambienti produttivi.", rewards: ["Attrezzo professionale", "Scorte personali", "Conoscenza tecnica"] },
+  { name: "Nomade / Apolide", description: "Non hai mai avuto una vera casa e hai attraversato territori e confini.", advantage: "Sai orientarti e adattarti a culture e usanze differenti.", rewards: ["Equipaggiamento da viaggio", "Mappa personale", "Animale o drone da trasporto"] },
+  { name: "Cresciuto in un culto", description: "Sei stato educato in una setta o congregazione fanatica, poi l'hai lasciata.", advantage: "Conosci rituali, simboli, gerarchie e dottrine segrete.", rewards: ["Reliquia", "Testo proibito", "Ex confratello"] },
+  { name: "Sopravvissuto a un abuso", description: "Hai subito violenze o sfruttamento, ma sei riuscito a sottrarti a chi ti faceva del male.", advantage: "Riconosci coercizione, manipolazione e abuso di potere.", rewards: ["Prova compromettente", "Identità protetta", "Contatto fidato"] },
+  { name: "Reietto / Marchiato", description: "Sei stato allontanato per mutazione, malattia, maledizione o accusa infamante.", advantage: "Conosci comunità emarginate e i luoghi che altri evitano.", rewards: ["Artefatto anomalo", "Nascondiglio sicuro", "Contatto tra reietti"] },
+  { name: "Ex detenuto / Galeotto", description: "Hai trascorso parte della vita in prigione o ai lavori forzati.", advantage: "Conosci procedure carcerarie, sorveglianza e gerarchie tra detenuti.", rewards: ["Oggetto clandestino", "Contatto criminale", "Fascicolo personale"] },
+  { name: "Reduce di guerra", description: "Hai combattuto e sei tornato vivo da una guerra che ti ha lasciato cicatrici.", advantage: "Conosci tattiche, procedure operative e strutture militari.", rewards: ["Equipaggiamento militare", "Medaglia o documento", "Ex commilitone"] },
+  { name: "Unico superstite", description: "Sei l'unico sopravvissuto alla distruzione della tua comunità.", advantage: "Conosci direttamente la tragedia e sai riconoscere segnali di pericolo.", rewards: ["Ricordo di famiglia", "Archivio superstite", "Indizio misterioso"] },
+  { name: "Cavia / Esperimento", description: "Laboratori o corporazioni ti hanno sottoposto a esperimenti e modifiche.", advantage: "Conosci procedure sperimentali e ambienti di laboratorio.", rewards: ["Impianto sperimentale", "Campione biologico", "Dati riservati"] },
+  { name: "Disertore", description: "Hai abbandonato esercito, milizia o guardia cittadina.", advantage: "Conosci regolamenti, pattuglie, sicurezza e catene di comando.", rewards: ["Equipaggiamento di servizio", "Informazioni operative", "Contatto clandestino"] },
+  { name: "Contrabbandiere / Ricettatore", description: "Hai trasportato merci proibite e frequentato il mercato nero.", advantage: "Conosci rotte clandestine, ricettazione e contrattazione illegale.", rewards: ["Merce rara", "Fondo clandestino", "Contatto nel mercato nero"] },
+  { name: "Sfruttato / Lavoratore dei bassifondi", description: "Hai lavorato in miniere, bische, locali clandestini o industrie illegali.", advantage: "Conosci codici dei bassifondi e debolezze di chi li frequenta.", rewards: ["Registro compromettente", "Equipaggiamento da lavoro", "Contatto influente"] },
+  { name: "Senzamemoria / Amnesiaco", description: "Ti sei risvegliato senza ricordi, con pochi oggetti e indizi scollegati.", advantage: "Il tuo passato è un mistero che può emergere attraverso eventi e incontri.", rewards: ["Dispositivo sconosciuto", "Documento cifrato", "Oggetto personale"] }
 ] as const;
+
+const SEX_OPTIONS = ["Maschio", "Femmina", "Ermafrodito", "Asessuato"] as const;
+const GENDER_OPTIONS = ["Cisgender", "Transgender", "Non binario", "Genderfluid", "Agender / Neutro", "Bigender / Pangender"] as const;
 
 function freshAllocation(): Attributes {
   return { ...INITIAL_ATTRIBUTES };
@@ -50,7 +68,9 @@ export default function App() {
   const [creatorStep, setCreatorStep] = useState<"identity" | "attributes" | "competencies" | "summary">("identity");
   const [name, setName] = useState("");
   const [sex, setSex] = useState("");
+  const [gender, setGender] = useState("");
   const [background, setBackground] = useState<string>("");
+  const [backgroundReward, setBackgroundReward] = useState("");
   const [allocation, setAllocation] = useState<Attributes>(freshAllocation);
   const [creationCatalogFilter, setCreationCatalogFilter] = useState("");
   const [selectedCompetencyIds, setSelectedCompetencyIds] = useState<string[]>([]);
@@ -94,13 +114,15 @@ export default function App() {
 
   function createNewCharacter(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!allocationValid || !name.trim() || !sex.trim() || !background || selectedCompetencyIds.length !== 1) return;
+    if (!allocationValid || !name.trim() || !sex.trim() || (sex !== "Asessuato" && !gender) || !background || !backgroundReward || selectedCompetencyIds.length !== 1) return;
     try {
       const next = createCharacterFromAllocation({
         id: crypto.randomUUID(),
         name,
         sex,
+        gender: sex === "Asessuato" ? "Non applicabile" : gender,
         background,
+        backgroundReward,
         attributes: allocation,
         skills: COMPETENCY_CATALOG.filter((entry) => selectedCompetencyIds.includes(entry.id)).map((entry) => ({
           id: crypto.randomUUID(),
@@ -120,7 +142,9 @@ export default function App() {
       }));
       setName("");
       setSex("");
+      setGender("");
       setBackground("");
+      setBackgroundReward("");
       setAllocation(freshAllocation());
       setSelectedCompetencyIds([]);
       setShowCreator(false);
@@ -291,7 +315,9 @@ export default function App() {
           setCreatorStep("identity");
           setName("");
           setSex("");
+          setGender("");
           setBackground("");
+          setBackgroundReward("");
           setAllocation(freshAllocation());
           setSelectedCompetencyIds([]);
           setCreationCatalogFilter("");
@@ -333,18 +359,34 @@ export default function App() {
               <section className="creation-main-panel">
                 <div className="creation-section-head"><div><p>01 / IDENTITÀ</p><h2>Identifica il soggetto</h2><span>Inserisci i dati fondamentali del personaggio.</span></div><b>IDENTIFICATION</b></div>
                 <label className="creation-field"><span>NOME DEL PERSONAGGIO</span><input value={name} onChange={event => setName(event.target.value)} placeholder="Inserisci un nominativo..." autoFocus /></label>
-                <label className="creation-field"><span>SESSO</span><input value={sex} onChange={event => setSex(event.target.value)} placeholder="Inserisci il sesso..." /></label>
+                <div className="identity-fields">
+                  <label className="creation-field"><span>SESSO</span><select value={sex} onChange={event => { setSex(event.target.value); setGender(event.target.value === "Asessuato" ? "Non applicabile" : ""); }}><option value="">Seleziona il sesso...</option>{SEX_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}</select></label>
+                  <label className="creation-field"><span>GENERE</span><select value={gender} disabled={!sex || sex === "Asessuato"} onChange={event => setGender(event.target.value)}><option value="">{sex === "Asessuato" ? "Non applicabile" : "Seleziona il genere..."}</option>{GENDER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}</select><small>{sex === "Asessuato" ? "Campo non applicabile per questa caratterizzazione." : "Cisgender e Transgender descrivono il rapporto tra identità di genere e sesso assegnato alla nascita."}</small></label>
+                </div>
                 <div className="creation-choice-block">
-                  <div className="creation-section-head compact"><div><p>ORIGINI / BACKGROUND</p><h3>Da dove provieni?</h3></div><small>SELEZIONE OBBLIGATORIA</small></div>
-                  <div className="background-grid">
-                    {BACKGROUNDS.map((entry, index) => (
-                      <button type="button" key={entry} className={background === entry ? "background-card selected" : "background-card"} onClick={() => setBackground(entry)}>
-                        <span className="background-index">0{index + 1}</span><strong>{entry}</strong><small>{["Origini privilegiate e risorse familiari.", "Formazione religiosa e disciplina.", "Esperienza maturata ai margini della società.", "Studio, ricerca e formazione teorica.", "Crescita senza una rete familiare stabile."][index]}</small>
-                        <i>{background === entry ? "SELEZIONATO" : "SELEZIONA"}</i>
-                      </button>
-                    ))}
-                  </div>
-                  <p className="creation-footnote">Il background sarà registrato nella scheda. I suoi effetti meccanici saranno aggiunti quando verranno definiti.</p>
+                  <div className="creation-section-head compact"><div><p>ORIGINI / BACKGROUND</p><h3>Da dove provieni?</h3></div><small>20 ORIGINI · 4 CATEGORIE</small></div>
+                  {["Nobiltà e ricchezza", "Origini umili e marginali", "Traumi, stigma ed emarginazione", "Mestieri e passati irregolari"].map((category, categoryIndex) => (
+                    <div className="background-category" key={category}>
+                      <h3>{category}</h3>
+                      <div className="background-grid">
+                        {BACKGROUNDS.slice(categoryIndex === 0 ? 0 : categoryIndex === 1 ? 5 : categoryIndex === 2 ? 10 : 16, categoryIndex === 0 ? 5 : categoryIndex === 1 ? 10 : categoryIndex === 2 ? 16 : 20).map((entry, localIndex) => {
+                          const index = (categoryIndex === 0 ? 0 : categoryIndex === 1 ? 5 : categoryIndex === 2 ? 10 : 16) + localIndex;
+                          const selected = background === entry.name;
+                          return <button type="button" key={entry.name} className={selected ? "background-card selected" : "background-card"} onClick={() => { setBackground(entry.name); setBackgroundReward(""); }}>
+                            <span className="background-index">{String(index + 1).padStart(2, "0")}</span><strong>{entry.name}</strong><small>{entry.description}</small><span className="background-advantage"><b>VANTAGGIO</b>{entry.advantage}</span>
+                            <i>{selected ? "SELEZIONATO" : "SELEZIONA"}</i>
+                          </button>;
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                  {background && <div className="background-reward-panel">
+                    <div className="creation-section-head compact"><div><p>RICOMPENSA DI ORIGINE</p><h3>{background}</h3></div><small>SCEGLI UNA SOLA RICOMPENSA</small></div>
+                    <div className="background-reward-options">
+                      {BACKGROUNDS.find(entry => entry.name === background)?.rewards.map(reward => <button type="button" key={reward} className={backgroundReward === reward ? "reward-choice selected" : "reward-choice"} onClick={() => setBackgroundReward(reward)}>{reward}<span>{backgroundReward === reward ? "✓ SELEZIONATA" : "SELEZIONA"}</span></button>)}
+                    </div>
+                    <p className="creation-footnote">La ricompensa viene registrata nella scheda. Crediti, oggetti e contatti effettivi saranno collegati ai rispettivi sistemi quando saranno definiti.</p>
+                  </div>}
                 </div>
               </section>
               <aside className="creation-side-panel">
@@ -353,7 +395,7 @@ export default function App() {
                 <h3>{name.trim() || "NUOVO SOGGETTO"}</h3>
                 <span>{background || "BACKGROUND NON ASSEGNATO"}</span>
                 <div className="creation-side-divider" />
-                <div className="creation-data-line"><small>SESSO</small><b>{sex || "—"}</b></div>
+                <div className="creation-data-line"><small>SESSO</small><b>{sex || "—"}</b></div><div className="creation-data-line"><small>GENERE</small><b>{gender || "—"}</b></div><div className="creation-data-line"><small>RICOMPENSA</small><b>{backgroundReward || "—"}</b></div>
                 <div className="creation-data-line"><small>STATO</small><b className="signal-cyan">IN CONFIGURAZIONE</b></div>
               </aside>
             </div>
@@ -419,7 +461,7 @@ export default function App() {
           {creatorStep === "summary" && (
             <div className="creation-summary">
               <div className="creation-section-head"><div><p>04 / CONFERMA</p><h2>Dossier del personaggio</h2><span>Controlla i dati prima di registrare il personaggio nell'archivio.</span></div><b>FINAL REVIEW</b></div>
-              <div className="summary-hero"><div className="creation-sigil">{name.trim().slice(0,1).toUpperCase() || "G"}</div><div><small>IDENTITÀ REGISTRATA</small><h3>{name}</h3><p>{sex} · {background}</p></div></div>
+              <div className="summary-hero"><div className="creation-sigil">{name.trim().slice(0,1).toUpperCase() || "G"}</div><div><small>IDENTITÀ REGISTRATA</small><h3>{name}</h3><p>{sex} · {gender} · {background}</p><small>RICOMPENSA: {backgroundReward}</small></div></div>
               <div className="summary-attributes">{ATTRIBUTE_KEYS.map(key => {const value=allocation[key];const mod=value>=13?value-12:value<=6?value-7:0;return <div key={key}><small>{ATTRIBUTE_LABELS[key]}</small><b>{value}</b><span>{mod>0?"+":""}{mod}</span></div>;})}</div>
               <div className="summary-skill"><small>COMPETENZA INIZIALE · ALTERNATIVA</small><strong>{COMPETENCY_CATALOG.find(entry => entry.id === selectedCompetencyIds[0])?.name}</strong><span>LIVELLO 1 · BONUS 0</span></div>
               <p className="creation-footnote">La creazione non avvia la partita. Il personaggio verrà salvato nell'archivio locale.</p>
@@ -432,8 +474,8 @@ export default function App() {
               const index = order.indexOf(creatorStep);
               if (index === 0) setShowCreator(false); else setCreatorStep(order[index - 1]);
             }}>← INDIETRO</button>
-            <span>{creatorStep === "identity" ? (!name.trim() || !sex.trim() || !background ? "COMPILA I CAMPI OBBLIGATORI" : "IDENTITÀ COMPLETA") : creatorStep === "attributes" ? `${remainingPoints} PUNTI DA DISTRIBUIRE` : creatorStep === "competencies" ? (selectedCompetencyIds.length ? "1 COMPETENZA SELEZIONATA" : "SELEZIONA UNA COMPETENZA") : "PRONTO PER LA REGISTRAZIONE"}</span>
-            {creatorStep === "identity" && <button type="button" className="creation-next" disabled={!name.trim() || !sex.trim() || !background} onClick={() => setCreatorStep("attributes")}>CONTINUA →</button>}
+            <span>{creatorStep === "identity" ? (!name.trim() || !sex.trim() || (sex !== "Asessuato" && !gender) || !background || !backgroundReward ? "COMPILA I CAMPI OBBLIGATORI" : "IDENTITÀ COMPLETA") : creatorStep === "attributes" ? `${remainingPoints} PUNTI DA DISTRIBUIRE` : creatorStep === "competencies" ? (selectedCompetencyIds.length ? "1 COMPETENZA SELEZIONATA" : "SELEZIONA UNA COMPETENZA") : "PRONTO PER LA REGISTRAZIONE"}</span>
+            {creatorStep === "identity" && <button type="button" className="creation-next" disabled={!name.trim() || !sex.trim() || (sex !== "Asessuato" && !gender) || !background || !backgroundReward} onClick={() => setCreatorStep("attributes")}>CONTINUA →</button>}
             {creatorStep === "attributes" && <button type="button" className="creation-next" disabled={!allocationValid} onClick={() => setCreatorStep("competencies")}>CONTINUA →</button>}
             {creatorStep === "competencies" && <button type="button" className="creation-next" disabled={selectedCompetencyIds.length !== 1} onClick={() => setCreatorStep("summary")}>RIEPILOGO →</button>}
             {creatorStep === "summary" && <button type="button" className="creation-next" onClick={() => {
