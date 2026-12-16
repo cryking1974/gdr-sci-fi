@@ -2,7 +2,7 @@
 
 > Specifica funzionale per la revisione della schermata iniziale e del flusso di creazione personaggio.
 >
-> Stato: struttura a passaggi e campi richiesti confermati dal Game Designer. Il budget delle abilità è una proposta da confermare. Effetti numerici dei background e regole definitive delle competenze native restano da progettare.
+> Stato: struttura a passaggi e campi richiesti confermati dal Game Designer. La distribuzione delle abilità è definita nei suoi parametri base. Effetti numerici dei background e regole definitive delle competenze native restano da progettare.
 
 ## 1. Obiettivo
 
@@ -57,19 +57,47 @@ La schermata presenta le sei abilità in riquadri grandi e uniformi, con control
 
 Tutti i punti disponibili devono essere distribuiti prima di proseguire. Non è possibile lasciare punti inutilizzati o superare il budget.
 
-### Budget iniziale proposto
+### Budget e distribuzione delle abilità
 
-Il budget attuale appare eccessivo al Game Designer. Si propone di ridurlo a **15 punti aggiuntivi da distribuire**, oltre al valore minimo iniziale assegnato automaticamente a ciascuna delle sei abilità.
+Ogni abilità parte da un valore di riferimento pari a **7**. Il giocatore dispone di **22 punti aggiuntivi**, per un totale di **64 punti** da distribuire sulle sei abilità (6 × 7 punti di base, più 22).
 
-Questa è una proposta di bilanciamento, non ancora una decisione definitiva. Il valore minimo per abilità, il limite massimo per singola abilità e il totale risultante dovranno essere verificati insieme prima dell'implementazione.
+La distribuzione è libera entro questi limiti:
+- valore minimo: **1**;
+- valore massimo: **18**;
+- totale dei sei valori: **64**.
+
+Il sistema deve consentire di abbassare un'abilità sotto il valore iniziale di 7: i punti liberati rientrano nel budget e possono essere assegnati ad altre abilità. In questo modo sono possibili sia personaggi equilibrati sia personaggi specializzati, senza impedire valori bassi quando il giocatore desidera concentrare le risorse altrove.
+
+Esempio equilibrato e versatile: **12, 12, 12, 12, 8, 8**. La somma è 64 e consente di avere quattro abilità a 12.
+
+### Modificatori delle abilità
+
+| Valore | Modificatore |
+|---:|---:|
+| 18 | +6 |
+| 17 | +5 |
+| 16 | +4 |
+| 15 | +3 |
+| 14 | +2 |
+| 13 | +1 |
+| 12–7 | 0 |
+| 6 | -1 |
+| 5 | -2 |
+| 4 | -3 |
+| 3 | -4 |
+| 2 | -5 |
+| 1 | -6 |
+| 0 | Non consentito |
+
+Ogni punto sopra 12 aumenta il modificatore di +1. Ogni punto sotto 7 applica una penalità aggiuntiva di -1. Tra 7 e 12 compresi non si applicano modificatori.
 
 La schermata deve mostrare chiaramente:
-- punti ancora da distribuire;
-- punti già assegnati;
+- punti ancora disponibili e punti già assegnati;
 - valore corrente di ogni abilità;
-- eventuali limiti minimi e massimi, una volta confermati.
+- modificatore aggiornato in tempo reale;
+- minimo 1 e massimo 18 per ogni abilità.
 
-Il passaggio successivo è disponibile solo quando il budget è stato esaurito esattamente.
+Il passaggio successivo è disponibile solo quando il totale dei sei valori è esattamente 64.
 
 ## 5. Passaggio 3 — Competenze
 
@@ -132,7 +160,7 @@ Questa fase mostra il risultato della creazione. La revisione più ampia della s
 Non rientrano in questo incremento:
 - definizione completa degli effetti meccanici dei background;
 - integrazione degli effetti dei background con l'Atlante;
-- bilanciamento definitivo del budget delle abilità;
+- bilanciamento ulteriore dei modificatori e playtest della distribuzione delle abilità;
 - formula definitiva che associa valori delle abilità alle competenze suggerite;
 - formule e valori definitivi di livello e bonus delle competenze native e non native;
 - revisione completa della scheda personaggio dopo la creazione;
@@ -149,6 +177,9 @@ Non rientrano in questo incremento:
 - I background iniziali sono Famiglia ricca, Istruzione clericale, Vagabondo, Studioso e Orfano.
 - Il background avrà effetti, ma saranno definiti in seguito anche in relazione all'Atlante.
 - I sei valori di base si chiamano definitivamente **Abilità**: Forza, Destrezza, Costituzione, Intelligenza, Saggezza e Carisma.
+- Ogni abilità parte da 7; il totale da distribuire è 64 punti, con minimo 1 e massimo 18 per abilità.
+- Il giocatore può abbassare un'abilità sotto 7 e riallocare i punti liberati.
+- I modificatori sono progressivi: da 13 a 18 vanno da +1 a +6; da 6 a 1 vanno da -1 a -6; da 7 a 12 sono pari a 0.
 - Tutti i punti delle abilità devono essere distribuiti per proseguire.
 - Le competenze suggerite sono determinate considerando i valori delle abilità.
 - Le competenze native hanno maggiore valenza iniziale.
@@ -158,8 +189,7 @@ Non rientrano in questo incremento:
 
 ### Da definire prima o durante l'implementazione
 
-- Budget definitivo: proposta di 15 punti aggiuntivi.
-- Valore minimo iniziale e limite massimo di ciascuna abilità.
+- Verificare tramite playtest il bilanciamento del budget di 64 punti e della scala dei modificatori.
 - Numero e selezione delle competenze native.
 - Numero di competenze alternative selezionabili.
 - Formula che genera le competenze consigliate a partire dalle abilità.
