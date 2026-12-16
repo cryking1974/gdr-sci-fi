@@ -147,6 +147,31 @@ describe("modello del personaggio", () => {
     expect(character.attributes.forza).toBe(12);
   });
 
+  it("conserva identità, background e dati della competenza nei salvataggi", () => {
+    const character = createCharacter({
+      id: "hero-meta",
+      name: "Esploratore",
+      sex: "Maschile",
+      background: "Vagabondo",
+      attributes: baseAttributes,
+      skills: [{
+        id: "skill-meta",
+        name: "Furtività",
+        kind: "competency",
+        origin: "starting",
+        initialType: "alternative",
+        level: 1,
+        bonus: 0
+      }]
+    });
+    const restored = deserializeCharacter(serializeCharacter(character));
+    expect(restored.sex).toBe("Maschile");
+    expect(restored.background).toBe("Vagabondo");
+    expect(restored.skills[0]?.initialType).toBe("alternative");
+    expect(restored.skills[0]?.level).toBe(1);
+    expect(restored.skills[0]?.bonus).toBe(0);
+  });
+
   it("serializza e ripristina il personaggio", () => {
     const character = createCharacter({
       id: "hero-1",
