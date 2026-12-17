@@ -151,8 +151,10 @@ describe("modello del personaggio", () => {
     const character = createCharacter({
       id: "hero-meta",
       name: "Esploratore",
-      sex: "Maschile",
-      background: "Vagabondo",
+      sex: "Maschio",
+      gender: "Cisgender",
+      background: "Nomade / Apolide",
+      backgroundReward: "Mappa personale",
       attributes: baseAttributes,
       skills: [{
         id: "skill-meta",
@@ -165,8 +167,10 @@ describe("modello del personaggio", () => {
       }]
     });
     const restored = deserializeCharacter(serializeCharacter(character));
-    expect(restored.sex).toBe("Maschile");
-    expect(restored.background).toBe("Vagabondo");
+    expect(restored.sex).toBe("Maschio");
+    expect(restored.gender).toBe("Cisgender");
+    expect(restored.background).toBe("Nomade / Apolide");
+    expect(restored.backgroundReward).toBe("Mappa personale");
     expect(restored.skills[0]?.initialType).toBe("alternative");
     expect(restored.skills[0]?.level).toBe(1);
     expect(restored.skills[0]?.bonus).toBe(0);

@@ -48,7 +48,9 @@ export interface Character {
   id: string;
   name: string;
   sex?: string;
+  gender?: string;
   background?: string;
+  backgroundReward?: string;
   attributes: Attributes;
   skills: CharacterSkill[];
 }
@@ -57,7 +59,9 @@ export interface CreateCharacterInput {
   id: string;
   name: string;
   sex?: string;
+  gender?: string;
   background?: string;
+  backgroundReward?: string;
   attributes: Attributes;
   skills?: CharacterSkill[];
 }
@@ -177,7 +181,9 @@ export function createCharacter(input: CreateCharacterInput): Character {
     id: input.id.trim(),
     name: input.name.trim(),
     ...(input.sex ? { sex: input.sex.trim() } : {}),
+    ...(input.gender ? { gender: input.gender.trim() } : {}),
     ...(input.background ? { background: input.background.trim() } : {}),
+    ...(input.backgroundReward ? { backgroundReward: input.backgroundReward.trim() } : {}),
     attributes: { ...input.attributes },
     skills: skills.map((skill) => ({ ...skill }))
   };
@@ -261,7 +267,9 @@ export function deserializeCharacter(serialized: string): Character {
     id: candidate.id as string,
     name: candidate.name as string,
     sex: typeof candidate.sex === "string" ? candidate.sex : undefined,
+    gender: typeof candidate.gender === "string" ? candidate.gender : undefined,
     background: typeof candidate.background === "string" ? candidate.background : undefined,
+    backgroundReward: typeof candidate.backgroundReward === "string" ? candidate.backgroundReward : undefined,
     attributes: candidate.attributes as Attributes,
     skills: candidate.skills as CharacterSkill[]
   });
