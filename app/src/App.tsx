@@ -53,7 +53,6 @@ const BACKGROUNDS = [
   { name: "Senzamemoria / Amnesiaco", consequence: "Il tuo passato potrebbe rivelare che eri qualcuno di importante, pericoloso o diverso da ciò che credi.", description: "Ti sei risvegliato senza ricordi, con pochi oggetti e indizi scollegati.", advantage: "Il tuo passato è un mistero che può emergere attraverso eventi e incontri.", rewards: ["Dispositivo sconosciuto", "Documento cifrato", "Oggetto personale"] }
 ] as const;
 
-const SEX_OPTIONS = ["Maschio", "Femmina", "Ermafrodito", "Asessuato"] as const;
 const GENDER_OPTIONS = ["Cisgender", "Transgender", "Non binario", "Genderfluid", "Agender / Neutro", "Bigender / Pangender"] as const;
 
 function freshAllocation(): Attributes {
@@ -67,7 +66,6 @@ export default function App() {
   const [showDossier, setShowDossier] = useState(false);
   const [creatorStep, setCreatorStep] = useState<"identity" | "attributes" | "competencies" | "summary">("identity");
   const [name, setName] = useState("");
-  const [sex, setSex] = useState("");
   const [gender, setGender] = useState("");
   const [background, setBackground] = useState<string>("");
   const [backgroundReward, setBackgroundReward] = useState("");
@@ -114,13 +112,12 @@ export default function App() {
 
   function createNewCharacter(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!allocationValid || !name.trim() || !sex.trim() || (sex !== "Asessuato" && !gender) || !background || !backgroundReward || selectedCompetencyIds.length !== 1) return;
+    if (!allocationValid || !name.trim() || !gender || !background || !backgroundReward || selectedCompetencyIds.length !== 1) return;
     try {
       const next = createCharacterFromAllocation({
         id: crypto.randomUUID(),
         name,
-        sex,
-        gender: sex === "Asessuato" ? "Non applicabile" : gender,
+        gender,
         background,
         backgroundReward,
         attributes: allocation,
@@ -141,7 +138,6 @@ export default function App() {
         characters: [...current.characters, next]
       }));
       setName("");
-      setSex("");
       setGender("");
       setBackground("");
       setBackgroundReward("");
@@ -314,7 +310,6 @@ export default function App() {
           setShowCreator((current) => !current);
           setCreatorStep("identity");
           setName("");
-          setSex("");
           setGender("");
           setBackground("");
           setBackgroundReward("");
@@ -360,8 +355,7 @@ export default function App() {
                 <div className="creation-section-head"><div><p>01 / IDENTITÀ</p><h2>Identifica il soggetto</h2><span>Inserisci i dati fondamentali del personaggio.</span></div><b>IDENTIFICATION</b></div>
                 <label className="creation-field"><span>NOME DEL PERSONAGGIO</span><input value={name} onChange={event => setName(event.target.value)} placeholder="Inserisci un nominativo..." autoFocus /></label>
                 <div className="identity-fields">
-                  <label className="creation-field"><span>SESSO</span><select value={sex} onChange={event => { setSex(event.target.value); setGender(event.target.value === "Asessuato" ? "Non applicabile" : ""); }}><option value="">Seleziona il sesso...</option>{SEX_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}</select></label>
-                  <label className="creation-field"><span>GENERE</span><select value={gender} disabled={!sex || sex === "Asessuato"} onChange={event => setGender(event.target.value)}><option value="">{sex === "Asessuato" ? "Non applicabile" : "Seleziona il genere..."}</option>{sex === "Asessuato" && <option value="Non applicabile">Non applicabile</option>}{GENDER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}</select><small>{sex === "Asessuato" ? "Campo non applicabile per questa caratterizzazione." : "Cisgender e Transgender descrivono il rapporto tra identità di genere e sesso assegnato alla nascita."}</small></label>
+                  <label className="creation-field"><span>GENERE</span><select value={gender} onChange={event => setGender(event.target.value)}><option value="">Seleziona il genere...</option>{GENDER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}</select><small>Identità di genere del personaggio.</small></label>
                 </div>
                 <div className="creation-choice-block">
                   <div className="creation-section-head compact"><div><p>ORIGINI / BACKGROUND</p><h3>Da dove provieni?</h3></div><small>20 ORIGINI · 4 CATEGORIE</small></div>
@@ -395,7 +389,7 @@ export default function App() {
                 <h3>{name.trim() || "NUOVO SOGGETTO"}</h3>
                 <span>{background || "BACKGROUND NON ASSEGNATO"}</span>
                 <div className="creation-side-divider" />
-                <div className="creation-data-line"><small>SESSO</small><b>{sex || "—"}</b></div><div className="creation-data-line"><small>GENERE</small><b>{gender || "—"}</b></div><div className="creation-data-line"><small>RICOMPENSA</small><b>{backgroundReward || "—"}</b></div>
+                <div className="creation-data-line"><small>GENERE</small><b>{gender || "—"}</b></div><div className="creation-data-line"><small>RICOMPENSA</small><b>{backgroundReward || "—"}</b></div>
                 <div className="creation-data-line"><small>STATO</small><b className="signal-cyan">IN CONFIGURAZIONE</b></div>
               </aside>
             </div>
@@ -461,7 +455,7 @@ export default function App() {
           {creatorStep === "summary" && (
             <div className="creation-summary">
               <div className="creation-section-head"><div><p>04 / CONFERMA</p><h2>Dossier del personaggio</h2><span>Controlla i dati prima di registrare il personaggio nell'archivio.</span></div><b>FINAL REVIEW</b></div>
-              <div className="summary-hero"><div className="creation-sigil">{name.trim().slice(0,1).toUpperCase() || "G"}</div><div><small>IDENTITÀ REGISTRATA</small><h3>{name}</h3><p>{sex} · {gender} · {background}</p><small>RICOMPENSA: {backgroundReward}</small></div></div>
+              <div className="summary-hero"><div className="creation-sigil">{name.trim().slice(0,1).toUpperCase() || "G"}</div><div><small>IDENTITÀ REGISTRATA</small><h3>{name}</h3><p>{gender} · {background}</p><small>RICOMPENSA: {backgroundReward}</small></div></div>
               <div className="summary-attributes">{ATTRIBUTE_KEYS.map(key => {const value=allocation[key];const mod=value>=13?value-12:value<=6?value-7:0;return <div key={key}><small>{ATTRIBUTE_LABELS[key]}</small><b>{value}</b><span>{mod>0?"+":""}{mod}</span></div>;})}</div>
               <div className="summary-skill"><small>COMPETENZA INIZIALE · ALTERNATIVA</small><strong>{COMPETENCY_CATALOG.find(entry => entry.id === selectedCompetencyIds[0])?.name}</strong><span>LIVELLO 1 · BONUS 0</span></div>
               <p className="creation-footnote">La creazione non avvia la partita. Il personaggio verrà salvato nell'archivio locale.</p>
@@ -474,8 +468,8 @@ export default function App() {
               const index = order.indexOf(creatorStep);
               if (index === 0) setShowCreator(false); else setCreatorStep(order[index - 1]);
             }}>← INDIETRO</button>
-            <span>{creatorStep === "identity" ? (!name.trim() || !sex.trim() || (sex !== "Asessuato" && !gender) || !background || !backgroundReward ? "COMPILA I CAMPI OBBLIGATORI" : "IDENTITÀ COMPLETA") : creatorStep === "attributes" ? `${remainingPoints} PUNTI DA DISTRIBUIRE` : creatorStep === "competencies" ? (selectedCompetencyIds.length ? "1 COMPETENZA SELEZIONATA" : "SELEZIONA UNA COMPETENZA") : "PRONTO PER LA REGISTRAZIONE"}</span>
-            {creatorStep === "identity" && <button type="button" className="creation-next" disabled={!name.trim() || !sex.trim() || (sex !== "Asessuato" && !gender) || !background || !backgroundReward} onClick={() => setCreatorStep("attributes")}>CONTINUA →</button>}
+            <span>{creatorStep === "identity" ? (!name.trim() || !gender || !background || !backgroundReward ? "COMPILA I CAMPI OBBLIGATORI" : "IDENTITÀ COMPLETA") : creatorStep === "attributes" ? `${remainingPoints} PUNTI DA DISTRIBUIRE` : creatorStep === "competencies" ? (selectedCompetencyIds.length ? "1 COMPETENZA SELEZIONATA" : "SELEZIONA UNA COMPETENZA") : "PRONTO PER LA REGISTRAZIONE"}</span>
+            {creatorStep === "identity" && <button type="button" className="creation-next" disabled={!name.trim() || !gender || !background || !backgroundReward} onClick={() => setCreatorStep("attributes")}>CONTINUA →</button>}
             {creatorStep === "attributes" && <button type="button" className="creation-next" disabled={!allocationValid} onClick={() => setCreatorStep("competencies")}>CONTINUA →</button>}
             {creatorStep === "competencies" && <button type="button" className="creation-next" disabled={selectedCompetencyIds.length !== 1} onClick={() => setCreatorStep("summary")}>RIEPILOGO →</button>}
             {creatorStep === "summary" && <button type="button" className="creation-next" onClick={() => {
@@ -494,7 +488,7 @@ export default function App() {
         <section className="inventory-profile">
           <header className="inventory-profile-head"><div><p className="eyebrow">PERSONAGGIO · LIVELLO 01</p><h2>{character.name}</h2><p>Gestione dell'equipaggiamento e degli oggetti</p></div><span className="inventory-profile-mark">INVENTARIO</span></header>
           <div className="inventory-profile-grid">
-            <section className="inventory-profile-card"><h3>IDENTITÀ E ORIGINI</h3><div className="profile-origin-line"><small>SESSO</small><b>{character.sex || "Non specificato"}</b></div><div className="profile-origin-line"><small>GENERE</small><b>{character.gender || "Non specificato"}</b></div><div className="profile-origin-line"><small>BACKGROUND</small><b>{character.background || "Non specificato"}</b></div><div className="profile-origin-line"><small>RICOMPENSA</small><b>{character.backgroundReward || "Nessuna"}</b></div></section>
+            <section className="inventory-profile-card"><h3>IDENTITÀ E ORIGINI</h3><div className="profile-origin-line"><small>GENERE</small><b>{character.gender || "Non specificato"}</b></div><div className="profile-origin-line"><small>BACKGROUND</small><b>{character.background || "Non specificato"}</b></div><div className="profile-origin-line"><small>RICOMPENSA</small><b>{character.backgroundReward || "Nessuna"}</b></div></section>
             <section className="inventory-profile-card"><h3>EQUIPAGGIAMENTO</h3><div className="profile-equipment-grid">{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="profile-equipment-slot" key={slot}><small>{slot}</small><b>Vuoto</b></div>)}</div></section>
             <section className="inventory-profile-card"><h3>OGGETTI</h3><div className="profile-item-grid"><div className="profile-item"><span>✚</span><b>Pozione curativa</b><small>2 unità · dimostrative</small></div><div className="profile-item empty"><span>＋</span><b>Spazio libero</b><small>Nessun oggetto</small></div></div></section>
             <aside className="inventory-profile-card"><h3>CARATTERISTICHE</h3>{ATTRIBUTE_KEYS.map(key=><div className="profile-attribute" key={key}><span>{ATTRIBUTE_LABELS[key]}</span><b>{character.attributes[key]}</b></div>)}<h3 className="profile-skills-title">COMPETENZA INIZIALE</h3>{character.skills.filter(skill=>skill.kind==="competency").map(skill=><p className="profile-skill" key={skill.id}>{skill.name}</p>)}</aside>
