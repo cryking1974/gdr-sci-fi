@@ -1,5 +1,7 @@
 name: Build anteprima personaggio
 
+# La build produce un unico artifact: demo ufficiale in /app e anteprima in /preview/app.
+# La pubblicazione viene eseguita dal workflow deploy-preview.yml presente su main.
 on:
   push:
     branches:
