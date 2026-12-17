@@ -504,3 +504,7 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none; }
 
 .background-consequence { display: grid; gap: 4px; padding-top: 8px; border-top: 1px solid var(--line); color: #b7afc9; font-size: 10px; line-height: 1.5; }
 .background-consequence b { color: #e4a4b4; font: 9px 'DM Mono', monospace; letter-spacing: .08em; }
+
+.profile-origin-line { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.profile-origin-line small { color: #9690a8; font: 9px 'DM Mono', monospace; letter-spacing: .06em; }
+.profile-origin-line b { color: #eeeaf7; font-size: 11px; text-align: right; }
