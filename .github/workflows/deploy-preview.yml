@@ -33,10 +33,15 @@ jobs:
           repository: ${{ github.repository }}
           run-id: ${{ github.event.workflow_run.id }}
 
-      - name: Prepara l'artifact GitHub Pages per questa esecuzione
+      - name: Estrae il sito preparato
+        run: |
+          mkdir -p _site
+          tar -xf artifact.tar -C _site
+
+      - name: Registra l'artifact GitHub Pages in questa esecuzione
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Pubblica su GitHub Pages
         id: deployment
