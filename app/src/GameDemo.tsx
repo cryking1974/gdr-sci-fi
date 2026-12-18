@@ -17,7 +17,7 @@ const MAP = [
   "#..####....####....#",
   "#..................#",
   "#....t.......r.....#",
-  "#................x#",
+  "#.................x#",
   "####################",
 ] as const;
 const START: Point = { x: 1, y: 1 };
@@ -118,6 +118,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
 
   const cells=useMemo(()=>MAP.flatMap((row,y)=>[...row].map((tile,x)=>({tile,x,y,player:position.x===x&&position.y===y}))),[position]);
   const tileClass=(tile:string)=>tile==="x"?"tile-locked":tile==="d"?"tile-door":tile==="t"?"tile-terminal":tile==="r"?"tile-rack":tile==="#"?"tile-wall":"tile-floor";
+  const miniClass=(tile:string)=>tile==="x"?"mini-locked":tile==="d"?"mini-door":tile==="t"?"mini-terminal":tile==="r"?"mini-rack":tile==="#"?"mini-wall":"mini-floor";
 
   return <main className="game2d station-game">
     <header className="game2d-top">
@@ -132,7 +133,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
     <section className="game2d-explore station-explore">
       <div className="game2d-map-heading"><span>STAZIONE SPAZIALE ABBANDONATA</span><small>POSIZIONE {position.x+1}:{position.y+1}</small><button className="minimap-toggle" onClick={()=>setLargeMapOpen(true)}>MAPPA</button></div>
       <div className="game2d-map-wrap station-map-wrap">
-        <button className="game2d-minimap" onClick={()=>setLargeMapOpen(true)} aria-label="Apri minimappa"><strong>MAPPA</strong><span className="minimap-grid station-minimap">{cells.map(c=><i key={KEY(c)} className={visited.has(KEY(c))?tileClass(c.tile):"mini-unknown"} style={c.player?{background:"#f4e69a"}:undefined}/>)}</span></button>
+        <button className="game2d-minimap" onClick={()=>setLargeMapOpen(true)} aria-label="Apri minimappa"><strong>MAPPA</strong><span className="minimap-grid station-minimap">{cells.map(c=><i key={KEY(c)} className={visited.has(KEY(c))?miniClass(c.tile):"mini-unknown"} style={c.player?{background:"#f4e69a"}:undefined}/>)}</span></button>
         <div className="station-map" style={{gridTemplateColumns:"repeat(20, minmax(0,1fr))"}}>
           {cells.map(c=>{const [sx,sy]=SPRITES[c.tile]||SPRITES["."];return <div key={KEY(c)} className={`station-tile ${tileClass(c.tile)}`} style={{"--sx":sx,"--sy":sy} as React.CSSProperties}>
             {c.tile==="d"&&<span className="door-glow"/>}
