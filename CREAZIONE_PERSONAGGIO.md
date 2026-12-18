@@ -1,13 +1,13 @@
 # Creazione del personaggio
 
-Versione progettuale: 0.2  
+Versione progettuale: 0.3  
 Interfaccia di riferimento: OBSIDIAN / SIGNAL.
 
 ## Flusso
 
 La creazione è divisa in quattro fasi:
 
-1. **Identità:** nome, sesso, genere, background e ricompensa iniziale.
+1. **Identità:** nome, sesso, genere (se applicabile), background e ricompensa iniziale.
 2. **Abilità:** distribuzione dei punti tra i sei attributi.
 3. **Disciplina:** scelta di una competenza iniziale.
 4. **Conferma:** riepilogo e salvataggio del personaggio nell'archivio.
@@ -20,7 +20,7 @@ La creazione del personaggio non avvia automaticamente una partita.
 Campo di testo obbligatorio.
 
 ### Sesso e genere
-Le opzioni e le regole sono descritte in [SESSO_GENERE.md](SESSO_GENERE.md). Entrambi i dati vengono salvati nella scheda. Se il sesso è Asessuato, il campo Genere è disabilitato e non applicabile.
+Il sesso è obbligatorio e viene scelto da un menu: Maschio, Femmina, Ermafrodito o Asessuato. Per Maschio, Femmina ed Ermafrodito viene mostrato sotto il campo Sesso un menu Genere con le opzioni definite in [SESSO_GENERE.md](SESSO_GENERE.md). Per Asessuato il campo Genere non viene mostrato e non è applicabile. I vecchi personaggi privi di sesso restano validi e vengono visualizzati come non specificati.
 
 ### Background e ricompensa
 Sono disponibili 20 background, suddivisi in quattro categorie:
@@ -30,11 +30,11 @@ Sono disponibili 20 background, suddivisi in quattro categorie:
 - Traumi, stigma ed emarginazione (11-16)
 - Mestieri e passati irregolari (17-20)
 
-Ogni background presenta una descrizione, un vantaggio fisso, tre ricompense alternative e una conseguenza narrativa. Il giocatore seleziona un solo background e una sola delle tre ricompense associate.
+Ogni background presenta una descrizione, un vantaggio fisso, una ricompensa fissa assegnata automaticamente e una conseguenza narrativa. Il giocatore seleziona il background; non deve scegliere la ricompensa. La ricompensa viene assegnata una sola volta durante la creazione.
 
-Il catalogo completo e i pacchetti iniziali sono descritti in [BACKGROUND_ORIGINI.md](BACKGROUND_ORIGINI.md).
+Il catalogo completo è descritto in [BACKGROUND_ORIGINI.md](BACKGROUND_ORIGINI.md).
 
-I vantaggi fissi sono inizialmente narrativi e contestuali. Le ricompense sono registrate come scelta del personaggio, ma i relativi valori economici, oggetti effettivi, contatti e bonus di competenza saranno implementati quando i rispettivi sistemi saranno definiti. Non inventare valori o effetti provvisori.
+I vantaggi fissi sono inizialmente narrativi e contestuali. Le ricompense vengono registrate come dati descrittivi; crediti, oggetti effettivi, contatti, compagni, impianti e bonus meccanici saranno collegati ai rispettivi sistemi quando saranno definiti. Non vengono inventati valori o effetti provvisori.
 
 ## Abilità
 
@@ -63,10 +63,10 @@ Modificatori mostrati dall'interfaccia:
 
 ## Disciplina
 
-Il giocatore sceglie una competenza dal catalogo completo. La scelta alternativa iniziale è registrata al livello 1 con bonus 0. La generazione automatica delle competenze native resta sospesa finché non sarà definita la formula basata su attributi e background.
+Il giocatore sceglie esattamente una competenza dal catalogo completo. La competenza iniziale è registrata al livello 1 con bonus 0. La scelta resta libera e non viene filtrata o ordinata in base agli attributi. Gli eventuali suggerimenti del profilo derivano da background e ricompensa iniziale, non dagli attributi; l'associazione puntuale tra background e competenze suggerite resta da completare.
 
 ## Conferma e persistenza
 
-Il riepilogo mostra identità, sesso, genere, background, ricompensa scelta, attributi e competenza iniziale.
+Il riepilogo mostra nome, sesso, genere (se applicabile), background, ricompensa assegnata, attributi e competenza iniziale.
 
-Il personaggio viene salvato nell'archivio locale. I campi aggiuntivi devono restare opzionali nel modello dati per non invalidare i salvataggi precedenti.
+Il personaggio viene salvato nell'archivio locale. I campi Sesso e Genere restano opzionali nel modello dati per non invalidare i salvataggi precedenti.

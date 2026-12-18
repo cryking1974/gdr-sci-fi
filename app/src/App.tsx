@@ -66,6 +66,7 @@ export default function App() {
   const [showDossier, setShowDossier] = useState(false);
   const [creatorStep, setCreatorStep] = useState<"identity" | "attributes" | "competencies" | "summary">("identity");
   const [name, setName] = useState("");
+  const [sex, setSex] = useState("");
   const [gender, setGender] = useState("");
   const [background, setBackground] = useState<string>("");
   const [backgroundReward, setBackgroundReward] = useState("");
@@ -112,12 +113,13 @@ export default function App() {
 
   function createNewCharacter(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!allocationValid || !name.trim() || !gender || !background || !backgroundReward || selectedCompetencyIds.length !== 1) return;
+    if (!allocationValid || !name.trim() || !sex || (sex !== "Asessuato" && !gender) || !background || !backgroundReward || selectedCompetencyIds.length !== 1) return;
     try {
       const next = createCharacterFromAllocation({
         id: crypto.randomUUID(),
         name,
-        gender,
+        sex,
+        gender: sex === "Asessuato" ? undefined : gender,
         background,
         backgroundReward,
         attributes: allocation,
@@ -138,6 +140,7 @@ export default function App() {
         characters: [...current.characters, next]
       }));
       setName("");
+      setSex("");
       setGender("");
       setBackground("");
       setBackgroundReward("");
@@ -310,6 +313,7 @@ export default function App() {
           setShowCreator((current) => !current);
           setCreatorStep("identity");
           setName("");
+          setSex("");
           setGender("");
           setBackground("");
           setBackgroundReward("");
@@ -355,7 +359,9 @@ export default function App() {
                 <div className="creation-section-head"><div><p>01 / IDENTITÀ</p><h2>Identifica il soggetto</h2><span>Inserisci i dati fondamentali del personaggio.</span></div><b>IDENTIFICATION</b></div>
                 <label className="creation-field"><span>NOME DEL PERSONAGGIO</span><input value={name} onChange={event => setName(event.target.value)} placeholder="Inserisci un nominativo..." autoFocus /></label>
                 <div className="identity-fields">
-                  <label className="creation-field"><span>GENERE</span><select value={gender} onChange={event => setGender(event.target.value)}><option value="">Seleziona il genere...</option>{GENDER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}</select><small>Identità di genere del personaggio.</small></label>
+                  <label className="creation-field"><span>SESSO</span><select value={sex} onChange={event => { setSex(event.target.value); setGender(""); }}><option value="">Seleziona il sesso...</option>{["Maschio", "Femmina", "Ermafrodito", "Asessuato"].map(option => <option key={option} value={option}>{option}</option>)}</select></label>
+                  {sex && sex !== "Asessuato" && <label className="creation-field"><span>GENERE</span><select value={gender} onChange={event => setGender(event.target.value)}><option value="">Seleziona il genere...</option>{GENDER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}</select><small>Identità di genere del personaggio.</small></label>}
+                  {sex === "Asessuato" && <p className="creation-footnote">Per un personaggio asessuato il genere non viene richiesto.</p>}
                 </div>
                 <div className="creation-choice-block">
                   <div className="creation-section-head compact"><div><p>ORIGINI / BACKGROUND</p><h3>Da dove provieni?</h3></div><small>20 ORIGINI · 4 CATEGORIE</small></div>
@@ -366,7 +372,7 @@ export default function App() {
                         {BACKGROUNDS.slice(categoryIndex === 0 ? 0 : categoryIndex === 1 ? 5 : categoryIndex === 2 ? 10 : 16, categoryIndex === 0 ? 5 : categoryIndex === 1 ? 10 : categoryIndex === 2 ? 16 : 20).map((entry, localIndex) => {
                           const index = (categoryIndex === 0 ? 0 : categoryIndex === 1 ? 5 : categoryIndex === 2 ? 10 : 16) + localIndex;
                           const selected = background === entry.name;
-                          return <button type="button" key={entry.name} className={selected ? "background-card selected" : "background-card"} onClick={() => { setBackground(entry.name); setBackgroundReward(""); }}>
+                          return <button type="button" key={entry.name} className={selected ? "background-card selected" : "background-card"} onClick={() => { setBackground(entry.name); setBackgroundReward(entry.rewards[0]); }}>
                             <span className="background-index">{String(index + 1).padStart(2, "0")}</span><strong>{entry.name}</strong><small>{entry.description}</small><span className="background-advantage"><b>VANTAGGIO</b>{entry.advantage}</span><span className="background-consequence"><b>CONSEGUENZA</b>{entry.consequence}</span>
                             <i>{selected ? "SELEZIONATO" : "SELEZIONA"}</i>
                           </button>;
@@ -375,11 +381,9 @@ export default function App() {
                     </div>
                   ))}
                   {background && <div className="background-reward-panel">
-                    <div className="creation-section-head compact"><div><p>RICOMPENSA DI ORIGINE</p><h3>{background}</h3></div><small>SCEGLI UNA SOLA RICOMPENSA</small></div>
-                    <div className="background-reward-options">
-                      {BACKGROUNDS.find(entry => entry.name === background)?.rewards.map(reward => <button type="button" key={reward} className={backgroundReward === reward ? "reward-choice selected" : "reward-choice"} onClick={() => setBackgroundReward(reward)}>{reward}<span>{backgroundReward === reward ? "✓ SELEZIONATA" : "SELEZIONA"}</span></button>)}
-                    </div>
-                    <p className="creation-footnote">La ricompensa viene registrata nella scheda. Crediti, oggetti e contatti effettivi saranno collegati ai rispettivi sistemi quando saranno definiti.</p>
+                    <div className="creation-section-head compact"><div><p>RICOMPENSA AUTOMATICA</p><h3>{background}</h3></div><small>ASSEGNATA UNA SOLA VOLTA</small></div>
+                    <div className="reward-choice selected">{backgroundReward}<span>✓ ASSEGNATA</span></div>
+                    <p className="creation-footnote">La ricompensa è fissa per questo background. Il suo effetto concreto verrà collegato al sistema appropriato quando sarà implementato.</p>
                   </div>}
                 </div>
               </section>
@@ -389,7 +393,7 @@ export default function App() {
                 <h3>{name.trim() || "NUOVO SOGGETTO"}</h3>
                 <span>{background || "BACKGROUND NON ASSEGNATO"}</span>
                 <div className="creation-side-divider" />
-                <div className="creation-data-line"><small>GENERE</small><b>{gender || "—"}</b></div><div className="creation-data-line"><small>RICOMPENSA</small><b>{backgroundReward || "—"}</b></div>
+                <div className="creation-data-line"><small>SESSO</small><b>{sex || "—"}</b></div><div className="creation-data-line"><small>GENERE</small><b>{sex === "Asessuato" ? "Non applicabile" : gender || "—"}</b></div><div className="creation-data-line"><small>RICOMPENSA</small><b>{backgroundReward || "—"}</b></div>
                 <div className="creation-data-line"><small>STATO</small><b className="signal-cyan">IN CONFIGURAZIONE</b></div>
               </aside>
             </div>
@@ -428,7 +432,7 @@ export default function App() {
             <div className="creation-workspace">
               <section className="creation-main-panel">
                 <div className="creation-section-head"><div><p>03 / DISCIPLINA</p><h2>Scegli la tua competenza</h2><span>Una sola capacità iniziale. La scelta resta tua.</span></div><b>SKILL SELECTION</b></div>
-                <div className="native-prompt"><div><small>01 / COMPETENZE NATIVE</small><h3>Suggerimenti del profilo</h3><p>Le competenze native saranno suggerite in base alle abilità e al background. La formula di assegnazione è ancora in progettazione: non mostriamo suggerimenti inventati.</p></div><span>IN ATTESA</span></div>
+                <div className="native-prompt"><div><small>01 / COMPETENZE NATIVE</small><h3>Suggerimenti del profilo</h3><p>I suggerimenti saranno ricavati dal background e dalla sua ricompensa iniziale. Gli attributi non partecipano ai suggerimenti. La selezione resta libera; il tree dei suggerimenti verrà collegato al catalogo in un passaggio dedicato.</p></div><span>IN ATTESA</span></div>
                 <div className="creation-section-head compact"><div><p>02 / SCELTA LIBERA</p><h3>Esplora il catalogo completo</h3></div><small>UNA SOLA SCELTA · QUALSIASI AREA</small></div>
                 <div className="area-chip-list">
                   <button type="button" className={creationCatalogFilter === "" ? "area-chip active" : "area-chip"} onClick={() => setCreationCatalogFilter("")}>TUTTE LE AREE</button>
@@ -455,7 +459,7 @@ export default function App() {
           {creatorStep === "summary" && (
             <div className="creation-summary">
               <div className="creation-section-head"><div><p>04 / CONFERMA</p><h2>Dossier del personaggio</h2><span>Controlla i dati prima di registrare il personaggio nell'archivio.</span></div><b>FINAL REVIEW</b></div>
-              <div className="summary-hero"><div className="creation-sigil">{name.trim().slice(0,1).toUpperCase() || "G"}</div><div><small>IDENTITÀ REGISTRATA</small><h3>{name}</h3><p>{gender} · {background}</p><small>RICOMPENSA: {backgroundReward}</small></div></div>
+              <div className="summary-hero"><div className="creation-sigil">{name.trim().slice(0,1).toUpperCase() || "G"}</div><div><small>IDENTITÀ REGISTRATA</small><h3>{name}</h3><p>{sex}{gender ? ` · ${gender}` : ""} · {background}</p><small>RICOMPENSA ASSEGNATA: {backgroundReward}</small></div></div>
               <div className="summary-attributes">{ATTRIBUTE_KEYS.map(key => {const value=allocation[key];const mod=value>=13?value-12:value<=6?value-7:0;return <div key={key}><small>{ATTRIBUTE_LABELS[key]}</small><b>{value}</b><span>{mod>0?"+":""}{mod}</span></div>;})}</div>
               <div className="summary-skill"><small>COMPETENZA INIZIALE · ALTERNATIVA</small><strong>{COMPETENCY_CATALOG.find(entry => entry.id === selectedCompetencyIds[0])?.name}</strong><span>LIVELLO 1 · BONUS 0</span></div>
               <p className="creation-footnote">La creazione non avvia la partita. Il personaggio verrà salvato nell'archivio locale.</p>
@@ -468,8 +472,8 @@ export default function App() {
               const index = order.indexOf(creatorStep);
               if (index === 0) setShowCreator(false); else setCreatorStep(order[index - 1]);
             }}>← INDIETRO</button>
-            <span>{creatorStep === "identity" ? (!name.trim() || !gender || !background || !backgroundReward ? "COMPILA I CAMPI OBBLIGATORI" : "IDENTITÀ COMPLETA") : creatorStep === "attributes" ? `${remainingPoints} PUNTI DA DISTRIBUIRE` : creatorStep === "competencies" ? (selectedCompetencyIds.length ? "1 COMPETENZA SELEZIONATA" : "SELEZIONA UNA COMPETENZA") : "PRONTO PER LA REGISTRAZIONE"}</span>
-            {creatorStep === "identity" && <button type="button" className="creation-next" disabled={!name.trim() || !gender || !background || !backgroundReward} onClick={() => setCreatorStep("attributes")}>CONTINUA →</button>}
+            <span>{creatorStep === "identity" ? (!name.trim() || !sex || (sex !== "Asessuato" && !gender) || !background || !backgroundReward ? "COMPILA I CAMPI OBBLIGATORI" : "IDENTITÀ COMPLETA") : creatorStep === "attributes" ? `${remainingPoints} PUNTI DA DISTRIBUIRE` : creatorStep === "competencies" ? (selectedCompetencyIds.length ? "1 COMPETENZA SELEZIONATA" : "SELEZIONA UNA COMPETENZA") : "PRONTO PER LA REGISTRAZIONE"}</span>
+            {creatorStep === "identity" && <button type="button" className="creation-next" disabled={!name.trim() || !sex || (sex !== "Asessuato" && !gender) || !background || !backgroundReward} onClick={() => setCreatorStep("attributes")}>CONTINUA →</button>}
             {creatorStep === "attributes" && <button type="button" className="creation-next" disabled={!allocationValid} onClick={() => setCreatorStep("competencies")}>CONTINUA →</button>}
             {creatorStep === "competencies" && <button type="button" className="creation-next" disabled={selectedCompetencyIds.length !== 1} onClick={() => setCreatorStep("summary")}>RIEPILOGO →</button>}
             {creatorStep === "summary" && <button type="button" className="creation-next" onClick={() => {
@@ -488,7 +492,7 @@ export default function App() {
         <section className="inventory-profile">
           <header className="inventory-profile-head"><div><p className="eyebrow">PERSONAGGIO · LIVELLO 01</p><h2>{character.name}</h2><p>Gestione dell'equipaggiamento e degli oggetti</p></div><span className="inventory-profile-mark">INVENTARIO</span></header>
           <div className="inventory-profile-grid">
-            <section className="inventory-profile-card"><h3>IDENTITÀ E ORIGINI</h3><div className="profile-origin-line"><small>GENERE</small><b>{character.gender || "Non specificato"}</b></div><div className="profile-origin-line"><small>BACKGROUND</small><b>{character.background || "Non specificato"}</b></div><div className="profile-origin-line"><small>RICOMPENSA</small><b>{character.backgroundReward || "Nessuna"}</b></div></section>
+            <section className="inventory-profile-card"><h3>IDENTITÀ E ORIGINI</h3><div className="profile-origin-line"><small>SESSO</small><b>{character.sex || "Non specificato"}</b></div><div className="profile-origin-line"><small>GENERE</small><b>{character.sex === "Asessuato" ? "Non applicabile" : character.gender || "Non specificato"}</b></div><div className="profile-origin-line"><small>BACKGROUND</small><b>{character.background || "Non specificato"}</b></div><div className="profile-origin-line"><small>RICOMPENSA</small><b>{character.backgroundReward || "Nessuna"}</b></div></section>
             <section className="inventory-profile-card"><h3>EQUIPAGGIAMENTO</h3><div className="profile-equipment-grid">{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="profile-equipment-slot" key={slot}><small>{slot}</small><b>Vuoto</b></div>)}</div></section>
             <section className="inventory-profile-card"><h3>OGGETTI</h3><div className="profile-item-grid"><div className="profile-item"><span>✚</span><b>Pozione curativa</b><small>2 unità · dimostrative</small></div><div className="profile-item empty"><span>＋</span><b>Spazio libero</b><small>Nessun oggetto</small></div></div></section>
             <aside className="inventory-profile-card"><h3>CARATTERISTICHE</h3>{ATTRIBUTE_KEYS.map(key=><div className="profile-attribute" key={key}><span>{ATTRIBUTE_LABELS[key]}</span><b>{character.attributes[key]}</b></div>)}<h3 className="profile-skills-title">COMPETENZA INIZIALE</h3>{character.skills.filter(skill=>skill.kind==="competency").map(skill=><p className="profile-skill" key={skill.id}>{skill.name}</p>)}</aside>
