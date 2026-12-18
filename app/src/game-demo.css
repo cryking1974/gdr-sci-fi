@@ -209,6 +209,9 @@
 .door-glow{position:absolute;inset:3px 11px;background:linear-gradient(90deg,#263744,#e5a84f,#263744);box-shadow:0 0 8px #f4a84688}.terminal-glow{position:absolute;inset:5px;background:#1a5260;box-shadow:0 0 10px #43d5ed;opacity:.85}
 .station-player{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);height:90%;aspect-ratio:2/3;display:block;filter:drop-shadow(0 2px 3px #000)}
 .station-player .hero-atlas-frame{display:block;width:100%;height:100%;background-size:400% 400%;image-rendering:pixelated}
+.station-player.walking .hero-atlas-frame{animation:station-hero-walk .36s steps(4,end) 1}
+@keyframes station-hero-walk{from{background-position-x:0%}to{background-position-x:100%}}
+@media(prefers-reduced-motion:reduce){.station-player.walking .hero-atlas-frame{animation:none}}
 .station-game .game2d-message{color:#d8eaf2}.station-game .game2d-dpad button{background:linear-gradient(145deg,#355568,#1b3040);border-color:#5c8094}
 .station-actions{display:grid;justify-items:end;gap:5px}.station-actions button{padding:10px 15px;border:1px solid #4bbfd0;border-radius:7px;background:#153b48;color:#b8f5fb;font:700 10px ui-monospace,monospace;letter-spacing:1px}.station-actions span{font:8px ui-monospace,monospace;color:#9eb4c2}
 .station-minimap{grid-template-columns:repeat(20,minmax(0,1fr));aspect-ratio:5/3}.station-large-map{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));aspect-ratio:5/3;gap:2px;padding:12px;background:#0d1720;border:1px solid #536a7b}.station-large-map i{min-width:0;min-height:0;border-radius:1px}
