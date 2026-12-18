@@ -1,7 +1,7 @@
 name: Build e pubblica anteprima personaggio
 
 # La build produce un unico artifact: demo ufficiale in /app e anteprima in /preview/app.
-# Build e pubblicazione avvengono nella stessa esecuzione, così Pages riceve l'artifact corretto.
+# La pubblicazione centralizzata su main riceve l'artifact prodotto da questa build.
 on:
   push:
     branches:
