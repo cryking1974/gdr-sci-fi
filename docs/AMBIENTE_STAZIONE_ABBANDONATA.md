@@ -1,0 +1,70 @@
+# Primo ambiente: stazione spaziale abbandonata
+
+## Obiettivo
+
+Realizzare il primo ambiente realmente esplorabile del progetto, sostituendo la mappa provvisoria fantasy della demo con una piccola sezione di una stazione spaziale dismessa.
+
+Questa è la prima consegna della Fase 1 della roadmap. Non avvia ancora una campagna narrativa e non anticipa il sistema di combattimento.
+
+## Specifiche tecniche iniziali
+
+- Visuale: dall'alto.
+- Movimento: a caselle, una casella per input.
+- Direzioni: quattro (nord, sud, est, ovest), senza diagonali.
+- Griglia: 20 colonne × 12 righe.
+- Dimensione logica di una casella: 32 × 32 pixel.
+- Collisioni: pareti, porte chiuse e arredi solidi bloccano il movimento.
+- Input: frecce direzionali e WASD; mantenere i controlli touch già presenti.
+- Esplorazione: il personaggio resta allineato alla griglia; nessuno scorrimento libero tra le caselle.
+
+## Struttura della mappa
+
+La prima area comprende:
+1. un ingresso di servizio nella parte ovest;
+2. un corridoio principale che attraversa la sezione;
+3. una sala di controllo accessibile dal corridoio;
+4. un locale tecnico laterale;
+5. una porta automatica che conduce a un tratto ancora inaccessibile;
+6. un terminale utilizzabile come prima interazione ambientale.
+
+La geometria deve creare un percorso leggibile e almeno un breve ramo laterale da esplorare. Le stanze devono essere collegate da passaggi reali, non soltanto decorate.
+
+## Elementi ambientali
+
+- Pavimento metallico modulare.
+- Pareti e angoli metallici.
+- Porte automatiche.
+- Pannelli e console.
+- Arredi tecnici che fungono da ostacoli.
+- Luci d'emergenza e segnaletica.
+- Terminale interattivo.
+
+## Comportamento delle interazioni
+
+- Il personaggio non può attraversare pareti, arredi solidi o porte chiuse.
+- Il terminale si attiva quando il personaggio è adiacente e il giocatore usa il comando interazione.
+- La porta bloccata mostra un messaggio contestuale; non richiede ancora un sistema completo di chiavi o inventario.
+- Le aree non esplorate possono restare nascoste nella minimappa, riutilizzando il comportamento già presente.
+
+## Fuori ambito in questa consegna
+
+- Combattimento e nemici.
+- Missioni e trama completa.
+- Inventario ed equipaggiamento definitivi.
+- Progressione, statistiche e abilità.
+- Salvataggi definitivi.
+
+I menu e le funzioni già presenti nella demo vanno preservati, salvo incompatibilità dirette con la nuova mappa.
+
+## Asset grafici
+
+Il tileset sarà prodotto come immagine unica con celle da 32 × 32 pixel, griglia regolare e sfondo trasparente dove necessario. Gli elementi animati (porte e luci) potranno usare frame separati in una fase successiva. La grafica deve essere coerente, leggibile dall'alto e priva di testo incorporato nei tile, così le etichette potranno essere localizzate nell'interfaccia.
+
+## Criteri di completamento
+
+- Il personaggio si muove di una casella per input nelle quattro direzioni.
+- Non attraversa pareti, porte chiuse o arredi.
+- La mappa contiene ingresso, corridoio, sala di controllo, locale tecnico e porta bloccata.
+- Il terminale è raggiungibile e attivabile da una casella adiacente.
+- La minimappa riflette le caselle esplorate.
+- La scena resta utilizzabile con tastiera e controlli touch.
