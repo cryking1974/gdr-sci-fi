@@ -1,11 +1,20 @@
-# Genere del personaggio
+# Sesso e genere del personaggio
 
-Versione progettuale: 0.2  
-Stato: il campo Sesso non viene richiesto né mostrato nell'interfaccia di creazione o nella scheda. Viene registrato soltanto il Genere.
+Versione progettuale: 0.3  
+Stato: regole di selezione approvate; conseguenze meccaniche e narrative da sviluppare.
+
+## Campo Sesso
+
+Il sesso viene selezionato da un menu a tendina con queste opzioni:
+
+- Maschio
+- Femmina
+- Ermafrodito
+- Asessuato
 
 ## Campo Genere
 
-Il genere viene selezionato da un menu a tendina:
+Il campo Genere viene mostrato sotto Sesso e offre queste opzioni:
 
 - Cisgender
 - Transgender
@@ -14,11 +23,12 @@ Il genere viene selezionato da un menu a tendina:
 - Agender / Neutro
 - Bigender / Pangender
 
-Il campo è indipendente da un dato di sesso biologico, che non viene raccolto dall'interfaccia.
+Se il sesso selezionato è **Asessuato**, il campo Genere non viene mostrato e il dato non è applicabile. Per gli altri valori il campo Genere è obbligatorio durante la creazione.
 
 ## Persistenza e utilizzo
 
-- Il genere è un dato persistente della scheda personaggio.
-- Può essere consultato da dialoghi, eventi e sistemi di interazione.
-- Può influenzare la percezione sociale e alcune reazioni dei personaggi non giocanti, in base alla cultura e al contesto dell'ambientazione.
-- Non assegna automaticamente bonus o penalità agli attributi.
+- Sesso e genere, quando applicabile, sono dati persistenti della scheda personaggio.
+- Possono essere consultati da dialoghi, eventi e sistemi di interazione.
+- In base all'ambientazione e al contesto, potranno influenzare Carisma, dialoghi, percezione sociale e reazioni dei personaggi non giocanti.
+- Non sono definiti bonus o penalità automatici: eventuali effetti numerici e narrativi dovranno essere progettati esplicitamente.
+- I vecchi salvataggi senza il campo Sesso restano validi; il dato può risultare non specificato nei personaggi già creati.
