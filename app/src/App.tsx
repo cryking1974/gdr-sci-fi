@@ -432,7 +432,7 @@ export default function App() {
             <div className="creation-workspace">
               <section className="creation-main-panel">
                 <div className="creation-section-head"><div><p>03 / DISCIPLINA</p><h2>Scegli la tua competenza</h2><span>Una sola capacità iniziale. La scelta resta tua.</span></div><b>SKILL SELECTION</b></div>
-                <div className="native-prompt"><div><small>01 / COMPETENZE NATIVE</small><h3>Suggerimenti del profilo</h3><p>Le competenze native saranno suggerite in base alle abilità e al background. La formula di assegnazione è ancora in progettazione: non mostriamo suggerimenti inventati.</p></div><span>IN ATTESA</span></div>
+                <div className="native-prompt"><div><small>01 / COMPETENZE NATIVE</small><h3>Suggerimenti del profilo</h3><p>I suggerimenti saranno ricavati dal background e dalla sua ricompensa iniziale. Gli attributi non partecipano ai suggerimenti. La selezione resta libera; il tree dei suggerimenti verrà collegato al catalogo in un passaggio dedicato.</p></div><span>IN ATTESA</span></div>
                 <div className="creation-section-head compact"><div><p>02 / SCELTA LIBERA</p><h3>Esplora il catalogo completo</h3></div><small>UNA SOLA SCELTA · QUALSIASI AREA</small></div>
                 <div className="area-chip-list">
                   <button type="button" className={creationCatalogFilter === "" ? "area-chip active" : "area-chip"} onClick={() => setCreationCatalogFilter("")}>TUTTE LE AREE</button>
