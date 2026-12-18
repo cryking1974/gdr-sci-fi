@@ -372,7 +372,7 @@ export default function App() {
                         {BACKGROUNDS.slice(categoryIndex === 0 ? 0 : categoryIndex === 1 ? 5 : categoryIndex === 2 ? 10 : 16, categoryIndex === 0 ? 5 : categoryIndex === 1 ? 10 : categoryIndex === 2 ? 16 : 20).map((entry, localIndex) => {
                           const index = (categoryIndex === 0 ? 0 : categoryIndex === 1 ? 5 : categoryIndex === 2 ? 10 : 16) + localIndex;
                           const selected = background === entry.name;
-                          return <button type="button" key={entry.name} className={selected ? "background-card selected" : "background-card"} onClick={() => { setBackground(entry.name); setBackgroundReward(""); }}>
+                          return <button type="button" key={entry.name} className={selected ? "background-card selected" : "background-card"} onClick={() => { setBackground(entry.name); setBackgroundReward(entry.rewards[0]); }}>
                             <span className="background-index">{String(index + 1).padStart(2, "0")}</span><strong>{entry.name}</strong><small>{entry.description}</small><span className="background-advantage"><b>VANTAGGIO</b>{entry.advantage}</span><span className="background-consequence"><b>CONSEGUENZA</b>{entry.consequence}</span>
                             <i>{selected ? "SELEZIONATO" : "SELEZIONA"}</i>
                           </button>;
