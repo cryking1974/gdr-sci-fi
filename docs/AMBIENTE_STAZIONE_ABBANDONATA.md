@@ -103,3 +103,8 @@ La seconda consegna collega il personaggio creato alla scena esplorabile, senza 
 - Tastiera e controlli touch producono lo stesso comportamento.
 - Menu, salvataggi, minimappa, zoom e collisioni restano funzionanti.
 - L'animazione rispetta la preferenza di movimento ridotto del dispositivo.
+
+
+## Correzione animazione protagonista
+
+La camminata usa la riga dell'atlas corrispondente alla direzione e scorre orizzontalmente le quattro colonne. La posizione verticale è mantenuta tramite una variabile CSS dedicata, così l'animazione orizzontale non interferisce con la selezione della direzione. Ogni spostamento valido riavvia una breve sequenza; a riposo il personaggio torna al primo fotogramma della direzione corrente. La struttura dell'atlas resta quella 4 × 4 già adottata e dovrà essere verificata visivamente sui fotogrammi originali.
