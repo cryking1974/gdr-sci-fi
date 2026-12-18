@@ -3,7 +3,7 @@ name: Pubblica anteprima da main
 on:
   workflow_run:
     workflows:
-      - Build anteprima personaggio
+      - Build e pubblica anteprima personaggio
     types:
       - completed
 
@@ -32,6 +32,11 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Prepara l'artifact GitHub Pages per questa esecuzione
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
 
       - name: Pubblica su GitHub Pages
         id: deployment
