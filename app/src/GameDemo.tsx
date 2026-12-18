@@ -46,6 +46,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   const [largeMapOpen, setLargeMapOpen] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [mapZoom, setMapZoom] = useState<1 | 1.5 | 2>(2);
 
   const adjacentTo = useCallback((target: Point) => Math.abs(position.x-target.x)+Math.abs(position.y-target.y)===1, [position]);
   const interact = useCallback(() => {
@@ -131,10 +132,10 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
       <div className="game2d-inventory"><span>PASSI</span><b>{moves}</b></div>
     </section>
     <section className="game2d-explore station-explore">
-      <div className="game2d-map-heading"><span>STAZIONE SPAZIALE ABBANDONATA</span><small>POSIZIONE {position.x+1}:{position.y+1}</small><button className="minimap-toggle" onClick={()=>setLargeMapOpen(true)}>MAPPA</button></div>
+      <div className="game2d-map-heading"><span>STAZIONE SPAZIALE ABBANDONATA</span><small>POSIZIONE {position.x+1}:{position.y+1}</small><div className="station-map-tools"><div className="station-zoom-controls" role="group" aria-label="Zoom mappa">{([1,1.5,2] as const).map(level=><button key={level} className={mapZoom===level?"active":""} aria-pressed={mapZoom===level} onClick={()=>setMapZoom(level)}>{level}x</button>)}</div><button className="minimap-toggle" onClick={()=>setLargeMapOpen(true)}>MAPPA</button></div></div>
       <div className="game2d-map-wrap station-map-wrap">
         <button className="game2d-minimap" onClick={()=>setLargeMapOpen(true)} aria-label="Apri minimappa"><strong>MAPPA</strong><span className="minimap-grid station-minimap">{cells.map(c=><i key={KEY(c)} className={visited.has(KEY(c))?miniClass(c.tile):"mini-unknown"} style={c.player?{background:"#f4e69a"}:undefined}/>)}</span></button>
-        <div className="station-map" style={{gridTemplateColumns:"repeat(20, minmax(0,1fr))"}}>
+        <div className="station-map" style={{width:`${mapZoom*100}%`,transform:`translate(-${((position.x+0.5)/20)*100}%, -${((position.y+0.5)/12)*100}%)`,gridTemplateColumns:"repeat(20, minmax(0,1fr))",gridTemplateRows:"repeat(12, minmax(0,1fr))"}}>
           {cells.map(c=>{const [sx,sy]=SPRITES[c.tile]||SPRITES["."];return <div key={KEY(c)} className={`station-tile ${tileClass(c.tile)}`} style={{"--sx":sx,"--sy":sy} as React.CSSProperties}>
             {c.tile==="d"&&<span className="door-glow"/>}
             {c.tile==="t"&&<span className="terminal-glow"/>}
