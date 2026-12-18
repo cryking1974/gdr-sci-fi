@@ -53,6 +53,30 @@ const BACKGROUNDS = [
   { name: "Senzamemoria / Amnesiaco", consequence: "Il tuo passato potrebbe rivelare che eri qualcuno di importante, pericoloso o diverso da ciò che credi.", description: "Ti sei risvegliato senza ricordi, con pochi oggetti e indizi scollegati.", advantage: "Il tuo passato è un mistero che può emergere attraverso eventi e incontri.", rewards: ["Dispositivo sconosciuto", "Documento cifrato", "Oggetto personale"] }
 ] as const;
 
+
+const BACKGROUND_COMPETENCY_SUGGESTIONS: Record<string, { id: string; reason: string }[]> = {
+  "Erede decaduto": [{ id: "social.persuasion", reason: "Educazione aristocratica e codici dell'alta società favoriscono negoziazione e relazioni formali." }, { id: "knowledge.general", reason: "Il cimelio richiama storia e tradizioni del casato." }],
+  "Figlio illegittimo (Bastardo)": [{ id: "social.deception", reason: "Il sigillo di discendenza si lega a identità ambigue e dissimulazione." }, { id: "social.persuasion", reason: "Le dinamiche dinastiche possono aiutare a rivendicare riconoscimento." }],
+  "Rampollo ribelle": [{ id: "exploration.survival", reason: "L'equipaggiamento da viaggio sostiene l'autonomia lontano dalle protezioni familiari." }, { id: "exploration.navigation", reason: "Vivere fuori dagli ambienti conosciuti richiede orientamento." }],
+  "Pecora nera dell'aristocrazia": [{ id: "social.deception", reason: "Il dossier compromettente si lega a segreti e giochi di potere." }, { id: "insight.investigation", reason: "Gestire informazioni riservate richiede analisi e ricostruzione." }],
+  "Pupillo di un mecenate": [{ id: "technical.operation", reason: "Lo strumento specialistico richiede familiarità con apparati." }, { id: "knowledge.research", reason: "L'istruzione privilegiata favorisce ricerca e analisi metodica." }],
+  "Orfano di strada": [{ id: "technical.lockpicking", reason: "Il kit da scasso è direttamente collegato a serrature e sistemi di chiusura." }, { id: "movement.stealth", reason: "La vita nei vicoli è coerente con il movimento discreto." }],
+  "Schiavo / Servo affrancato": [{ id: "movement.athletics", reason: "Il passato di lavoro e fuga può aver sviluppato capacità fisiche pratiche." }, { id: "insight.perception", reason: "Conoscere sorveglianti e controlli richiede attenzione all'ambiente." }],
+  "Figlio di contadini / Operai": [{ id: "technical.repair", reason: "Attrezzo professionale e manutenzione sostengono la riparazione." }, { id: "craft.crafting", reason: "Il lavoro manuale è coerente con la produzione artigianale." }],
+  "Nomade / Apolide": [{ id: "exploration.navigation", reason: "L'equipaggiamento da viaggio accompagna gli spostamenti tra territori." }, { id: "exploration.survival", reason: "Il kit per ambienti ostili sostiene l'adattamento durante i viaggi." }],
+  "Cresciuto in un culto": [{ id: "knowledge.general", reason: "La reliquia e l'educazione nel culto rimandano a dottrine e tradizioni." }, { id: "insight.investigation", reason: "Interpretare simboli e segreti richiede ricerca e collegamento di indizi." }],
+  "Sopravvissuto a un abuso": [{ id: "insight.perception", reason: "La prova e l'attenzione ai segnali di pericolo si collegano alla percezione." }, { id: "insight.intuition", reason: "Riconoscere coercizione e manipolazione si collega alla lettura delle situazioni." }],
+  "Reietto / Marchiato": [{ id: "exploration.survival", reason: "L'artefatto anomalo e la familiarità con luoghi marginali si accompagnano all'adattamento." }, { id: "social.empathy", reason: "L'esperienza dell'emarginazione può favorire la comprensione delle reazioni altrui." }],
+  "Ex detenuto / Galeotto": [{ id: "movement.stealth", reason: "Oggetto clandestino e conoscenza della sorveglianza sono coerenti con la discrezione." }, { id: "technical.lockpicking", reason: "L'esperienza carceraria può collegarsi ai sistemi di chiusura." }],
+  "Reduce di guerra": [{ id: "combat.melee", reason: "L'equipaggiamento militare è coerente con l'addestramento ravvicinato." }, { id: "combat.ranged", reason: "Il servizio militare può aver comportato addestramento a distanza." }],
+  "Unico superstite": [{ id: "insight.perception", reason: "Il ricordo recuperato e l'attenzione ai pericoli si collegano alla percezione." }, { id: "insight.investigation", reason: "Ricostruire la tragedia richiede investigazione." }],
+  "Cavia / Esperimento": [{ id: "knowledge.medicine", reason: "L'impianto sperimentale e le procedure subite si collegano alle conoscenze mediche." }, { id: "technical.operation", reason: "Comprendere un dispositivo integrato richiede familiarità con apparati." }],
+  "Disertore": [{ id: "movement.stealth", reason: "La condizione di ricercato rende utile muoversi senza attirare attenzione." }, { id: "exploration.navigation", reason: "La fuga e gli spostamenti si collegano all'orientamento." }],
+  "Contrabbandiere / Ricettatore": [{ id: "social.deception", reason: "Canali illegali e merci rare richiedono dissimulazione." }, { id: "exploration.navigation", reason: "Il contrabbando si basa spesso sulla conoscenza di rotte." }],
+  "Sfruttato / Lavoratore dei bassifondi": [{ id: "insight.investigation", reason: "Il registro compromettente contiene informazioni da esaminare." }, { id: "social.intimidation", reason: "I codici dei bassifondi aiutano a riconoscere e gestire pressioni sociali." }],
+  "Senzamemoria / Amnesiaco": [{ id: "technical.operation", reason: "Il dispositivo sconosciuto invita a comprenderne le funzioni." }, { id: "knowledge.research", reason: "Ricostruirne origine e funzione richiede ricerca e analisi." }]
+};
+
 const GENDER_OPTIONS = ["Cisgender", "Transgender", "Non binario", "Genderfluid", "Agender / Neutro", "Bigender / Pangender"] as const;
 
 function freshAllocation(): Attributes {
@@ -72,6 +96,7 @@ export default function App() {
   const [backgroundReward, setBackgroundReward] = useState("");
   const [allocation, setAllocation] = useState<Attributes>(freshAllocation);
   const [creationCatalogFilter, setCreationCatalogFilter] = useState("");
+  const suggestedCompetencies = BACKGROUND_COMPETENCY_SUGGESTIONS[background] ?? [];
   const [selectedCompetencyIds, setSelectedCompetencyIds] = useState<string[]>([]);
   const [message, setMessage] = useState("Archivio locale pronto");
   const importInput = useRef<HTMLInputElement>(null);
@@ -432,7 +457,21 @@ export default function App() {
             <div className="creation-workspace">
               <section className="creation-main-panel">
                 <div className="creation-section-head"><div><p>03 / DISCIPLINA</p><h2>Scegli la tua competenza</h2><span>Una sola capacità iniziale. La scelta resta tua.</span></div><b>SKILL SELECTION</b></div>
-                <div className="native-prompt"><div><small>01 / COMPETENZE NATIVE</small><h3>Suggerimenti del profilo</h3><p>I suggerimenti saranno ricavati dal background e dalla sua ricompensa iniziale. Gli attributi non partecipano ai suggerimenti. La selezione resta libera; il tree dei suggerimenti verrà collegato al catalogo in un passaggio dedicato.</p></div><span>IN ATTESA</span></div>
+                <div className="native-prompt"><div><small>01 / TREE DEL PROFILO</small><h3>Competenze suggerite</h3><p>I suggerimenti derivano da <b>{background || "background non selezionato"}</b> e dalla ricompensa <b>{backgroundReward || "non assegnata"}</b>. Sono indicazioni, non vincoli: puoi scegliere qualsiasi competenza. Gli attributi non partecipano al calcolo.</p></div><span>{suggestedCompetencies.length ? "PROFILO ATTIVO" : "IN ATTESA"}</span></div>
+                {background && <div className="suggestion-tree">
+                  <div className="suggestion-tree-root"><small>ORIGINE SELEZIONATA</small><strong>{background}</strong><span>Ricompensa · {backgroundReward}</span></div>
+                  <div className="suggestion-tree-branches">
+                    {suggestedCompetencies.map((suggestion) => {
+                      const entry = COMPETENCY_CATALOG.find(item => item.id === suggestion.id);
+                      if (!entry) return null;
+                      const selected = selectedCompetencyIds.includes(entry.id);
+                      return <button type="button" key={entry.id} className={selected ? "suggestion-node selected" : "suggestion-node"} onClick={() => setSelectedCompetencyIds([entry.id])}>
+                        <small>{entry.area.toUpperCase()} · SUGGERITA</small><strong>{entry.name}</strong><span>{suggestion.reason}</span><b>{selected ? "✓ SELEZIONATA" : "SELEZIONA QUESTA COMPETENZA"}</b>
+                      </button>;
+                    })}
+                  </div>
+                </div>}
+                {!background && <p className="creation-footnote">Seleziona prima un background nella fase Identità per visualizzare i suggerimenti.</p>}
                 <div className="creation-section-head compact"><div><p>02 / SCELTA LIBERA</p><h3>Esplora il catalogo completo</h3></div><small>UNA SOLA SCELTA · QUALSIASI AREA</small></div>
                 <div className="area-chip-list">
                   <button type="button" className={creationCatalogFilter === "" ? "area-chip active" : "area-chip"} onClick={() => setCreationCatalogFilter("")}>TUTTE LE AREE</button>

@@ -63,10 +63,17 @@ Modificatori mostrati dall'interfaccia:
 
 ## Disciplina
 
-Il giocatore sceglie esattamente una competenza dal catalogo completo. La competenza iniziale è registrata al livello 1 con bonus 0. La scelta resta libera e non viene filtrata o ordinata in base agli attributi. Gli eventuali suggerimenti del profilo derivano da background e ricompensa iniziale, non dagli attributi; l'associazione puntuale tra background e competenze suggerite resta da completare.
+Il giocatore sceglie esattamente una competenza dal catalogo completo. La competenza iniziale è registrata al livello 1 con bonus 0. La scelta resta libera e non viene filtrata o ordinata in base agli attributi. Il tree mostra due competenze suggerite per ciascun background. I collegamenti sono una proposta editoriale modificabile e derivano dal background e dalla sua ricompensa fissa; non dipendono dagli attributi. I suggerimenti non limitano la scelta: il giocatore può selezionare qualsiasi competenza dal catalogo.
 
 ## Conferma e persistenza
 
 Il riepilogo mostra nome, sesso, genere (se applicabile), background, ricompensa assegnata, attributi e competenza iniziale.
 
 Il personaggio viene salvato nell'archivio locale. I campi Sesso e Genere restano opzionali nel modello dati per non invalidare i salvataggi precedenti.
+
+
+## Tree dei suggerimenti
+
+Per ogni background il prototipo mostra due competenze suggerite, con una breve motivazione del collegamento. I suggerimenti sono ricavati dal background e dalla relativa ricompensa fissa. Non sono requisiti, non assegnano competenze automaticamente e non impediscono di scegliere una qualsiasi delle 23 competenze del catalogo.
+
+La prima mappatura è approvata per la versione corrente, ma resta modificabile durante la revisione del gioco. Gli attributi sono esclusi da suggerimenti, filtri e ordinamento.
