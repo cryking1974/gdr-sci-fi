@@ -73,10 +73,10 @@ Il tileset sarà prodotto come immagine unica con celle da 32 × 32 pixel, grigl
 ## Zoom e adattamento agli schermi
 
 - Zoom disponibili: 1x, 1,5x e 2x.
-- Zoom predefinito all'apertura dell'ambiente: 2x, per garantire sprite leggibili anche su smartphone.
+- Zoom predefinito all'apertura dell'ambiente: 1,5x, come compromesso iniziale tra leggibilità e porzione di mappa visibile.
 - Il cambio di zoom modifica soltanto la scala visiva della mappa: non altera la griglia logica, le collisioni o il movimento a caselle.
 - I pixel devono restare nitidi: usare una scala intera o un rendering pixel-perfect, evitando interpolazioni sfocate.
 - La minimappa mantiene dimensioni e scala indipendenti dallo zoom principale.
 - I controlli per cambiare zoom devono essere raggiungibili senza coprire il personaggio o le informazioni essenziali.
-- Su smartphone, la scena deve adattarsi alla larghezza disponibile mantenendo visibili i controlli touch; lo zoom 2x è il valore iniziale.
+- Su smartphone, la scena deve adattarsi alla larghezza disponibile mantenendo visibili i controlli touch; lo zoom 1,5x è il valore iniziale.
 - Il layout desktop deve continuare a funzionare senza ridurre inutilmente l'area di gioco.
