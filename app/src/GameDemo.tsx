@@ -46,7 +46,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
   const [largeMapOpen, setLargeMapOpen] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
   const [terminalOpen, setTerminalOpen] = useState(false);
-  const [mapZoom, setMapZoom] = useState<1 | 1.5 | 2>(2);
+  const [mapZoom, setMapZoom] = useState<1 | 1.5 | 2>(1.5);
 
   const adjacentTo = useCallback((target: Point) => Math.abs(position.x-target.x)+Math.abs(position.y-target.y)===1, [position]);
   const interact = useCallback(() => {
