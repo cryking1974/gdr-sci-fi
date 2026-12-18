@@ -80,3 +80,26 @@ Il tileset sarà prodotto come immagine unica con celle da 32 × 32 pixel, grigl
 - I controlli per cambiare zoom devono essere raggiungibili senza coprire il personaggio o le informazioni essenziali.
 - Su smartphone, la scena deve adattarsi alla larghezza disponibile mantenendo visibili i controlli touch; lo zoom 1,5x è il valore iniziale.
 - Il layout desktop deve continuare a funzionare senza ridurre inutilmente l'area di gioco.
+
+## Fase 2: protagonista nel mondo
+
+La seconda consegna collega il personaggio creato alla scena esplorabile, senza introdurre ancora statistiche operative o progressione.
+
+- Il protagonista usa l'atlas grafico già presente nel progetto, senza sostituirlo con un segnaposto testuale.
+- Le quattro righe dell'atlas rappresentano fronte, sinistra, destra e retro; le colonne rappresentano i fotogrammi.
+- La direzione cambia in base all'ultimo comando di movimento, anche quando una collisione impedisce lo spostamento.
+- Ogni spostamento valido resta di una sola casella e avvia una breve animazione di camminata.
+- La posizione logica del protagonista coincide sempre con una singola cella della griglia; l'animazione è soltanto visiva e non altera collisioni o tempi di gioco.
+- Il personaggio mantiene proporzioni e punto d'appoggio coerenti durante il cambio di direzione e l'animazione.
+- Il nome del personaggio creato resta visibile nell'interfaccia e nell'accesso al menu personaggio.
+- La minimappa continua a indicare la posizione corrente senza riprodurre l'animazione dello sprite.
+
+### Criteri di completamento della fase 2
+
+- Il personaggio creato è visibile sulla mappa con l'atlas del protagonista.
+- Sono riconoscibili tutte e quattro le direzioni.
+- Un movimento valido riproduce una breve sequenza di camminata nella direzione corretta.
+- Un movimento bloccato non sposta il personaggio né incrementa il contatore dei passi.
+- Tastiera e controlli touch producono lo stesso comportamento.
+- Menu, salvataggi, minimappa, zoom e collisioni restano funzionanti.
+- L'animazione rispetta la preferenza di movimento ridotto del dispositivo.
