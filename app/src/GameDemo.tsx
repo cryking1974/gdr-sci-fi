@@ -139,7 +139,7 @@ export default function GameDemo({ characterName, onExit }: { characterName: str
           {cells.map(c=>{const [sx,sy]=SPRITES[c.tile]||SPRITES["."];return <div key={KEY(c)} className={`station-tile ${tileClass(c.tile)}`} style={{"--sx":sx,"--sy":sy} as React.CSSProperties}>
             {c.tile==="d"&&<span className="door-glow"/>}
             {c.tile==="t"&&<span className="terminal-glow"/>}
-            {c.player&&<span key={moves} className={`station-player facing-${facing}${moves>0?" walking":""}`} aria-label={`${characterName}, rivolto ${facing==="front"?"verso sud":facing==="back"?"verso nord":facing==="left"?"a ovest":"a est"}`}><i className="hero-atlas-frame" style={{"--atlas-row":facing==="front"?"0%":facing==="left"?"33.333%":facing==="right"?"66.666%":"100%"} as React.CSSProperties}/></span>}
+            {c.player&&<span className={`station-player facing-${facing}`} aria-label={`${characterName}, rivolto ${facing==="front"?"verso sud":facing==="back"?"verso nord":facing==="left"?"a ovest":"a est"}`}><i className="hero-atlas-frame" style={{"--atlas-row":facing==="front"?"0%":facing==="left"?"33.333%":facing==="right"?"66.666%":"100%","--atlas-column":`${(moves%4)*33.333}%`} as React.CSSProperties}/></span>}
           </div>;})}
         </div>
       </div>
