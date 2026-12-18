@@ -619,3 +619,14 @@ L'elenco identifica le ambientazioni previste, non implica che tutti i relativi 
 ### Da definire
 
 La separazione precisa tra sistemi comuni, componenti configurabili e regole specifiche di scenario sarà progettata prima di sviluppare i singoli pacchetti. Le decisioni approvate dovranno rimanere compatibili con questa architettura.
+
+
+## Decisioni aggiornate: scheda e creazione personaggio
+
+- La scheda persistente registra Sesso, Genere (se applicabile), background e ricompensa assegnata.
+- Sesso è selezionato da menu: Maschio, Femmina, Ermafrodito, Asessuato. Per Asessuato il campo Genere non viene mostrato; negli altri casi è richiesto e usa le opzioni definite in `SESSO_GENERE.md`.
+- Ogni background assegna automaticamente una sola ricompensa fissa durante la creazione. Non esiste una scelta fra tre ricompense e la ricompensa non viene riassegnata quando si consulta la scheda.
+- Gli effetti concreti delle ricompense (oggetti, crediti, contatti, compagni, impianti o bonus) saranno collegati quando i relativi sistemi saranno definiti. La registrazione descrittiva non equivale ancora all'assegnazione di una risorsa funzionante.
+- I suggerimenti delle competenze derivano da background e ricompensa iniziale. Gli attributi sono esclusi da suggerimenti, filtri e ordinamento. La scelta della competenza resta libera.
+- Sesso e genere potranno influenzare Carisma, dialoghi, percezione sociale e reazioni dei PNG secondo ambientazione e contesto; non sono approvati bonus o penalità automatici.
+- I salvataggi precedenti privi del campo Sesso restano validi e vengono mostrati come non specificati.
