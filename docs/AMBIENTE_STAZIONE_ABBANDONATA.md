@@ -108,3 +108,8 @@ La seconda consegna collega il personaggio creato alla scena esplorabile, senza 
 ## Correzione animazione protagonista
 
 La camminata usa la riga dell'atlas corrispondente alla direzione e scorre orizzontalmente le quattro colonne. La posizione verticale è mantenuta tramite una variabile CSS dedicata, così l'animazione orizzontale non interferisce con la selezione della direzione. Ogni spostamento valido riavvia una breve sequenza; a riposo il personaggio torna al primo fotogramma della direzione corrente. La struttura dell'atlas resta quella 4 × 4 già adottata e dovrà essere verificata visivamente sui fotogrammi originali.
+
+
+## Avanzamento dei fotogrammi a caselle
+
+Il protagonista non usa un'animazione temporizzata continua. Ogni movimento valido di una casella avanza di un fotogramma nella riga dell'atlas relativa alla direzione corrente; i movimenti bloccati non cambiano fotogramma. Da fermo resta visibile l'ultimo fotogramma selezionato.
