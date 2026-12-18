@@ -208,3 +208,11 @@ Le competenze hanno un ruolo misto:
 - La struttura concettuale è: d20 + modificatore dell'attributo dichiarato dalla singola azione + bonus della competenza pertinente, contro la difficoltà.
 
 Restano da definire i livelli, la progressione, la formula del bonus competenza, il modificatore degli attributi e la scala delle difficoltà. Nessun valore numerico è approvato da questa decisione.
+
+
+## Suggerimenti durante la creazione del personaggio
+
+- Gli eventuali suggerimenti del tree competenze derivano esclusivamente dal background selezionato e dalla relativa ricompensa iniziale.
+- Gli attributi non devono influenzare suggerimenti, filtri o ordinamento delle competenze.
+- I suggerimenti non limitano la scelta: il giocatore può selezionare liberamente una competenza dal catalogo.
+- L'associazione puntuale tra background, ricompense e competenze suggerite deve essere definita nel catalogo prima di essere presentata come funzionalità completa.
