@@ -144,3 +144,10 @@ Prima di congelare il catalogo occorre verificare con il Game Designer:
 Nel prototipo il giocatore sceglie una sola competenza iniziale. Il catalogo non viene mostrato integralmente all'apertura: la sezione delle alternative resta vuota finché il giocatore non seleziona un'area nel filtro. Dopo la selezione vengono mostrate soltanto le competenze di quell'area, ciascuna marcata chiaramente come **Alternativa · non nativa**.
 
 La dicitura chiarisce che non si tratta di talenti innati e che non sono previsti bonus automatici. Se il giocatore ne seleziona una, quella diventa la competenza posseduta dall'inizio della partita e viene registrata con provenienza "starting". La proposta iniziale fissa delle prime cinque voci è stata rimossa dall'interfaccia.
+
+
+## 8. Collegamenti ai background
+
+Il prototipo presenta un tree di suggerimenti basato sul background selezionato e sulla relativa ricompensa fissa. Per ciascuna origine vengono mostrate due competenze del catalogo con una motivazione editoriale. La mappatura iniziale è approvata per la versione corrente, ma resta modificabile: non costituisce un vincolo del motore né limita la scelta del giocatore.
+
+La scelta iniziale rimane libera tra tutte le competenze. I suggerimenti non assegnano competenze automaticamente e non producono bonus. Gli attributi non partecipano alla selezione, ai suggerimenti o all'ordinamento.
