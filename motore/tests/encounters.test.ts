@@ -5,7 +5,10 @@ import {
   EncounterValidationError,
   finishEncounter,
   startEncounter,
-  updateEncounterParticipant
+  updateEncounterParticipant,
+  setEncounterTurnOrder,
+  getCurrentEncounterTurn,
+  advanceEncounterTurn
 } from "../src/encounters.js";
 
 const catalog = createCatalogRegistry({
@@ -69,5 +72,31 @@ describe("Stato runtime degli incontri", () => {
   it("rifiuta modifiche dopo la conclusione", () => {
     const finished = finishEncounter(startEncounter(prepared()), "escaped");
     expect(() => updateEncounterParticipant(finished, "drone-1", "withdrawn")).toThrow(EncounterValidationError);
+  });
+
+  it("imposta un ordine esplicito e avanza tra i partecipanti", () => {
+    const active = startEncounter(prepared());
+    const ordered = setEncounterTurnOrder(active, ["hero-1", "drone-1"]);
+    expect(getCurrentEncounterTurn(ordered)?.instanceId).toBe("hero-1");
+    const next = advanceEncounterTurn(ordered);
+    expect(getCurrentEncounterTurn(next)?.instanceId).toBe("drone-1");
+    expect(next.round).toBe(1);
+    const nextRound = advanceEncounterTurn(next);
+    expect(getCurrentEncounterTurn(nextRound)?.instanceId).toBe("hero-1");
+    expect(nextRound.round).toBe(2);
+  });
+
+  it("salta i partecipanti sconfitti nell'ordine dei turni", () => {
+    const active = startEncounter(prepared());
+    const ordered = setEncounterTurnOrder(active, ["hero-1", "drone-1"]);
+    const defeated = updateEncounterParticipant(ordered, "drone-1", "defeated");
+    const next = advanceEncounterTurn(defeated);
+    expect(getCurrentEncounterTurn(next)?.instanceId).toBe("hero-1");
+    expect(next.round).toBe(2);
+  });
+
+  it("rifiuta ordini con ID mancanti o duplicati", () => {
+    const active = startEncounter(prepared());
+    expect(() => setEncounterTurnOrder(active, ["hero-1", "hero-1"])).toThrow(EncounterValidationError);
   });
 });

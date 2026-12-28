@@ -108,3 +108,7 @@ export type {
   EncounterParticipantInput,
   EncounterStatus
 } from "./encounters.js";
+
+ 
+// Ciclo dei turni con ordine esplicito; l'iniziativa resta indipendente.
+export { advanceEncounterTurn, getCurrentEncounterTurn, setEncounterTurnOrder } from "./encounters.js";
