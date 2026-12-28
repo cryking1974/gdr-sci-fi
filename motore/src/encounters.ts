@@ -7,15 +7,32 @@ export type CombatantKind = "character" | "creature";
 export type CombatantSide = "party" | "opponent";
 export type CombatantStatus = "present" | "defeated" | "withdrawn";
 
+export interface CombatProfile {
+  maxHealth: number;
+  attack: number;
+  defense: number;
+  initiative: number;
+}
+
+export interface CombatRuntime {
+  maxHealth: number;
+  currentHealth: number;
+  attack: number;
+  defense: number;
+  initiative: number;
+}
+
 export interface EncounterParticipantInput {
   instanceId: string;
   kind: CombatantKind;
   definitionId: string;
   side: CombatantSide;
+  combatProfile?: CombatProfile;
 }
 
 export interface EncounterParticipant extends EncounterParticipantInput {
   status: CombatantStatus;
+  combat?: CombatRuntime;
 }
 
 export type CombatActionKind = "attack" | "ability" | "item" | "defend" | "escape" | "pass";
@@ -88,6 +105,28 @@ export function createEncounter(
     }
     if (participant.side === "party") partyCount += 1;
     else opponentCount += 1;
+    if (participant.combatProfile) {
+      const profile = participant.combatProfile;
+      for (const [field, value] of Object.entries(profile)) {
+        if (!Number.isFinite(value) || value < 0) {
+          throw new EncounterValidationError("Il valore " + field + " del profilo combattimento deve essere finito e non negativo.");
+        }
+      }
+      if (!Number.isInteger(profile.maxHealth) || profile.maxHealth < 1) {
+        throw new EncounterValidationError("La salute massima deve essere un intero positivo.");
+      }
+      return {
+        ...structuredClone(participant),
+        status: "present",
+        combat: {
+          maxHealth: profile.maxHealth,
+          currentHealth: profile.maxHealth,
+          attack: profile.attack,
+          defense: profile.defense,
+          initiative: profile.initiative
+        }
+      };
+    }
     return { ...structuredClone(participant), status: "present" };
   });
   if (partyCount === 0 || opponentCount === 0) {
@@ -102,6 +141,39 @@ export function startEncounter(encounter: CombatEncounter): CombatEncounter {
     throw new EncounterValidationError("È possibile avviare soltanto un incontro preparato.");
   }
   return { ...structuredClone(encounter), status: "active" };
+}
+
+/** Applica una variazione esplicita di salute al profilo runtime, senza decidere le regole del danno. */
+export function setCombatantHealth(
+  encounter: CombatEncounter,
+  instanceId: string,
+  currentHealth: number
+): CombatEncounter {
+  if (encounter.status !== "active") {
+    throw new EncounterValidationError("La salute può essere aggiornata soltanto durante un incontro attivo.");
+  }
+  if (!Number.isInteger(currentHealth) || currentHealth < 0) {
+    throw new EncounterValidationError("La salute corrente deve essere un intero non negativo.");
+  }
+  const participant = encounter.participants.find((entry) => entry.instanceId === instanceId);
+  if (!participant?.combat) {
+    throw new EncounterValidationError("Profilo combattimento non disponibile per il partecipante.");
+  }
+  if (currentHealth > participant.combat.maxHealth) {
+    throw new EncounterValidationError("La salute corrente non può superare il massimo.");
+  }
+  return {
+    ...structuredClone(encounter),
+    participants: encounter.participants.map((entry) =>
+      entry.instanceId === instanceId
+        ? {
+            ...entry,
+            combat: { ...entry.combat!, currentHealth },
+            status: currentHealth === 0 ? "defeated" : "present"
+          }
+        : entry
+    )
+  };
 }
 
 /** Aggiorna lo stato di un partecipante durante un incontro attivo. */
