@@ -244,3 +244,20 @@
   .station-game .station-map{border-width:1px}
 }
 @media(prefers-reduced-motion:reduce){.station-map{transition:none}}
+
+
+/* Riepilogo della scheda personaggio nel menu sovrapposto alla scena. */
+.character-sheet-summary{display:grid;gap:12px;margin:16px 0;padding:13px;border:1px solid #536e7d;border-radius:9px;background:linear-gradient(145deg,#142431,#101b24)}
+.character-sheet-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.character-sheet-meta>span{display:grid;gap:4px;min-width:0;padding:8px 9px;border:1px solid #344d5c;border-radius:6px;background:#0d1922}
+.character-sheet-meta small,.character-sheet-attributes small{color:#7fd5e2;font:8px ui-monospace,monospace;letter-spacing:1px}
+.character-sheet-meta b{color:#e4edf1;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.character-sheet-attributes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.character-sheet-attributes>div{display:grid;gap:5px;justify-items:center;padding:8px 3px;border:1px solid #405b6b;border-radius:6px;background:#1a2c39}
+.character-sheet-attributes b{color:#f0d99c;font:700 18px ui-monospace,monospace}
+.character-sheet-skills{display:grid;gap:7px}
+.character-sheet-skills h3{margin:0;color:#83dce8;font:700 9px ui-monospace,monospace;letter-spacing:1px}
+.character-sheet-skills>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid #344d5c;border-radius:6px;background:#0d1922}
+.character-sheet-skills>div b{color:#e4edf1;font-size:10px}
+.character-sheet-skills>div span,.character-sheet-skills p{margin:0;color:#a8bbc6;font:9px ui-monospace,monospace}
+@media(max-width:520px){.character-sheet-summary{padding:10px}.character-sheet-attributes{gap:3px}.character-sheet-attributes>div{padding:7px 1px}.character-sheet-attributes b{font-size:15px}.character-sheet-skills>div{align-items:flex-start;flex-direction:column;gap:4px}}
