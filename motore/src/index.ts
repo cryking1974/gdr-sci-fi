@@ -84,6 +84,7 @@ export {
   CatalogValidationError,
   createCatalogRegistry,
   createInventoryItem,
+  findCatalogCreature,
   findCatalogItem
 } from "./catalog.js";
-export type { CatalogRegistry, ItemDefinition } from "./catalog.js";
+export type { CatalogRegistry, CreatureDefinition, ItemDefinition } from "./catalog.js";
