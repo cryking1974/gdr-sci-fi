@@ -127,7 +127,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
     setVisited(old=>new Set(old).add(KEY(next)));
     setMoves(n=>n+1);
     setMessage(tile==="d" ? "Porta automatica: apertura e chiusura completate." : tile==="x" ? "Hai attraversato la porta est." : "Esplorazione in corso.");
-  }, [position,inventoryOpen,generalMenuOpen,largeMapOpen,terminalOpen]);
+  }, [position,inventoryOpen,generalMenuOpen,largeMapOpen,terminalOpen,eastDoorOpen]);
 
   const handleKey=useCallback((event:KeyboardEvent)=>{
     if(event.key==="Escape"){
