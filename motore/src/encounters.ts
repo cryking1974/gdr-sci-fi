@@ -346,6 +346,44 @@ export function recordEncounterAction(
   return { ...advanced, actionLog: [...structuredClone(log), record] };
 }
 
+
+/**
+ * Risolve un attacco usando il danno finale già determinato dal chiamante.
+ * Registra l'azione, applica il danno e avanza il turno in modo atomico.
+ */
+export function resolveCombatAttack(
+  encounter: CombatEncounter,
+  actorInstanceId: string,
+  targetInstanceId: string,
+  finalDamage: number
+): CombatEncounter {
+  if (encounter.status !== "active") {
+    throw new EncounterValidationError("L'attacco può essere risolto soltanto durante un incontro attivo.");
+  }
+  const actor = getCurrentEncounterTurn(encounter);
+  if (!actor || actor.instanceId !== actorInstanceId) {
+    throw new EncounterValidationError("L'attacco deve essere eseguito dal partecipante del turno corrente.");
+  }
+  const target = encounter.participants.find(
+    (participant) => participant.instanceId === targetInstanceId && participant.status === "present"
+  );
+  if (!target || target.side === actor.side) {
+    throw new EncounterValidationError("Il bersaglio deve essere un avversario presente.");
+  }
+  if (!target.combat) {
+    throw new EncounterValidationError("Il bersaglio non possiede un profilo combattimento.");
+  }
+  if (!Number.isInteger(finalDamage) || finalDamage < 0) {
+    throw new EncounterValidationError("Il danno finale deve essere un intero non negativo.");
+  }
+  const damaged = applyCombatDamage(encounter, targetInstanceId, finalDamage);
+  return recordEncounterAction(damaged, {
+    actorInstanceId,
+    kind: "attack",
+    targetInstanceId
+  });
+}
+
 /** Conclude esplicitamente un incontro; non deduce automaticamente vittoria o sconfitta. */
 export function finishEncounter(
   encounter: CombatEncounter,

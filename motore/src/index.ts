@@ -126,3 +126,7 @@ export type { CombatProfile, CombatRuntime } from "./encounters.js";
  
 // Applicazione del danno finale allo stato runtime.
 export { applyCombatDamage } from "./encounters.js";
+
+ 
+// Risoluzione atomica di un attacco con danno finale fornito dal chiamante.
+export { resolveCombatAttack } from "./encounters.js";
