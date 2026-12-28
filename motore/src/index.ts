@@ -112,3 +112,8 @@ export type {
  
 // Ciclo dei turni con ordine esplicito; l'iniziativa resta indipendente.
 export { advanceEncounterTurn, getCurrentEncounterTurn, setEncounterTurnOrder } from "./encounters.js";
+
+ 
+// Dichiarazione e registrazione delle azioni nel turno corrente.
+export { recordEncounterAction } from "./encounters.js";
+export type { CombatActionKind, CombatActionRecord } from "./encounters.js";
