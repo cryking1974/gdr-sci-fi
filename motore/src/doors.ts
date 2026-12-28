@@ -61,3 +61,4 @@ export function closeDoor(door: DoorDefinition, worldState: JsonObject): DoorOpe
   if (getDoorStatus(door, worldState) === "locked") throw new DoorUnavailableError("Una porta bloccata non può essere chiusa tramite questo comando.");
   return withStatus(door, "closed", worldState);
 }
+// Il contenuto di gioco usa getDoorStatus per associare lo stato persistente allo sprite della porta.
