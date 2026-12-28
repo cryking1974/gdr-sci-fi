@@ -10,7 +10,8 @@ import {
   getCurrentEncounterTurn,
   advanceEncounterTurn,
   recordEncounterAction,
-  setCombatantHealth
+  setCombatantHealth,
+  applyCombatDamage
 } from "../src/encounters.js";
 
 const catalog = createCatalogRegistry({
@@ -160,6 +161,34 @@ it("crea snapshot runtime dai profili espliciti e indipendenti", () => {
       { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent" }
     ], catalog));
     expect(() => setCombatantHealth(encounter, "hero-1", 25)).toThrow(EncounterValidationError);
+  });
+
+it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto", () => {
+    const encounter = createEncounter("damage", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog);
+    const active = startEncounter(encounter);
+    const injured = applyCombatDamage(active, "drone-1", 5);
+    expect(injured.participants[1].combat?.currentHealth).toBe(7);
+    const defeated = applyCombatDamage(injured, "drone-1", 10);
+    expect(defeated.participants[1].combat?.currentHealth).toBe(0);
+    expect(defeated.participants[1].status).toBe("defeated");
+    expect(encounter.participants[1].combat?.currentHealth).toBe(12);
+  });
+
+  it("rifiuta danni negativi, frazionari o bersagli non validi", () => {
+    const encounter = startEncounter(createEncounter("damage", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog));
+    expect(() => applyCombatDamage(encounter, "drone-1", -1)).toThrow(EncounterValidationError);
+    expect(() => applyCombatDamage(encounter, "drone-1", 1.5)).toThrow(EncounterValidationError);
+    expect(() => applyCombatDamage(encounter, "missing", 2)).toThrow(EncounterValidationError);
   });
 
   it("rifiuta bersagli non presenti e conserva il log in modo immutabile", () => {
