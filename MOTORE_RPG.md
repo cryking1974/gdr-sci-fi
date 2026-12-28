@@ -739,3 +739,22 @@ Prima di implementare il combattimento completo, il percorso tecnico raccomandat
 5. aggiungere in seguito le definizioni delle creature e il modello runtime degli incontri.
 
 Questo ordine evita di costruire il combattimento su schede nemico hardcoded nella demo e impedisce che ogni avventura inventi un proprio formato incompatibile. Non stabilisce ancora statistiche, formule di danno, rarità, categorie definitive, interfaccia dell'atlante o strumenti editoriali: tali decisioni restano aperte.
+
+
+### Primo modello del catalogo oggetti — implementato
+
+**Stato: modello dati e test implementati; nessuna interfaccia editoriale o inventario completo.**
+
+È stato aggiunto `motore/src/catalog.ts` con:
+
+- `ItemDefinition`: definizione condivisa con ID stabile, nome, descrizione, categoria, indicazione di accumulabilità e politica di trasferimento;
+- `CatalogRegistry`: registro versionato con `schemaVersion` e `contentVersion`;
+- `createCatalogRegistry`: validazione della struttura, dei campi obbligatori e degli ID duplicati;
+- `findCatalogItem`: ricerca per ID, con copia del risultato;
+- `createInventoryItem`: creazione di un'istanza inventario collegata al template, con ID e quantità propri.
+
+La definizione centrale non contiene la quantità posseduta: questa appartiene all'istanza nell'inventario della partita. Il campo `templateId` prodotto da `createInventoryItem` è compatibile con il riferimento già usato dal sistema porte (`keyTemplateId`).
+
+Sono coperti da test la validazione, gli ID duplicati, la ricerca, la separazione tra definizione e istanza, l'accumulabilità e l'immutabilità del risultato della ricerca.
+
+**Limiti:** il registro non è ancora collegato al salvataggio Game State, non esiste ancora un catalogo di creature/equipaggiamento e non sono implementate operazioni complete d'inventario (raccolta, uso, trasferimento o fusione). Le categorie restano stringhe descrittive e non costituiscono un vocabolario definitivo.
