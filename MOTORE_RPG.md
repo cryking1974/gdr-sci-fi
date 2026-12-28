@@ -642,3 +642,20 @@ Ogni avventura definisce un punto iniziale preciso sulla propria mappa.
 
 La struttura tecnica esatta della posizione (identificativo mappa, cella/coordinate e orientamento) sarà definita insieme al modello della mappa e del movimento. Non viene introdotto ora un formato di coordinate arbitrario.
 
+
+
+### Interazioni modulari, condizioni ed effetti — primo nucleo
+
+Il motore espone una prima API generica per descrivere interazioni senza incorporare nel codice centrale i nomi o le regole di uno scenario specifico.
+
+Una definizione di interazione dichiara:
+- un identificativo proprio e un identificativo del bersaglio nel contenuto;
+- una o più azioni con etichetta e risposta;
+- condizioni che determinano la disponibilità di ciascuna azione;
+- effetti dichiarativi che impostano o rimuovono valori nello stato della Run.
+
+Il motore fornisce due operazioni pure: getInteractionOptions valuta le opzioni rispetto allo stato corrente; executeInteractionAction verifica le condizioni, applica gli effetti e restituisce risposta e nuovo stato senza modificare quello ricevuto. Le prime condizioni supportate sono uguaglianza, presenza e assenza di una chiave dello stato. Gli effetti iniziali sono impostazione e rimozione di una chiave.
+
+Questo consente, ad esempio, a un terminale di registrare un'informazione e a un'altra interazione di verificare quello stato per mostrare una risposta diversa. Terminali, porte, pannelli, PNG e obiettivi di missione possono usare la stessa API; i testi, gli identificativi e le combinazioni di condizioni/effetti appartengono ai pacchetti di contenuto.
+
+Il primo nucleo non è ancora un sistema completo di dialoghi o quest. Non comprende condizioni composte, confronti numerici, inventario come requisito, eventi temporizzati, editor visuale, scripting arbitrario o gestione grafica delle interazioni. Queste estensioni dovranno essere progettate separatamente e mantenere la compatibilità con il modello dichiarativo e validabile.
