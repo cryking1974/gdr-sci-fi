@@ -164,3 +164,15 @@ Il motore valuta le condizioni ed esegue gli effetti senza conoscere il signific
 La prima API supporta condizioni di uguaglianza e presenza di una chiave, oltre agli effetti di impostazione e rimozione di valori. Non introduce ancora un editor visuale, un linguaggio di scripting, un sistema completo di quest o effetti arbitrari. Queste estensioni richiederanno specifiche e test separati.
 
 La stazione Helix-9 resta un caso di prova: l'analisi del terminale può impostare uno stato e un'interazione successiva può leggerlo per produrre una risposta diversa. La stessa API è utilizzabile da contenuti di altri generi e ambientazioni.
+
+
+## Integrazione del motore di interazione nella demo
+
+La demo Helix-9 utilizza ora l'API comune del motore per le due interazioni già presenti:
+
+- le scelte del terminale sono azioni dichiarate in una InteractionDefinition e registrano la scelta nello stato della Run;
+- la porta est valuta le condizioni sullo stato e seleziona la risposta disponibile, senza contenere una propria catena di if legata alla scelta del terminale;
+- lo stato delle interazioni viene incluso nei salvataggi e nei quicksave;
+- i salvataggi precedenti, che non contengono il nuovo oggetto worldState, vengono recuperati traducendo il vecchio campo terminalChoice nel corrispondente stato.
+
+La porta resta sigillata in ogni caso. La modifica dimostra il collegamento tra contenuto, motore e stato persistente, senza aggiungere una riparazione o nuove regole di gioco.
