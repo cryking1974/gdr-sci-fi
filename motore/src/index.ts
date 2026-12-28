@@ -88,3 +88,23 @@ export {
   findCatalogItem
 } from "./catalog.js";
 export type { CatalogRegistry, CreatureDefinition, ItemDefinition } from "./catalog.js";
+
+ 
+// Modello runtime degli incontri, separato dalle definizioni statiche del catalogo.
+export {
+  createEncounter,
+  finishEncounter,
+  startEncounter,
+  updateEncounterParticipant,
+  EncounterValidationError
+} from "./encounters.js";
+export type {
+  CombatantKind,
+  CombatantSide,
+  CombatantStatus,
+  CombatEncounter,
+  EncounterOutcome,
+  EncounterParticipant,
+  EncounterParticipantInput,
+  EncounterStatus
+} from "./encounters.js";
