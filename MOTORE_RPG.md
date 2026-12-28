@@ -830,3 +830,12 @@ La funzione non calcola il danno a partire da attacco e difesa e non applica arm
 È disponibile `resolveCombatAttack`, che unisce in un'unica operazione i controlli dell'attaccante, la validazione del bersaglio, l'applicazione del danno finale, la registrazione dell'azione e l'avanzamento del turno. Il bersaglio deve essere presente, appartenere allo schieramento opposto e possedere un profilo combattimento.
 
 Il danno finale è fornito dal chiamante: questa funzione non calcola ancora il tiro per colpire, non confronta attacco e difesa e non applica modificatori. Se una validazione fallisce, l'oggetto originale resta invariato e non viene registrata alcuna azione. I test verificano anche l'immutabilità e il rifiuto di bersagli alleati o privi di profilo.
+
+ 
+### Primo sistema di abilità in combattimento
+
+È stato aggiunto un modello dichiarativo per abilità con ID stabile, nome, descrizione, modalità bersaglio (sé stessi, alleato, avversario) ed effetto. Gli effetti iniziali supportati sono danno e cura con quantità intera non negativa.
+
+`resolveCombatAbility` verifica il turno dell'utilizzatore, la presenza del bersaglio e la compatibilità con la modalità bersaglio. Applica l'effetto, registra l'ID dell'abilità nel registro azioni e avanza il turno. La cura non supera la salute massima; il danno riutilizza la funzione comune di applicazione danno.
+
+Questa prima versione non gestisce ancora costi di risorse, consumo di oggetti, ricariche, requisiti di competenza, effetti di stato o abilità ad area. Le quantità sono definite nella singola abilità: non sono ancora formule basate su attributi o competenze.
