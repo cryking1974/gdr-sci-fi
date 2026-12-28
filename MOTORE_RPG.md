@@ -789,3 +789,12 @@ Le operazioni pure disponibili sono:
 - `finishEncounter`: registra esplicitamente l'esito e conclude l'incontro.
 
 Questo modello non contiene ancora turni, iniziativa, punti ferita, danni, abilità, condizioni tattiche o ricompense. Non deduce automaticamente la vittoria quando gli avversari risultano sconfitti: la risoluzione dello scontro sarà responsabilità del futuro motore di combattimento. Le definizioni del catalogo restano immutate durante ogni incontro.
+
+
+### Ciclo dei turni: ordine esplicito e round
+
+Il modello runtime degli incontri supporta ora un ordine dei turni esplicito, senza imporre una formula d'iniziativa. `setEncounterTurnOrder` verifica che l'elenco contenga esattamente una volta ogni partecipante ancora presente. Il primo elemento riceve il primo turno del round 1.
+
+`getCurrentEncounterTurn` restituisce il partecipante attivo; `advanceEncounterTurn` passa al successivo partecipante ancora presente e incrementa il round quando l'ordine ricomincia. I partecipanti sconfitti o ritirati vengono saltati.
+
+L'ordine può essere fornito in futuro dal sistema d'iniziativa, da una scelta dello scenario o da una regola specifica. Questo modulo non decide ancora come venga determinato. Non sono ancora presenti azioni, punti azione, limiti per turno, danni o durata delle condizioni.
