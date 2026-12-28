@@ -122,3 +122,7 @@ export type { CombatActionKind, CombatActionRecord } from "./encounters.js";
 // Profili espliciti e snapshot runtime dei combattenti.
 export { setCombatantHealth } from "./encounters.js";
 export type { CombatProfile, CombatRuntime } from "./encounters.js";
+
+ 
+// Applicazione del danno finale allo stato runtime.
+export { applyCombatDamage } from "./encounters.js";
