@@ -659,3 +659,16 @@ Il motore fornisce due operazioni pure: getInteractionOptions valuta le opzioni 
 Questo consente, ad esempio, a un terminale di registrare un'informazione e a un'altra interazione di verificare quello stato per mostrare una risposta diversa. Terminali, porte, pannelli, PNG e obiettivi di missione possono usare la stessa API; i testi, gli identificativi e le combinazioni di condizioni/effetti appartengono ai pacchetti di contenuto.
 
 Il primo nucleo non è ancora un sistema completo di dialoghi o quest. Non comprende condizioni composte, confronti numerici, inventario come requisito, eventi temporizzati, editor visuale, scripting arbitrario o gestione grafica delle interazioni. Queste estensioni dovranno essere progettate separatamente e mantenere la compatibilità con il modello dichiarativo e validabile.
+
+
+## Modello generico delle porte
+
+Il motore espone un modello comune per tre categorie di porte:
+
+- **Automatiche**: `openAutomaticDoor` apre la porta quando il contenuto rileva l’ingresso nell’area di attivazione; `closeDoor` può richiuderla.
+- **Con chiave**: `useDoorKey` verifica il template della chiave nell’inventario locale della Run. La definizione dichiara se la chiave viene consumata oppure resta riutilizzabile.
+- **A congegno**: `openDoorFromDevice` verifica che il congegno sia quello associato alla porta e che il suo stato `device:<id>:activated` sia attivo.
+
+Lo stato aperto/chiuso/bloccato viene conservato nel `worldState` tramite una chiave derivata dall’ID stabile della porta. Le funzioni restituiscono nuovi stati e, nel caso delle chiavi, un nuovo inventario senza mutare gli input. La grafica resta responsabilità del contenuto/UI, che legge lo stato della porta e seleziona lo sprite corrispondente.
+
+Questa API costituisce il nucleo riutilizzabile; l’integrazione con trigger spaziali, interfaccia «Usa la chiave» e animazioni dei singoli asset avviene nel livello scenario.
