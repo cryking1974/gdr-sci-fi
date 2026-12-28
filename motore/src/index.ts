@@ -73,3 +73,7 @@ export type {
   InteractionExecution,
   InteractionOption
 } from "./interactions.js";
+
+// API generica per porte automatiche, a chiave e comandate da congegni.
+export { closeDoor, getDoorStatus, openAutomaticDoor, openDoorFromDevice, useDoorKey, DoorUnavailableError } from "./doors.js";
+export type { DoorDefinition, DoorKind, DoorOperationResult, DoorStatus } from "./doors.js";
