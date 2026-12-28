@@ -130,3 +130,8 @@ export { applyCombatDamage } from "./encounters.js";
  
 // Risoluzione atomica di un attacco con danno finale fornito dal chiamante.
 export { resolveCombatAttack } from "./encounters.js";
+
+ 
+// Abilità di combattimento con bersagli ed effetti dichiarativi.
+export { AbilityValidationError, resolveCombatAbility } from "./abilities.js";
+export type { AbilityDefinition, AbilityEffect, AbilityTargetMode } from "./abilities.js";
