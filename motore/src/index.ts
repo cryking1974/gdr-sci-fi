@@ -77,3 +77,13 @@ export type {
 // API generica per porte automatiche, a chiave e comandate da congegni.
 export { closeDoor, getDoorStatus, openAutomaticDoor, openDoorFromDevice, useDoorKey, DoorUnavailableError } from "./doors.js";
 export type { DoorDefinition, DoorKind, DoorOperationResult, DoorStatus } from "./doors.js";
+
+ 
+// Catalogo centrale: definizioni condivise e istanze collegate agli inventari.
+export {
+  CatalogValidationError,
+  createCatalogRegistry,
+  createInventoryItem,
+  findCatalogItem
+} from "./catalog.js";
+export type { CatalogRegistry, ItemDefinition } from "./catalog.js";
