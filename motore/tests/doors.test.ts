@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { closeDoor, getDoorStatus, openAutomaticDoor, openDoorFromDevice, useDoorKey, DoorUnavailableError, type DoorDefinition } from "../src/doors.js";
-import type { InventoryItem } from "../src/game-state.js";
+import type { InventoryItem, JsonObject } from "../src/game-state.js";
 
 const autoDoor: DoorDefinition = { id: "airlock-a", kind: "automatic" };
 const keyDoor: DoorDefinition = { id: "storage-7", kind: "key", keyTemplateId: "blue-key", consumeKey: true };
@@ -15,5 +15,5 @@ describe("Porte modulari", () => {
   it("apre una porta a congegno solo se il dispositivo associato è attivo", () => { expect(() => openDoorFromDevice(deviceDoor, {}, "security-console")).toThrow(DoorUnavailableError); const result = openDoorFromDevice(deviceDoor, { "device:security-console:activated": true }, "security-console"); expect(result.status).toBe("open"); });
   it("rifiuta un congegno non associato", () => { expect(() => openDoorFromDevice(deviceDoor, { "device:other:activated": true }, "other")).toThrow(DoorUnavailableError); });
   it("richiude una porta aperta", () => { const opened = openAutomaticDoor(autoDoor, {}); expect(closeDoor(autoDoor, opened.worldState).status).toBe("closed"); });
-  it("non muta lo stato iniziale", () => { const initial = { visited: true }; openAutomaticDoor(autoDoor, initial); expect(initial["door:airlock-a:status"]).toBeUndefined(); });
+  it("non muta lo stato iniziale", () => { const initial: JsonObject = { visited: true }; openAutomaticDoor(autoDoor, initial); expect(initial["door:airlock-a:status"]).toBeUndefined(); });
 });
