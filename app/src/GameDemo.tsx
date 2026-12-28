@@ -5,7 +5,7 @@ import { executeInteractionAction, getInteractionOptions, type InteractionDefini
 
 type Facing = "front" | "left" | "right" | "back";
 type Point = { x: number; y: number };
-type TerminalChoice = "maintenance-log" | "door-interlock";
+type TerminalChoice = "maintenance-log" | "door-interlock" | "open-east-door";
 type SaveData = { position: Point; moves: number; visited: string[]; terminalRead: boolean; terminalChoice?: TerminalChoice | null; worldState?: JsonObject; facing: Facing };
 type MenuView = "menu" | "adventure" | "app";
 
@@ -39,7 +39,8 @@ const TERMINAL_INTERACTION: InteractionDefinition = {
   id: "helix-service-terminal", targetId: "service-terminal", title: "Terminale di servizio",
   actions: [
     { id: "maintenance-log", label: "Leggi il registro di manutenzione", response: "Registro di manutenzione consultato.", effects: [{ type: "set-state", key: "terminal-choice", value: "maintenance-log" }] },
-    { id: "door-interlock", label: "Analizza il blocco della porta est", response: "Analisi dell’interblocco completata.", effects: [{ type: "set-state", key: "terminal-choice", value: "door-interlock" }] }
+    { id: "door-interlock", label: "Analizza il blocco della porta est", response: "Analisi dell’interblocco completata.", effects: [{ type: "set-state", key: "terminal-choice", value: "door-interlock" }] },
+    { id: "open-east-door", label: "Invia comando di apertura alla porta est", response: "Comando accettato. Interblocco disattivato: porta est aperta.", conditions: [{ type: "state-equals", key: "terminal-choice", value: "door-interlock" }], effects: [{ type: "set-state", key: "east-door-open", value: true }] }
   ]
 };
 
@@ -81,6 +82,8 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   const [mapZoom, setMapZoom] = useState<1 | 1.5 | 2>(1.5);
 
   const adjacentTo = useCallback((target: Point) => Math.abs(position.x-target.x)+Math.abs(position.y-target.y)===1, [position]);
+  const eastDoorOpen = worldState["east-door-open"] === true;
+
   const interact = useCallback(() => {
     if (inventoryOpen || generalMenuOpen || largeMapOpen) return;
     if (adjacentTo(TERMINAL)) {
@@ -92,7 +95,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
       if (available) {
         const result = executeInteractionAction(DOOR_INTERACTION, available.id, worldState);
         setWorldState(result.worldState);
-        setMessage(result.response);
+        setMessage(eastDoorOpen ? "La porta est è già aperta." : result.response);
       }
     } else if (adjacentTo({ x: 13, y: 9 })) {
       const available = getInteractionOptions(RACK_INTERACTION, worldState).find((option) => option.available);
@@ -112,18 +115,18 @@ export default function GameDemo({ character, onExit }: { character: Character; 
     setFacing(dx<0?"left":dx>0?"right":dy<0?"back":"front");
     const next={x:position.x+dx,y:position.y+dy};
     const tile=MAP[next.y]?.[next.x];
-    if (!tile || BLOCKERS.has(tile) || tile==="x") {
-      setMessage(tile==="x" ? "La porta è sigillata. Serve ripristinare l'alimentazione." : "Parete o ostacolo: passaggio bloccato.");
+    if (!tile || BLOCKERS.has(tile) || (tile==="x" && !eastDoorOpen)) {
+      setMessage(tile==="x" ? "La porta est è chiusa. Usa il terminale di servizio per inviare il comando di apertura." : "Parete o ostacolo: passaggio bloccato.");
       return;
     }
-    if (!WALKABLE.has(tile)) {
+    if (!WALKABLE.has(tile) && !(tile==="x" && eastDoorOpen)) {
       setMessage("Il passaggio è bloccato.");
       return;
     }
     setPosition(next);
     setVisited(old=>new Set(old).add(KEY(next)));
     setMoves(n=>n+1);
-    setMessage(tile==="d" ? "Porta automatica: apertura e chiusura completate." : "Esplorazione in corso.");
+    setMessage(tile==="d" ? "Porta automatica: apertura e chiusura completate." : tile==="x" ? "Hai attraversato la porta est." : "Esplorazione in corso.");
   }, [position,inventoryOpen,generalMenuOpen,largeMapOpen,terminalOpen]);
 
   const handleKey=useCallback((event:KeyboardEvent)=>{
@@ -164,12 +167,13 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   const chooseTerminalAction = (actionId: TerminalChoice) => {
     const result = executeInteractionAction(TERMINAL_INTERACTION, actionId, worldState);
     setWorldState(result.worldState);
-    setTerminalChoice(actionId);
+    if (actionId !== "open-east-door") setTerminalChoice(actionId);
+    setMessage(result.response);
   };
 
   const cells=useMemo(()=>MAP.flatMap((row,y)=>[...row].map((tile,x)=>({tile,x,y,player:position.x===x&&position.y===y}))),[position]);
-  const tileClass=(tile:string)=>tile==="x"?"tile-locked":tile==="d"?"tile-door":tile==="t"?"tile-terminal":tile==="r"?"tile-rack":tile==="#"?"tile-wall":"tile-floor";
-  const miniClass=(tile:string)=>tile==="x"?"mini-locked":tile==="d"?"mini-door":tile==="t"?"mini-terminal":tile==="r"?"mini-rack":tile==="#"?"mini-wall":"mini-floor";
+  const tileClass=(tile:string)=>tile==="x"?(eastDoorOpen?"tile-door-open":"tile-locked"):tile==="d"?"tile-door":tile==="t"?"tile-terminal":tile==="r"?"tile-rack":tile==="#"?"tile-wall":"tile-floor";
+  const miniClass=(tile:string)=>tile==="x"?(eastDoorOpen?"mini-door-open":"mini-locked"):tile==="d"?"mini-door":tile==="t"?"mini-terminal":tile==="r"?"mini-rack":tile==="#"?"mini-wall":"mini-floor";
 
   return <main className="game2d station-game">
     <header className="game2d-top">
@@ -218,6 +222,6 @@ export default function GameDemo({ character, onExit }: { character: Character; 
 </section>
 <div className="inventory-layout"><section><h3>EQUIPAGGIAMENTO</h3>{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="equipment-slot" key={slot}><span>{slot}</span><b>Vuoto</b></div>)}</section><section><h3>INVENTARIO</h3><div className="inventory-items"><div className="inventory-item"><span>⌁</span><b>Kit di manutenzione</b><small>In dotazione</small></div></div></section></div><footer>Salvataggi locali dimostrativi su questo dispositivo.</footer></section></div>}
     {largeMapOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Mappa completa"><section className="large-map-panel"><header><div><small>ESPLORAZIONE</small><h2>Stazione Helix-9</h2></div><button onClick={()=>setLargeMapOpen(false)}>✕</button></header><div className="station-large-map">{cells.map(c=><i key={KEY(c)} className={visited.has(KEY(c))?tileClass(c.tile):"mini-unknown"} style={c.player?{background:"#f4e69a"}:undefined}/>)}</div><p>Le zone non ancora esplorate restano nascoste.</p></section></div>}
-    {terminalOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Terminale di servizio"><section className="terminal-panel"><header><small>HELIX-9 · TERMINALE DI SERVIZIO</small><button onClick={()=>setTerminalOpen(false)}>✕</button></header><h2>TERMINALE DI SERVIZIO</h2><p>Connessione stabilita. Scegli quale sezione consultare.</p><div className="terminal-choices"><button className={terminalChoice==="maintenance-log"?"selected":""} onClick={()=>chooseTerminalAction("maintenance-log")}>1. Leggi il registro di manutenzione</button><button className={terminalChoice==="door-interlock"?"selected":""} onClick={()=>chooseTerminalAction("door-interlock")}>2. Analizza il blocco della porta est</button></div>{terminalChoice==="maintenance-log"&&<div className="terminal-response"><h3>REGISTRO MANUTENZIONE</h3><p>Ultimo accesso: 184 giorni fa.</p><p>La distribuzione ausiliaria è stata ridotta dopo un guasto al quadro tecnico. La squadra precedente ha lasciato il settore senza completare la riparazione.</p></div>}{terminalChoice==="door-interlock"&&<div className="terminal-response"><h3>ANALISI INTERBLOCCO</h3><p>PORTA SETTORE EST: <b>INTERBLOCCO MAGNETICO ATTIVO</b></p><p>Alimentazione ausiliaria disponibile: <b>12%</b>. Il blocco non può essere disattivato da questo terminale. È necessario raggiungere il quadro tecnico.</p></div>}<button onClick={()=>setTerminalOpen(false)}>CHIUDI TERMINALE</button></section></div>}
+    {terminalOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Terminale di servizio"><section className="terminal-panel"><header><small>HELIX-9 · TERMINALE DI SERVIZIO</small><button onClick={()=>setTerminalOpen(false)}>✕</button></header><h2>TERMINALE DI SERVIZIO</h2><p>Connessione stabilita. Scegli quale sezione consultare.</p><div className="terminal-choices"><button className={terminalChoice==="maintenance-log"?"selected":""} onClick={()=>chooseTerminalAction("maintenance-log")}>1. Leggi il registro di manutenzione</button><button className={terminalChoice==="door-interlock"?"selected":""} onClick={()=>chooseTerminalAction("door-interlock")}>2. Analizza il blocco della porta est</button>{terminalChoice==="door-interlock"&&!eastDoorOpen&&<button onClick={()=>chooseTerminalAction("open-east-door")}>3. Invia comando di apertura alla porta est</button>}</div>{terminalChoice==="maintenance-log"&&<div className="terminal-response"><h3>REGISTRO MANUTENZIONE</h3><p>Ultimo accesso: 184 giorni fa.</p><p>La distribuzione ausiliaria è stata ridotta dopo un guasto al quadro tecnico. La squadra precedente ha lasciato il settore senza completare la riparazione.</p></div>}{terminalChoice==="door-interlock"&&<div className="terminal-response"><h3>ANALISI INTERBLOCCO</h3><p>PORTA SETTORE EST: <b>INTERBLOCCO MAGNETICO ATTIVO</b></p><p>Alimentazione ausiliaria disponibile: <b>12%</b>. Il terminale può disattivare l’interblocco per consentire l’apertura della porta est.</p></div>}<button onClick={()=>setTerminalOpen(false)}>CHIUDI TERMINALE</button></section></div>}
   </main>;
 }
