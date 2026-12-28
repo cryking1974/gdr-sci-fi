@@ -765,3 +765,12 @@ Sono coperti da test la validazione, gli ID duplicati, la ricerca, la separazion
 Un test d'integrazione crea una chiave tramite `createInventoryItem`, partendo da una `ItemDefinition`, e la utilizza con `useDoorKey`. Il test verifica che l'ID della definizione diventi il `templateId` dell'istanza e che il sistema porte riconosca la chiave e la consumi secondo la configurazione della porta.
 
 Questo controllo dimostra la compatibilità tra i due moduli senza introdurre dipendenze del motore porte dal catalogo: entrambi continuano a comunicare attraverso il modello condiviso `InventoryItem` e il suo `templateId`.
+
+
+### Primo modello delle creature nel catalogo centrale
+
+Il registro centrale comprende ora anche `CreatureDefinition`, con ID stabile, nome, descrizione, specie, categoria, tag descrittivi e riferimento opzionale alla creatura base da cui deriva una variante.
+
+La validazione controlla i campi obbligatori, l'unicità degli ID tra oggetti e creature e l'esistenza della creatura base indicata da una variante. `findCatalogCreature` recupera una definizione per ID restituendone una copia.
+
+Questa prima struttura è intenzionalmente descrittiva: non definisce ancora punti ferita, danni, iniziativa, statistiche, abilità eseguibili, comportamento tattico o bottino. Questi dati richiedono un modello condiviso con il futuro motore di combattimento e non devono essere improvvisati in questa fase. Lo stato concreto di una creatura durante un incontro resterà separato dalla definizione statica del catalogo.
