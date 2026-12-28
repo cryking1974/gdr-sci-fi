@@ -138,3 +138,13 @@ Il terminale di servizio diventa la prima interazione dialogica strutturata:
 - la scelta non ripristina l'alimentazione e non sblocca la porta: per ora fornisce informazioni, senza introdurre sistemi non ancora implementati.
 
 Questa consegna costituisce il primo esempio di dialogo a scelta multipla. Non introduce ancora PNG, missioni o conseguenze permanenti.
+
+
+## Conseguenza contestuale dell'analisi del terminale
+
+La scelta di analizzare l'interblocco viene riconosciuta quando il protagonista si avvicina alla porta est:
+- se l'interblocco non è stato consultato, la porta mostra il messaggio generico di blocco;
+- se è stato consultato, la porta restituisce una descrizione coerente con i dati letti al terminale;
+- la porta resta chiusa in entrambi i casi: la consultazione non equivale a una riparazione e non concede accesso.
+
+La conseguenza è informativa e dipende dallo stato già registrato nel salvataggio.

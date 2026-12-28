@@ -60,7 +60,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
       setTerminalRead(true);
       setMessage("Terminale di servizio attivato.");
     } else if (adjacentTo(LOCKED_DOOR)) {
-      setMessage("PORTA SIGILLATA. Alimentazione del blocco magnetico assente. Accesso negato.");
+      setMessage(terminalChoice === "door-interlock" ? "PORTA SIGILLATA. Hai verificato il terminale: l’interblocco magnetico è attivo e richiede un intervento al quadro tecnico. Accesso negato." : "PORTA SIGILLATA. Alimentazione del blocco magnetico assente. Accesso negato.");
     } else {
       setMessage("Nessun dispositivo interattivo nelle vicinanze.");
     }
