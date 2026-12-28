@@ -11,7 +11,8 @@ import {
   advanceEncounterTurn,
   recordEncounterAction,
   setCombatantHealth,
-  applyCombatDamage
+  applyCombatDamage,
+  resolveCombatAttack
 } from "../src/encounters.js";
 
 const catalog = createCatalogRegistry({
@@ -189,6 +190,38 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
     expect(() => applyCombatDamage(encounter, "drone-1", -1)).toThrow(EncounterValidationError);
     expect(() => applyCombatDamage(encounter, "drone-1", 1.5)).toThrow(EncounterValidationError);
     expect(() => applyCombatDamage(encounter, "missing", 2)).toThrow(EncounterValidationError);
+  });
+
+
+  it("risolve un attacco, applica il danno e avanza il turno in un'unica operazione", () => {
+    const encounter = startEncounter(createEncounter("attack", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
+    const resolved = resolveCombatAttack(ordered, "hero-1", "drone-1", 4);
+    expect(resolved.participants[1].combat?.currentHealth).toBe(8);
+    expect(resolved.actionLog?.[0]).toMatchObject({
+      kind: "attack", actorInstanceId: "hero-1", targetInstanceId: "drone-1"
+    });
+    expect(getCurrentEncounterTurn(resolved)?.instanceId).toBe("drone-1");
+    expect(ordered.participants[1].combat?.currentHealth).toBe(12);
+  });
+
+  it("rifiuta attacchi contro alleati, bersagli senza profilo e attori fuori turno", () => {
+    const encounter = startEncounter(createEncounter("attack-invalid", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "hero-2", kind: "character", definitionId: "character-2", side: "party",
+        combatProfile: { maxHealth: 20, attack: 4, defense: 2, initiative: 1 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent" }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "hero-2", "drone-1"]);
+    expect(() => resolveCombatAttack(ordered, "hero-2", "drone-1", 3)).toThrow(EncounterValidationError);
+    expect(() => resolveCombatAttack(ordered, "hero-1", "hero-2", 3)).toThrow(EncounterValidationError);
+    expect(() => resolveCombatAttack(ordered, "hero-1", "drone-1", 3)).toThrow(EncounterValidationError);
   });
 
   it("rifiuta bersagli non presenti e conserva il log in modo immutabile", () => {
