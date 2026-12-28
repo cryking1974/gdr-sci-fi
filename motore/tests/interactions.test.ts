@@ -41,7 +41,7 @@ const door: InteractionDefinition = {
       id: "inspect-unknown-interlock",
       label: "Esamina la porta",
       response: "La porta è sigillata. Non conosci ancora la causa.",
-      conditions: [{ type: "state-exists", key: "door-interlock-known" }]
+      conditions: [{ type: "state-missing", key: "door-interlock-known" }]
     }
   ]
 };
