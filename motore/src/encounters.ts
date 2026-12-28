@@ -176,6 +176,41 @@ export function setCombatantHealth(
   };
 }
 
+/**
+ * Applica un ammontare di danno già calcolato a un bersaglio presente.
+ * Il valore ricevuto è il danno finale: formule, armature e resistenze
+ * appartengono al livello che calcola il danno, non a questa funzione.
+ */
+export function applyCombatDamage(
+  encounter: CombatEncounter,
+  targetInstanceId: string,
+  finalDamage: number
+): CombatEncounter {
+  if (encounter.status !== "active") {
+    throw new EncounterValidationError("Il danno può essere applicato soltanto durante un incontro attivo.");
+  }
+  if (!Number.isInteger(finalDamage) || finalDamage < 0) {
+    throw new EncounterValidationError("Il danno finale deve essere un intero non negativo.");
+  }
+  const target = encounter.participants.find((entry) => entry.instanceId === targetInstanceId);
+  if (!target?.combat || target.status !== "present") {
+    throw new EncounterValidationError("Il bersaglio non è presente o non possiede un profilo combattimento.");
+  }
+  const currentHealth = Math.max(0, target.combat.currentHealth - finalDamage);
+  return {
+    ...structuredClone(encounter),
+    participants: encounter.participants.map((entry) =>
+      entry.instanceId === targetInstanceId
+        ? {
+            ...entry,
+            combat: { ...entry.combat!, currentHealth },
+            status: currentHealth === 0 ? "defeated" : "present"
+          }
+        : entry
+    )
+  };
+}
+
 /** Aggiorna lo stato di un partecipante durante un incontro attivo. */
 export function updateEncounterParticipant(
   encounter: CombatEncounter,
