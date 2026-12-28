@@ -11,10 +11,22 @@ export interface ItemDefinition {
   transferPolicy: ItemTransferPolicy;
 }
 
+export interface CreatureDefinition {
+  id: string;
+  kind: "creature";
+  name: string;
+  description: string;
+  species: string;
+  category: string;
+  variantOf?: string;
+  tags: string[];
+}
+
 export interface CatalogRegistry {
   schemaVersion: 1;
   contentVersion: string;
   items: ItemDefinition[];
+  creatures: CreatureDefinition[];
 }
 
 export class CatalogValidationError extends Error {
@@ -48,20 +60,58 @@ function validateItem(value: unknown): asserts value is ItemDefinition {
   }
 }
 
-/** Valida e clona un registro; gli ID delle voci devono essere univoci. */
+function validateCreature(value: unknown): asserts value is CreatureDefinition {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new CatalogValidationError("Ogni creatura deve essere un oggetto valido.");
+  }
+  const creature = value as Record<string, unknown>;
+  requireText(creature.id, "ID creatura");
+  requireText(creature.name, "Nome creatura");
+  requireText(creature.description, "Descrizione creatura");
+  requireText(creature.species, "Specie creatura");
+  requireText(creature.category, "Categoria creatura");
+  if (creature.kind !== "creature") throw new CatalogValidationError("Tipo creatura non valido.");
+  if (!Array.isArray(creature.tags) || !creature.tags.every((tag) => typeof tag === "string" && tag.trim().length > 0)) {
+    throw new CatalogValidationError("I tag della creatura devono essere stringhe non vuote.");
+  }
+  if (creature.variantOf !== undefined) requireText(creature.variantOf, "ID creatura base");
+}
+
+/** Valida e clona un registro; gli ID di oggetti e creature devono essere univoci. */
 export function createCatalogRegistry(input: CatalogRegistry): CatalogRegistry {
   if (typeof input !== "object" || input === null || input.schemaVersion !== 1) {
     throw new CatalogValidationError("Versione o struttura del catalogo non supportata.");
   }
   requireText(input.contentVersion, "Versione contenuto catalogo");
-  if (!Array.isArray(input.items)) throw new CatalogValidationError("items deve essere una lista.");
+  if (!Array.isArray(input.items) || !Array.isArray(input.creatures)) {
+    throw new CatalogValidationError("items e creatures devono essere liste.");
+  }
   const ids = new Set<string>();
   for (const item of input.items) {
     validateItem(item);
     if (ids.has(item.id)) throw new CatalogValidationError("ID catalogo duplicato: " + item.id + ".");
     ids.add(item.id);
   }
+  for (const creature of input.creatures) {
+    validateCreature(creature);
+    if (ids.has(creature.id)) throw new CatalogValidationError("ID catalogo duplicato: " + creature.id + ".");
+    ids.add(creature.id);
+  }
+  for (const creature of input.creatures) {
+    if (creature.variantOf && !input.creatures.some((entry) => entry.id === creature.variantOf)) {
+      throw new CatalogValidationError("Creatura base della variante non trovata: " + creature.variantOf + ".");
+    }
+    if (creature.variantOf === creature.id) {
+      throw new CatalogValidationError("Una creatura non può essere variante di sé stessa.");
+    }
+  }
   return structuredClone(input);
+}
+
+/** Recupera una creatura per ID senza esporre riferimenti mutabili al registro. */
+export function findCatalogCreature(registry: CatalogRegistry, creatureId: string): CreatureDefinition | undefined {
+  const creature = registry.creatures.find((entry) => entry.id === creatureId);
+  return creature ? structuredClone(creature) : undefined;
 }
 
 /** Recupera una definizione senza esporre riferimenti mutabili al registro. */
