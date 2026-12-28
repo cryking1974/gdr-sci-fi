@@ -8,7 +8,8 @@ import {
   updateEncounterParticipant,
   setEncounterTurnOrder,
   getCurrentEncounterTurn,
-  advanceEncounterTurn
+  advanceEncounterTurn,
+  recordEncounterAction
 } from "../src/encounters.js";
 
 const catalog = createCatalogRegistry({
@@ -98,5 +99,35 @@ describe("Stato runtime degli incontri", () => {
   it("rifiuta ordini con ID mancanti o duplicati", () => {
     const active = startEncounter(prepared());
     expect(() => setEncounterTurnOrder(active, ["hero-1", "hero-1"])).toThrow(EncounterValidationError);
+  });
+
+it("registra un'azione del partecipante corrente e avanza il turno", () => {
+    const active = startEncounter(prepared());
+    const ordered = setEncounterTurnOrder(active, ["hero-1", "drone-1"]);
+    const acted = recordEncounterAction(ordered, {
+      actorInstanceId: "hero-1", kind: "attack", targetInstanceId: "drone-1"
+    });
+    expect(acted.actionLog).toHaveLength(1);
+    expect(acted.actionLog?.[0]).toMatchObject({
+      sequence: 1, round: 1, actorInstanceId: "hero-1", kind: "attack", targetInstanceId: "drone-1"
+    });
+    expect(getCurrentEncounterTurn(acted)?.instanceId).toBe("drone-1");
+  });
+
+  it("richiede il turno corretto e un ID per abilità o oggetti", () => {
+    const ordered = setEncounterTurnOrder(startEncounter(prepared()), ["hero-1", "drone-1"]);
+    expect(() => recordEncounterAction(ordered, { actorInstanceId: "drone-1", kind: "attack" })).toThrow(EncounterValidationError);
+    expect(() => recordEncounterAction(ordered, { actorInstanceId: "hero-1", kind: "ability" })).toThrow(EncounterValidationError);
+    expect(() => recordEncounterAction(ordered, { actorInstanceId: "hero-1", kind: "item" })).toThrow(EncounterValidationError);
+  });
+
+  it("rifiuta bersagli non presenti e conserva il log in modo immutabile", () => {
+    const ordered = setEncounterTurnOrder(startEncounter(prepared()), ["hero-1", "drone-1"]);
+    expect(() => recordEncounterAction(ordered, {
+      actorInstanceId: "hero-1", kind: "attack", targetInstanceId: "missing"
+    })).toThrow(EncounterValidationError);
+    const acted = recordEncounterAction(ordered, { actorInstanceId: "hero-1", kind: "defend" });
+    expect(ordered.actionLog).toBeUndefined();
+    expect(acted.actionLog).toHaveLength(1);
   });
 });
