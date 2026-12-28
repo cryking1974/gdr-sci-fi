@@ -823,3 +823,10 @@ Questa struttura prepara lo stato necessario al combattimento e mantiene separat
 È disponibile una funzione pura per applicare a un bersaglio un valore di danno finale già calcolato. Il bersaglio deve essere presente e possedere un profilo combattimento; il danno deve essere un intero non negativo. La salute non scende sotto zero e, quando raggiunge zero, il partecipante viene marcato come sconfitto.
 
 La funzione non calcola il danno a partire da attacco e difesa e non applica armature o resistenze. Il valore passato è già il risultato del futuro sistema di risoluzione. Questa separazione consente di definire e testare le formule in modo indipendente, senza incorporare ora una scelta provvisoria nelle regole di base.
+
+ 
+### Risoluzione atomica di un attacco
+
+È disponibile `resolveCombatAttack`, che unisce in un'unica operazione i controlli dell'attaccante, la validazione del bersaglio, l'applicazione del danno finale, la registrazione dell'azione e l'avanzamento del turno. Il bersaglio deve essere presente, appartenere allo schieramento opposto e possedere un profilo combattimento.
+
+Il danno finale è fornito dal chiamante: questa funzione non calcola ancora il tiro per colpire, non confronta attacco e difesa e non applica modificatori. Se una validazione fallisce, l'oggetto originale resta invariato e non viene registrata alcuna azione. I test verificano anche l'immutabilità e il rifiuto di bersagli alleati o privi di profilo.
