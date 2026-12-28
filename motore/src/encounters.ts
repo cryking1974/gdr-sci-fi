@@ -24,6 +24,9 @@ export interface CombatEncounter {
   status: EncounterStatus;
   outcome?: EncounterOutcome;
   participants: EncounterParticipant[];
+  turnOrder?: string[];
+  currentTurnIndex?: number;
+  round?: number;
 }
 
 export class EncounterValidationError extends Error {
@@ -110,6 +113,73 @@ export function updateEncounterParticipant(
       participant.instanceId === instanceId ? { ...participant, status } : participant
     )
   };
+}
+
+/**
+ * Imposta un ordine esplicito dei turni. L'ordine deve includere una sola volta
+ * ogni partecipante presente; non calcola iniziativa o modificatori.
+ */
+export function setEncounterTurnOrder(
+  encounter: CombatEncounter,
+  orderedInstanceIds: string[]
+): CombatEncounter {
+  if (encounter.status !== "active") {
+    throw new EncounterValidationError("L'ordine dei turni può essere impostato soltanto in un incontro attivo.");
+  }
+  const presentIds = encounter.participants
+    .filter((participant) => participant.status === "present")
+    .map((participant) => participant.instanceId);
+  if (!Array.isArray(orderedInstanceIds) || orderedInstanceIds.length !== presentIds.length) {
+    throw new EncounterValidationError("L'ordine deve includere tutti e soli i partecipanti presenti.");
+  }
+  if (new Set(orderedInstanceIds).size !== orderedInstanceIds.length ||
+      presentIds.some((id) => !orderedInstanceIds.includes(id))) {
+    throw new EncounterValidationError("L'ordine dei turni contiene ID mancanti o duplicati.");
+  }
+  return {
+    ...structuredClone(encounter),
+    turnOrder: [...orderedInstanceIds],
+    currentTurnIndex: 0,
+    round: 1
+  };
+}
+
+/** Restituisce il partecipante a cui spetta il turno corrente. */
+export function getCurrentEncounterTurn(encounter: CombatEncounter): EncounterParticipant | undefined {
+  if (encounter.status !== "active" || !encounter.turnOrder || encounter.currentTurnIndex === undefined) {
+    return undefined;
+  }
+  const currentId = encounter.turnOrder[encounter.currentTurnIndex];
+  return encounter.participants.find((participant) => participant.instanceId === currentId && participant.status === "present");
+}
+
+/** Avanza al prossimo partecipante ancora presente e incrementa il round al cambio ciclo. */
+export function advanceEncounterTurn(encounter: CombatEncounter): CombatEncounter {
+  if (encounter.status !== "active" || !encounter.turnOrder || encounter.currentTurnIndex === undefined) {
+    throw new EncounterValidationError("L'incontro non dispone di un ordine turni attivo.");
+  }
+  const order = encounter.turnOrder;
+  if (order.length === 0) throw new EncounterValidationError("L'ordine dei turni è vuoto.");
+  let nextIndex = encounter.currentTurnIndex;
+  let wrapped = false;
+  for (let checked = 0; checked < order.length; checked += 1) {
+    nextIndex += 1;
+    if (nextIndex >= order.length) {
+      nextIndex = 0;
+      wrapped = true;
+    }
+    const candidate = encounter.participants.find(
+      (participant) => participant.instanceId === order[nextIndex] && participant.status === "present"
+    );
+    if (candidate) {
+      return {
+        ...structuredClone(encounter),
+        currentTurnIndex: nextIndex,
+        round: (encounter.round ?? 1) + (wrapped ? 1 : 0)
+      };
+    }
+  }
+  throw new EncounterValidationError("Non ci sono partecipanti disponibili per il prossimo turno.");
 }
 
 /** Conclude esplicitamente un incontro; non deduce automaticamente vittoria o sconfitta. */
