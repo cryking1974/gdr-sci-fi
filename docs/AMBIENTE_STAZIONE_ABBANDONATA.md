@@ -186,3 +186,10 @@ Il rack tecnico già presente nella sala inferiore della mappa è il secondo ber
 - lo stato `rack-inspected` viene conservato nei salvataggi e nei quicksave attraverso `worldState`.
 
 L'ispezione non ripara il rack, non fornisce oggetti e non modifica l'accessibilità della porta est. Il rack resta un ostacolo solido.
+
+
+## Stati delle porte e comando del terminale
+
+Le porte distinguono lo stato logico dallo sprite mostrato. La porta est della demo parte chiusa e blocca il movimento. Il giocatore deve raggiungere il terminale, selezionare «Analizza il blocco della porta est» e poi «Invia comando di apertura alla porta est». Il motore registra `east-door-open` nello stato persistente della Run; la mappa mostra lo sprite aperto, la minimappa segnala il passaggio disponibile e il personaggio può attraversare la casella della porta. Il flag viene incluso in `worldState`, quindi resta valido dopo salvataggio e caricamento.
+
+La prima implementazione usa due stati visivi per questa porta: chiusa e aperta. Il tileset `app/public/assets/helix-doors.svg` contiene quattro celle: chiusa, apertura intermedia, aperta e chiusa con blocco di sicurezza. La demo usa al momento la cella chiusa e quella aperta. Le porte automatiche e le porte con chiave/congegno saranno collegate allo stesso modello di stato in estensioni successive; non sono ancora implementate come categorie generiche.
