@@ -52,6 +52,14 @@ const DOOR_INTERACTION: InteractionDefinition = {
   ]
 };
 
+const RACK_INTERACTION: InteractionDefinition = {
+  id: "helix-technical-rack", targetId: "technical-rack", title: "Rack tecnico",
+  actions: [
+    { id: "inspect-rack", label: "Ispeziona il rack", response: "Rack tecnico: i moduli di distribuzione sono danneggiati. Un'etichetta indica che il quadro di alimentazione del settore è collegato a questo circuito. Non puoi intervenire senza strumenti adeguati.", conditions: [{ type: "state-missing", key: "rack-inspected" }], effects: [{ type: "set-state", key: "rack-inspected", value: true }] },
+    { id: "review-rack", label: "Ricontrolla il rack", response: "Hai già esaminato il rack tecnico. I moduli di distribuzione risultano danneggiati e collegati al quadro di alimentazione del settore.", conditions: [{ type: "state-equals", key: "rack-inspected", value: true }] }
+  ]
+};
+
 
 export default function GameDemo({ character, onExit }: { character: Character; onExit: () => void }) {
   const characterName = character.name;
@@ -83,6 +91,13 @@ export default function GameDemo({ character, onExit }: { character: Character; 
       const available = getInteractionOptions(DOOR_INTERACTION, worldState).find((option) => option.available);
       if (available) {
         const result = executeInteractionAction(DOOR_INTERACTION, available.id, worldState);
+        setWorldState(result.worldState);
+        setMessage(result.response);
+      }
+    } else if (adjacentTo({ x: 13, y: 9 })) {
+      const available = getInteractionOptions(RACK_INTERACTION, worldState).find((option) => option.available);
+      if (available) {
+        const result = executeInteractionAction(RACK_INTERACTION, available.id, worldState);
         setWorldState(result.worldState);
         setMessage(result.response);
       }
