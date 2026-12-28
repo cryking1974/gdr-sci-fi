@@ -1,0 +1,93 @@
+import {
+  applyCombatDamage,
+  getCurrentEncounterTurn,
+  recordEncounterAction,
+  type CombatEncounter
+} from "./encounters.js";
+
+export type AbilityTargetMode = "self" | "ally" | "opponent";
+
+export type AbilityEffect =
+  | { type: "damage"; amount: number }
+  | { type: "heal"; amount: number };
+
+export interface AbilityDefinition {
+  id: string;
+  name: string;
+  description: string;
+  targetMode: AbilityTargetMode;
+  effect: AbilityEffect;
+}
+
+export class AbilityValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "AbilityValidationError";
+  }
+}
+
+function validateAbility(ability: AbilityDefinition): void {
+  if (!ability.id.trim() || !ability.name.trim() || !ability.description.trim()) {
+    throw new AbilityValidationError("ID, nome e descrizione dell'abilità sono obbligatori.");
+  }
+  if (ability.targetMode !== "self" && ability.targetMode !== "ally" && ability.targetMode !== "opponent") {
+    throw new AbilityValidationError("Modalità bersaglio non valida.");
+  }
+  if (!Number.isInteger(ability.effect.amount) || ability.effect.amount < 0) {
+    throw new AbilityValidationError("La quantità dell'effetto deve essere un intero non negativo.");
+  }
+  if (ability.effect.type !== "damage" && ability.effect.type !== "heal") {
+    throw new AbilityValidationError("Tipo di effetto non supportato.");
+  }
+}
+
+/** Applica un'abilità semplice e registra l'azione; non gestisce costi o ricariche. */
+export function resolveCombatAbility(
+  encounter: CombatEncounter,
+  actorInstanceId: string,
+  targetInstanceId: string,
+  ability: AbilityDefinition
+): CombatEncounter {
+  if (encounter.status !== "active") {
+    throw new AbilityValidationError("L'abilità può essere usata soltanto durante un incontro attivo.");
+  }
+  validateAbility(ability);
+  const actor = getCurrentEncounterTurn(encounter);
+  if (!actor || actor.instanceId !== actorInstanceId) {
+    throw new AbilityValidationError("Può usare l'abilità soltanto il partecipante del turno corrente.");
+  }
+  const target = encounter.participants.find(
+    (participant) => participant.instanceId === targetInstanceId && participant.status === "present"
+  );
+  if (!target || !target.combat) {
+    throw new AbilityValidationError("Il bersaglio deve essere presente e avere un profilo combattimento.");
+  }
+  const validTarget =
+    ability.targetMode === "self"
+      ? target.instanceId === actor.instanceId
+      : ability.targetMode === "ally"
+        ? target.side === actor.side
+        : target.side !== actor.side;
+  if (!validTarget) throw new AbilityValidationError("Il bersaglio non rispetta la modalità dell'abilità.");
+
+  let updated: CombatEncounter;
+  if (ability.effect.type === "damage") {
+    updated = applyCombatDamage(encounter, targetInstanceId, ability.effect.amount);
+  } else {
+    const nextHealth = Math.min(target.combat.maxHealth, target.combat.currentHealth + ability.effect.amount);
+    updated = {
+      ...structuredClone(encounter),
+      participants: encounter.participants.map((participant) =>
+        participant.instanceId === targetInstanceId
+          ? { ...participant, combat: { ...participant.combat!, currentHealth: nextHealth } }
+          : participant
+      )
+    };
+  }
+  return recordEncounterAction(updated, {
+    actorInstanceId,
+    kind: "ability",
+    actionId: ability.id,
+    targetInstanceId
+  });
+}
