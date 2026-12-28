@@ -18,6 +18,17 @@ export interface EncounterParticipant extends EncounterParticipantInput {
   status: CombatantStatus;
 }
 
+export type CombatActionKind = "attack" | "ability" | "item" | "defend" | "escape" | "pass";
+
+export interface CombatActionRecord {
+  sequence: number;
+  round: number;
+  actorInstanceId: string;
+  kind: CombatActionKind;
+  actionId?: string;
+  targetInstanceId?: string;
+}
+
 export interface CombatEncounter {
   schemaVersion: 1;
   id: string;
@@ -27,6 +38,7 @@ export interface CombatEncounter {
   turnOrder?: string[];
   currentTurnIndex?: number;
   round?: number;
+  actionLog?: CombatActionRecord[];
 }
 
 export class EncounterValidationError extends Error {
@@ -180,6 +192,51 @@ export function advanceEncounterTurn(encounter: CombatEncounter): CombatEncounte
     }
   }
   throw new EncounterValidationError("Non ci sono partecipanti disponibili per il prossimo turno.");
+}
+
+/**
+ * Registra la dichiarazione di un'azione per il partecipante del turno corrente.
+ * Questa fase non applica danni o effetti: registra l'intento e consuma il turno.
+ */
+export function recordEncounterAction(
+  encounter: CombatEncounter,
+  input: {
+    actorInstanceId: string;
+    kind: CombatActionKind;
+    actionId?: string;
+    targetInstanceId?: string;
+  }
+): CombatEncounter {
+  if (encounter.status !== "active") {
+    throw new EncounterValidationError("Le azioni sono ammesse soltanto durante un incontro attivo.");
+  }
+  const current = getCurrentEncounterTurn(encounter);
+  if (!current || current.instanceId !== input.actorInstanceId) {
+    throw new EncounterValidationError("Può agire soltanto il partecipante a cui spetta il turno.");
+  }
+  if (!["attack", "ability", "item", "defend", "escape", "pass"].includes(input.kind)) {
+    throw new EncounterValidationError("Tipo di azione non valido.");
+  }
+  if ((input.kind === "ability" || input.kind === "item") && (!input.actionId || !input.actionId.trim())) {
+    throw new EncounterValidationError("Questa azione richiede un identificativo.");
+  }
+  if (input.targetInstanceId) {
+    const target = encounter.participants.find((participant) =>
+      participant.instanceId === input.targetInstanceId && participant.status === "present"
+    );
+    if (!target) throw new EncounterValidationError("Il bersaglio non è presente nell'incontro.");
+  }
+  const log = encounter.actionLog ?? [];
+  const record: CombatActionRecord = {
+    sequence: log.length + 1,
+    round: encounter.round ?? 1,
+    actorInstanceId: input.actorInstanceId,
+    kind: input.kind,
+    ...(input.actionId ? { actionId: input.actionId } : {}),
+    ...(input.targetInstanceId ? { targetInstanceId: input.targetInstanceId } : {})
+  };
+  const advanced = advanceEncounterTurn(encounter);
+  return { ...advanced, actionLog: [...structuredClone(log), record] };
 }
 
 /** Conclude esplicitamente un incontro; non deduce automaticamente vittoria o sconfitta. */
