@@ -774,3 +774,18 @@ Il registro centrale comprende ora anche `CreatureDefinition`, con ID stabile, n
 La validazione controlla i campi obbligatori, l'unicità degli ID tra oggetti e creature e l'esistenza della creatura base indicata da una variante. `findCatalogCreature` recupera una definizione per ID restituendone una copia.
 
 Questa prima struttura è intenzionalmente descrittiva: non definisce ancora punti ferita, danni, iniziativa, statistiche, abilità eseguibili, comportamento tattico o bottino. Questi dati richiedono un modello condiviso con il futuro motore di combattimento e non devono essere improvvisati in questa fase. Lo stato concreto di una creatura durante un incontro resterà separato dalla definizione statica del catalogo.
+
+
+### Primo stato runtime degli incontri
+
+È stato introdotto un modello separato per l'istanza concreta di uno scontro. Un incontro conserva un ID proprio, uno stato (`prepared`, `active`, `finished`), un eventuale esito e i partecipanti runtime.
+
+Ogni partecipante conserva un ID d'istanza distinto dal riferimento alla definizione. Le creature devono risolversi tramite un ID presente nel catalogo centrale; i personaggi sono referenziati tramite il loro ID persistente. Lo stato runtime del partecipante può essere presente, sconfitto o ritirato.
+
+Le operazioni pure disponibili sono:
+- `createEncounter`: crea un incontro preparato e verifica i riferimenti, gli ID e la presenza di entrambi gli schieramenti;
+- `startEncounter`: avvia un incontro preparato;
+- `updateEncounterParticipant`: aggiorna lo stato di un partecipante durante lo scontro;
+- `finishEncounter`: registra esplicitamente l'esito e conclude l'incontro.
+
+Questo modello non contiene ancora turni, iniziativa, punti ferita, danni, abilità, condizioni tattiche o ricompense. Non deduce automaticamente la vittoria quando gli avversari risultano sconfitti: la risoluzione dello scontro sarà responsabilità del futuro motore di combattimento. Le definizioni del catalogo restano immutate durante ogni incontro.
