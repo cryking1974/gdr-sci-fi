@@ -57,3 +57,19 @@ export type { GridCell, GridMap, MovementDirection, MovementResult, TurnDirectio
 
 export { COMPETENCY_CATALOG } from "./competencies.js";
 export type { CompetencyDefinition } from "./competencies.js";
+
+
+// API generica per interazioni, condizioni ed effetti sullo stato della Run.
+export {
+  executeInteractionAction,
+  getInteractionOptions,
+  InteractionUnavailableError
+} from "./interactions.js";
+export type {
+  InteractionActionDefinition,
+  InteractionCondition,
+  InteractionDefinition,
+  InteractionEffect,
+  InteractionExecution,
+  InteractionOption
+} from "./interactions.js";

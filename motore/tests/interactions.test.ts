@@ -1,0 +1,99 @@
+import { describe, expect, it } from "vitest";
+import {
+  executeInteractionAction,
+  getInteractionOptions,
+  InteractionUnavailableError,
+  type InteractionDefinition
+} from "../src/index.js";
+
+const terminal: InteractionDefinition = {
+  id: "service-terminal",
+  targetId: "terminal-west",
+  title: "Terminale di servizio",
+  actions: [
+    {
+      id: "read-maintenance",
+      label: "Leggi il registro di manutenzione",
+      response: "Il quadro tecnico richiede un intervento.",
+      effects: [{ type: "set-state", key: "maintenance-log-read", value: true }]
+    },
+    {
+      id: "analyze-interlock",
+      label: "Analizza l'interblocco",
+      response: "L'interblocco magnetico è attivo.",
+      effects: [{ type: "set-state", key: "door-interlock-known", value: true }]
+    }
+  ]
+};
+
+const door: InteractionDefinition = {
+  id: "sealed-door",
+  targetId: "east-door",
+  title: "Porta est",
+  actions: [
+    {
+      id: "inspect-known-interlock",
+      label: "Esamina la porta",
+      response: "Conosci il problema: l'interblocco magnetico richiede un intervento.",
+      conditions: [{ type: "state-equals", key: "door-interlock-known", value: true }]
+    },
+    {
+      id: "inspect-unknown-interlock",
+      label: "Esamina la porta",
+      response: "La porta è sigillata. Non conosci ancora la causa.",
+      conditions: [{ type: "state-missing", key: "door-interlock-known" }]
+    }
+  ]
+};
+
+describe("Interazioni modulari", () => {
+  it("espone opzioni dichiarate dal contenuto senza legarle a uno scenario", () => {
+    expect(getInteractionOptions(terminal, {})).toEqual([
+      { id: "read-maintenance", label: "Leggi il registro di manutenzione", available: true },
+      { id: "analyze-interlock", label: "Analizza l'interblocco", available: true }
+    ]);
+  });
+
+  it("applica effetti allo stato della partita senza mutare lo stato originale", () => {
+    const initial = { visited: ["entry"] };
+    const result = executeInteractionAction(terminal, "analyze-interlock", initial);
+
+    expect(result.response).toBe("L'interblocco magnetico è attivo.");
+    expect(result.worldState["door-interlock-known"]).toBe(true);
+    expect(initial["door-interlock-known"]).toBeUndefined();
+  });
+
+  it("valuta una condizione in un'interazione successiva", () => {
+    const known = executeInteractionAction(terminal, "analyze-interlock", {}).worldState;
+    const options = getInteractionOptions(door, known);
+
+    expect(options.map((option) => option.available)).toEqual([true, false]);
+  });
+
+  it("rifiuta un'azione che non soddisfa le condizioni", () => {
+    expect(() => executeInteractionAction(door, "inspect-known-interlock", {}))
+      .toThrow(InteractionUnavailableError);
+  });
+
+  it("può rimuovere uno stato con un effetto dichiarato", () => {
+    const definition: InteractionDefinition = {
+      id: "reset",
+      targetId: "panel",
+      title: "Pannello",
+      actions: [{
+        id: "reset-alarm",
+        label: "Reset",
+        response: "Allarme resettato.",
+        effects: [{ type: "delete-state", key: "alarm-active" }]
+      }]
+    };
+
+    const result = executeInteractionAction(definition, "reset-alarm", { "alarm-active": true });
+    expect(result.worldState["alarm-active"]).toBeUndefined();
+  });
+
+  it("rifiuta un identificativo di azione inesistente", () => {
+    expect(() => executeInteractionAction(terminal, "missing", {}))
+      .toThrow("Azione non trovata");
+  });
+});
