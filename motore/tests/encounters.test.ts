@@ -9,7 +9,8 @@ import {
   setEncounterTurnOrder,
   getCurrentEncounterTurn,
   advanceEncounterTurn,
-  recordEncounterAction
+  recordEncounterAction,
+  setCombatantHealth
 } from "../src/encounters.js";
 
 const catalog = createCatalogRegistry({
@@ -119,6 +120,46 @@ it("registra un'azione del partecipante corrente e avanza il turno", () => {
     expect(() => recordEncounterAction(ordered, { actorInstanceId: "drone-1", kind: "attack" })).toThrow(EncounterValidationError);
     expect(() => recordEncounterAction(ordered, { actorInstanceId: "hero-1", kind: "ability" })).toThrow(EncounterValidationError);
     expect(() => recordEncounterAction(ordered, { actorInstanceId: "hero-1", kind: "item" })).toThrow(EncounterValidationError);
+  });
+
+it("crea snapshot runtime dai profili espliciti e indipendenti", () => {
+    const encounter = createEncounter("profiled", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog);
+    expect(encounter.participants[0].combat).toEqual({
+      maxHealth: 24, currentHealth: 24, attack: 5, defense: 3, initiative: 2
+    });
+  });
+
+  it("aggiorna la salute runtime e marca a zero il partecipante sconfitto", () => {
+    const encounter = createEncounter("profiled", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog);
+    const active = startEncounter(encounter);
+    const injured = setCombatantHealth(active, "drone-1", 0);
+    expect(injured.participants[1].combat?.currentHealth).toBe(0);
+    expect(injured.participants[1].status).toBe("defeated");
+    expect(encounter.participants[1].combat?.currentHealth).toBe(12);
+  });
+
+  it("rifiuta profili non validi e salute oltre il massimo", () => {
+    expect(() => createEncounter("bad-profile", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 0, attack: 1, defense: 1, initiative: 1 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent" }
+    ], catalog)).toThrow(EncounterValidationError);
+    const encounter = startEncounter(createEncounter("profiled", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent" }
+    ], catalog));
+    expect(() => setCombatantHealth(encounter, "hero-1", 25)).toThrow(EncounterValidationError);
   });
 
   it("rifiuta bersagli non presenti e conserva il log in modo immutabile", () => {
