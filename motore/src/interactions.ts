@@ -5,7 +5,7 @@ import type { JsonObject, JsonPrimitive, JsonValue } from "./game-state.js";
  * I contenuti dichiarano condizioni ed effetti; il motore li valuta.
  */
 export interface InteractionCondition {
-  type: "state-equals" | "state-exists";
+  type: "state-equals" | "state-exists" | "state-missing";
   key: string;
   value?: JsonPrimitive;
 }
@@ -51,6 +51,7 @@ export class InteractionUnavailableError extends Error {
 function matchesCondition(state: JsonObject, condition: InteractionCondition): boolean {
   const exists = Object.prototype.hasOwnProperty.call(state, condition.key);
   if (condition.type === "state-exists") return exists;
+  if (condition.type === "state-missing") return !exists;
   return exists && state[condition.key] === condition.value;
 }
 
