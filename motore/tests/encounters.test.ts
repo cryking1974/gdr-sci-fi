@@ -73,7 +73,6 @@ describe("Stato runtime degli incontri", () => {
     const finished = finishEncounter(startEncounter(prepared()), "escaped");
     expect(() => updateEncounterParticipant(finished, "drone-1", "withdrawn")).toThrow(EncounterValidationError);
   });
-});
 
   it("imposta un ordine esplicito e avanza tra i partecipanti", () => {
     const active = startEncounter(prepared());
@@ -100,3 +99,4 @@ describe("Stato runtime degli incontri", () => {
     const active = startEncounter(prepared());
     expect(() => setEncounterTurnOrder(active, ["hero-1", "hero-1"])).toThrow(EncounterValidationError);
   });
+});
