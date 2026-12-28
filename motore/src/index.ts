@@ -117,3 +117,8 @@ export { advanceEncounterTurn, getCurrentEncounterTurn, setEncounterTurnOrder } 
 // Dichiarazione e registrazione delle azioni nel turno corrente.
 export { recordEncounterAction } from "./encounters.js";
 export type { CombatActionKind, CombatActionRecord } from "./encounters.js";
+
+ 
+// Profili espliciti e snapshot runtime dei combattenti.
+export { setCombatantHealth } from "./encounters.js";
+export type { CombatProfile, CombatRuntime } from "./encounters.js";
