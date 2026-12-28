@@ -148,3 +148,19 @@ La scelta di analizzare l'interblocco viene riconosciuta quando il protagonista 
 - la porta resta chiusa in entrambi i casi: la consultazione non equivale a una riparazione e non concede accesso.
 
 La conseguenza è informativa e dipende dallo stato già registrato nel salvataggio.
+
+
+## Direzione architetturale: interazioni modulari
+
+Le interazioni non devono essere implementate come eccezioni specifiche della stazione Helix-9. Il motore introduce un modello generico in cui il contenuto dichiara:
+
+- un identificativo dell'interazione e del bersaglio;
+- le azioni selezionabili e le relative risposte;
+- le condizioni richieste per rendere disponibile un'azione;
+- gli effetti che aggiornano lo stato narrativo della singola partita.
+
+Il motore valuta le condizioni ed esegue gli effetti senza conoscere il significato narrativo di terminali, porte, pannelli, personaggi o missioni. I moduli di scenario forniscono definizioni e testi propri. Lo stato modificato appartiene alla singola Run e può essere salvato insieme allo stato del mondo.
+
+La prima API supporta condizioni di uguaglianza e presenza di una chiave, oltre agli effetti di impostazione e rimozione di valori. Non introduce ancora un editor visuale, un linguaggio di scripting, un sistema completo di quest o effetti arbitrari. Queste estensioni richiederanno specifiche e test separati.
+
+La stazione Helix-9 resta un caso di prova: l'analisi del terminale può impostare uno stato e un'interazione successiva può leggerlo per produrre una risposta diversa. La stessa API è utilizzabile da contenuti di altri generi e ambientazioni.
