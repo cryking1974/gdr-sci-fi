@@ -807,3 +807,12 @@ Il ciclo degli incontri registra ora le azioni dichiarate dal partecipante del t
 `recordEncounterAction` verifica che l'attore sia quello del turno corrente, aggiunge una voce sequenziale al registro dell'incontro e avanza il turno. Il registro conserva round, attore, tipo di azione e riferimenti opzionali all'azione e al bersaglio.
 
 Questa è soltanto la fase di dichiarazione e tracciamento. Non applica danni, non consuma oggetti, non attiva abilità, non modifica statistiche e non determina l'esito dello scontro. La risoluzione concreta richiederà definizioni di azioni, requisiti, costi e risultati, da concordare e implementare come livello separato.
+
+
+### Profili e stato runtime dei combattenti
+
+Ogni partecipante può ricevere un `CombatProfile` esplicito con salute massima, attacco, difesa e iniziativa. Quando viene creato l'incontro, il motore ne crea una copia runtime con salute corrente inizializzata al massimo. I valori non vengono calcolati automaticamente dagli attributi del personaggio o dalla descrizione della creatura.
+
+`setCombatantHealth` consente di impostare la salute corrente durante un incontro attivo; il valore deve essere un intero compreso tra zero e il massimo. A zero, il partecipante viene marcato come sconfitto. L'operazione non definisce come si calcola il danno né come si applicano armature, abilità o modificatori.
+
+Questa struttura prepara lo stato necessario al combattimento e mantiene separati i dati di profilo e quelli della singola istanza. Restano da definire le formule per derivare i profili, il significato numerico di attacco/difesa/iniziativa, i tipi di danno, le resistenze e le regole di recupero.
