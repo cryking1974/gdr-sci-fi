@@ -113,3 +113,16 @@ La camminata usa la riga dell'atlas corrispondente alla direzione e scorre orizz
 ## Avanzamento dei fotogrammi a caselle
 
 Il protagonista non usa un'animazione temporizzata continua. Ogni movimento valido di una casella avanza di un fotogramma nella riga dell'atlas relativa alla direzione corrente; i movimenti bloccati non cambiano fotogramma. Da fermo resta visibile l'ultimo fotogramma selezionato.
+
+
+## Collegamento della scheda personaggio alla scena
+
+La scena di gioco riceve il modello completo `Character` selezionato nell'archivio, non una copia ridotta contenente soltanto il nome.
+
+Nel menu personaggio sovrapposto alla scena vengono mostrati i dati già presenti nella scheda:
+- nome, sesso e genere quando disponibili;
+- background e ricompensa iniziale;
+- i sei attributi con i rispettivi valori;
+- competenze possedute, con livello e bonus registrati quando presenti.
+
+Questa visualizzazione è informativa: non modifica attributi, competenze, movimento, collisioni o prove. I dati restano quelli salvati nell'archivio locale. Non vengono introdotti equipaggiamento reale, progressione o nuove regole.
