@@ -3,7 +3,8 @@ import {
   executeInteractionAction,
   getInteractionOptions,
   InteractionUnavailableError,
-  type InteractionDefinition
+  type InteractionDefinition,
+  type JsonObject
 } from "../src/index.js";
 
 const terminal: InteractionDefinition = {
@@ -55,7 +56,7 @@ describe("Interazioni modulari", () => {
   });
 
   it("applica effetti allo stato della partita senza mutare lo stato originale", () => {
-    const initial = { visited: ["entry"] };
+    const initial: JsonObject = { visited: ["entry"] };
     const result = executeInteractionAction(terminal, "analyze-interlock", initial);
 
     expect(result.response).toBe("L'interblocco magnetico è attivo.");
