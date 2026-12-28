@@ -273,7 +273,7 @@
 
 
 /* Sprite distinti per gli stati della porta est. */
-.tile-locked,.tile-door-open{background-image:url('/assets/helix-doors.svg')!important;background-size:400% 100%!important;background-repeat:no-repeat!important;filter:none!important;border:0!important;box-shadow:none!important}
+.tile-locked,.tile-door-open{background-image:url('./helix-doors.svg')!important;background-size:400% 100%!important;background-repeat:no-repeat!important;filter:none!important;border:0!important;box-shadow:none!important}
 .tile-locked{background-position:0 0!important}
 .tile-door-open{background-position:66.6667% 0!important}
 .mini-door-open{background:#45a9a0!important;box-shadow:inset 0 0 0 1px #b8fff0}
