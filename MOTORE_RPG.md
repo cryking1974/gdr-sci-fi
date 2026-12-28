@@ -816,3 +816,10 @@ Ogni partecipante può ricevere un `CombatProfile` esplicito con salute massima,
 `setCombatantHealth` consente di impostare la salute corrente durante un incontro attivo; il valore deve essere un intero compreso tra zero e il massimo. A zero, il partecipante viene marcato come sconfitto. L'operazione non definisce come si calcola il danno né come si applicano armature, abilità o modificatori.
 
 Questa struttura prepara lo stato necessario al combattimento e mantiene separati i dati di profilo e quelli della singola istanza. Restano da definire le formule per derivare i profili, il significato numerico di attacco/difesa/iniziativa, i tipi di danno, le resistenze e le regole di recupero.
+
+
+### Applicazione del danno allo stato runtime
+
+È disponibile una funzione pura per applicare a un bersaglio un valore di danno finale già calcolato. Il bersaglio deve essere presente e possedere un profilo combattimento; il danno deve essere un intero non negativo. La salute non scende sotto zero e, quando raggiunge zero, il partecipante viene marcato come sconfitto.
+
+La funzione non calcola il danno a partire da attacco e difesa e non applica armature o resistenze. Il valore passato è già il risultato del futuro sistema di risoluzione. Questa separazione consente di definire e testare le formule in modo indipendente, senza incorporare ora una scelta provvisoria nelle regole di base.
