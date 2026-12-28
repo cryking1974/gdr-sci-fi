@@ -176,3 +176,13 @@ La demo Helix-9 utilizza ora l'API comune del motore per le due interazioni già
 - i salvataggi precedenti, che non contengono il nuovo oggetto worldState, vengono recuperati traducendo il vecchio campo terminalChoice nel corrispondente stato.
 
 La porta resta sigillata in ogni caso. La modifica dimostra il collegamento tra contenuto, motore e stato persistente, senza aggiungere una riparazione o nuove regole di gioco.
+
+## Ispezione del rack tecnico
+
+Il rack tecnico già presente nella sala inferiore della mappa è il secondo bersaglio dell'API modulare delle interazioni:
+- il giocatore può interagirvi quando si trova su una casella adiacente;
+- alla prima ispezione riceve informazioni sui moduli di distribuzione danneggiati e sul collegamento al quadro di alimentazione;
+- le ispezioni successive restituiscono una risposta coerente con lo stato già registrato;
+- lo stato `rack-inspected` viene conservato nei salvataggi e nei quicksave attraverso `worldState`.
+
+L'ispezione non ripara il rack, non fornisce oggetti e non modifica l'accessibilità della porta est. Il rack resta un ostacolo solido.
