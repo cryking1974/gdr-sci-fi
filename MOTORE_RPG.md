@@ -758,3 +758,10 @@ La definizione centrale non contiene la quantità posseduta: questa appartiene a
 Sono coperti da test la validazione, gli ID duplicati, la ricerca, la separazione tra definizione e istanza, l'accumulabilità e l'immutabilità del risultato della ricerca.
 
 **Limiti:** il registro non è ancora collegato al salvataggio Game State, non esiste ancora un catalogo di creature/equipaggiamento e non sono implementate operazioni complete d'inventario (raccolta, uso, trasferimento o fusione). Le categorie restano stringhe descrittive e non costituiscono un vocabolario definitivo.
+
+
+### Verifica incrociata catalogo e porte
+
+Un test d'integrazione crea una chiave tramite `createInventoryItem`, partendo da una `ItemDefinition`, e la utilizza con `useDoorKey`. Il test verifica che l'ID della definizione diventi il `templateId` dell'istanza e che il sistema porte riconosca la chiave e la consumi secondo la configurazione della porta.
+
+Questo controllo dimostra la compatibilità tra i due moduli senza introdurre dipendenze del motore porte dal catalogo: entrambi continuano a comunicare attraverso il modello condiviso `InventoryItem` e il suo `templateId`.
