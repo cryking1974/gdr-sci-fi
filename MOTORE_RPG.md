@@ -672,3 +672,70 @@ Il motore espone un modello comune per tre categorie di porte:
 Lo stato aperto/chiuso/bloccato viene conservato nel `worldState` tramite una chiave derivata dall’ID stabile della porta. Le funzioni restituiscono nuovi stati e, nel caso delle chiavi, un nuovo inventario senza mutare gli input. La grafica resta responsabilità del contenuto/UI, che legge lo stato della porta e seleziona lo sprite corrispondente.
 
 Questa API costituisce il nucleo riutilizzabile; l’integrazione con trigger spaziali, interfaccia «Usa la chiave» e animazioni dei singoli asset avviene nel livello scenario.
+
+
+## Atlante centrale e cataloghi condivisi — proposta architetturale
+
+**Stato: direzione architetturale proposta; struttura tecnica e regole editoriali da confermare. Non è ancora implementata.**
+
+L'atlante è il catalogo centrale e condiviso dei contenuti di gioco. Non è una raccolta di schermate isolate né un archivio duplicato dentro ogni avventura. Le avventure dichiarano quali elementi utilizzano e in quali condizioni diventano disponibili al giocatore.
+
+### Ambiti del catalogo
+
+Il catalogo potrà contenere, con definizioni tipizzate e identificativi stabili:
+
+- **Creature e bestiario:** mostri, animali, specie, varianti, statistiche, abilità, comportamenti e possibili ricompense.
+- **Oggetti:** chiavi, consumabili, materiali, artefatti e oggetti legati alle missioni.
+- **Equipaggiamento:** armi, armature, abiti, protezioni, strumenti e modifiche.
+- **Luoghi e conoscenze:** luoghi, fazioni, tecnologie, documenti e anomalie.
+
+Gli ambiti sono una proposta di organizzazione iniziale, non un elenco definitivo. Le categorie potranno essere ampliate senza cambiare l'identità degli elementi già pubblicati.
+
+### Identificativi e riferimenti
+
+Ogni definizione del catalogo deve avere un ID stabile e non dipendente dal nome visualizzato o dalla lingua. Esempi puramente illustrativi: `MONSTER_001`, `ITEM_014`, `WEAPON_008`, `LOCATION_003`.
+
+Le avventure, gli incontri, l'inventario, l'equipaggiamento e le missioni fanno riferimento a questi ID. Non devono copiare e mantenere versioni indipendenti delle schede. La localizzazione dei nomi e delle descrizioni non modifica gli identificativi.
+
+### Definizioni statiche e stato della partita
+
+È necessario mantenere separati:
+
+1. **Definizione di catalogo:** descrive che cos'è un elemento e quali proprietà di base possiede. È un dato condiviso e versionato.
+2. **Istanza runtime:** descrive la presenza concreta di quell'elemento in una specifica Run, con lo stato che può cambiare durante il gioco.
+
+Esempi:
+- la definizione di una creatura contiene i dati di base; l'istanza di un incontro conserva punti ferita correnti, condizioni, posizione e stato dell'incontro;
+- la definizione di un oggetto descrive il suo template; l'inventario conserva le istanze, le quantità e gli eventuali dati variabili;
+- la definizione di un luogo è condivisa; la Run conserva ciò che il personaggio ha visitato, attivato o scoperto.
+
+Le modifiche effettuate in una Run non devono alterare il catalogo condiviso né le altre Run.
+
+### Collegamento tra catalogo e sistemi
+
+- **Inventario e accessi:** le chiavi e gli altri oggetti richiesti dalle porte o da altre interazioni devono riferirsi agli ID/template del catalogo. Il modello porte già presente usa `keyTemplateId`; il modello definitivo degli oggetti dovrà essere coerente con questo riferimento.
+- **Combattimento:** un incontro fa riferimento agli ID delle creature del catalogo. Il motore crea lo stato runtime dei combattenti per quello scontro e applica le regole di turno, azione, danno ed effetti. Il combattimento non deve contenere copie manuali delle schede del bestiario.
+- **Equipaggiamento:** armi e protezioni sono definite nel catalogo e le istanze equipaggiate appartengono allo stato del personaggio o della Run secondo le regole che verranno definite.
+- **Missioni e interazioni:** requisiti e ricompense fanno riferimento agli stessi oggetti e alle stesse definizioni, evitando duplicazioni di contenuto.
+
+### Atlante consultabile e scoperta
+
+L'atlante consultabile dal giocatore è una vista del catalogo, non il catalogo stesso. La disponibilità delle informazioni mostrate può dipendere dalla scoperta nella specifica Run: una voce può essere sconosciuta, individuata oppure documentata in modo più completo. Questi livelli sono una possibilità progettuale da definire; non sono ancora regole approvate né funzionalità implementate.
+
+La scoperta registrata in una partita deve essere separata dai dati statici della voce. In questo modo una creatura può esistere nel catalogo anche quando il personaggio non ne conosce ancora le caratteristiche.
+
+### Versioni e compatibilità
+
+Le definizioni del catalogo dovranno essere versionate. Le Run devono continuare a riferirsi alla versione dei contenuti con cui sono state avviate, in coerenza con il vincolo di versione già documentato per le avventure. Una modifica editoriale non deve cambiare retroattivamente il comportamento di una partita esistente. Eventuali migrazioni dovranno essere esplicite e controllate.
+
+### Confini del primo sviluppo
+
+Prima di implementare il combattimento completo, il percorso tecnico raccomandato è:
+
+1. definire un modello minimo e validabile per le definizioni di catalogo;
+2. separare definizioni e istanze runtime;
+3. introdurre un registro centrale con ID stabili e riferimenti verificabili;
+4. definire il primo modello condiviso di oggetto, compatibile con inventario e porte;
+5. aggiungere in seguito le definizioni delle creature e il modello runtime degli incontri.
+
+Questo ordine evita di costruire il combattimento su schede nemico hardcoded nella demo e impedisce che ogni avventura inventi un proprio formato incompatibile. Non stabilisce ancora statistiche, formule di danno, rarità, categorie definitive, interfaccia dell'atlante o strumenti editoriali: tali decisioni restano aperte.
