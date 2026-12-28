@@ -798,3 +798,12 @@ Il modello runtime degli incontri supporta ora un ordine dei turni esplicito, se
 `getCurrentEncounterTurn` restituisce il partecipante attivo; `advanceEncounterTurn` passa al successivo partecipante ancora presente e incrementa il round quando l'ordine ricomincia. I partecipanti sconfitti o ritirati vengono saltati.
 
 L'ordine può essere fornito in futuro dal sistema d'iniziativa, da una scelta dello scenario o da una regola specifica. Questo modulo non decide ancora come venga determinato. Non sono ancora presenti azioni, punti azione, limiti per turno, danni o durata delle condizioni.
+
+
+### Dichiarazione delle azioni di combattimento
+
+Il ciclo degli incontri registra ora le azioni dichiarate dal partecipante del turno corrente. I tipi iniziali sono attacco, abilità, oggetto, difesa, fuga e passaggio. Le azioni di abilità e oggetto richiedono un identificativo; il bersaglio, quando indicato, deve essere un partecipante ancora presente.
+
+`recordEncounterAction` verifica che l'attore sia quello del turno corrente, aggiunge una voce sequenziale al registro dell'incontro e avanza il turno. Il registro conserva round, attore, tipo di azione e riferimenti opzionali all'azione e al bersaglio.
+
+Questa è soltanto la fase di dichiarazione e tracciamento. Non applica danni, non consuma oggetti, non attiva abilità, non modifica statistiche e non determina l'esito dello scontro. La risoluzione concreta richiederà definizioni di azioni, requisiti, costi e risultati, da concordare e implementare come livello separato.
