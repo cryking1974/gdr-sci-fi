@@ -14,6 +14,7 @@ import {
   applyCombatDamage,
   resolveCombatAttack
 } from "../src/encounters.js";
+import { AbilityValidationError, resolveCombatAbility } from "../src/abilities.js";
 
 const catalog = createCatalogRegistry({
   schemaVersion: 1,
@@ -222,6 +223,58 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
     expect(() => resolveCombatAttack(ordered, "hero-2", "drone-1", 3)).toThrow(EncounterValidationError);
     expect(() => resolveCombatAttack(ordered, "hero-1", "hero-2", 3)).toThrow(EncounterValidationError);
     expect(() => resolveCombatAttack(ordered, "hero-1", "drone-1", 3)).toThrow(EncounterValidationError);
+  });
+
+
+  it("risolve un'abilità offensiva, registra l'ID e avanza il turno", () => {
+    const encounter = startEncounter(createEncounter("ability-damage", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
+    const resolved = resolveCombatAbility(ordered, "hero-1", "drone-1", {
+      id: "ABILITY_PULSE", name: "Impulso", description: "Scarica energetica.",
+      targetMode: "opponent", effect: { type: "damage", amount: 4 }
+    });
+    expect(resolved.participants[1].combat?.currentHealth).toBe(8);
+    expect(resolved.actionLog?.[0]).toMatchObject({ kind: "ability", actionId: "ABILITY_PULSE" });
+    expect(getCurrentEncounterTurn(resolved)?.instanceId).toBe("drone-1");
+  });
+
+  it("cura un alleato senza superare la salute massima", () => {
+    const encounter = startEncounter(createEncounter("ability-heal", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "hero-2", kind: "character", definitionId: "character-2", side: "party",
+        combatProfile: { maxHealth: 20, attack: 4, defense: 2, initiative: 1 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent" }
+    ], catalog));
+    const injured = setCombatantHealth(encounter, "hero-2", 5);
+    const ordered = setEncounterTurnOrder(injured, ["hero-1", "hero-2", "drone-1"]);
+    const healed = resolveCombatAbility(ordered, "hero-1", "hero-2", {
+      id: "ABILITY_REPAIR", name: "Riparazione", description: "Ripristina integrità.",
+      targetMode: "ally", effect: { type: "heal", amount: 50 }
+    });
+    expect(healed.participants[1].combat?.currentHealth).toBe(20);
+    expect(healed.actionLog?.[0].actionId).toBe("ABILITY_REPAIR");
+  });
+
+  it("rifiuta bersagli incompatibili e quantità negative", () => {
+    const encounter = startEncounter(createEncounter("ability-invalid", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
+    expect(() => resolveCombatAbility(ordered, "hero-1", "hero-1", {
+      id: "BAD", name: "Bad", description: "Bad", targetMode: "opponent", effect: { type: "damage", amount: 1 }
+    })).toThrow(AbilityValidationError);
+    expect(() => resolveCombatAbility(ordered, "hero-1", "drone-1", {
+      id: "BAD", name: "Bad", description: "Bad", targetMode: "opponent", effect: { type: "damage", amount: -1 }
+    })).toThrow(AbilityValidationError);
   });
 
   it("rifiuta bersagli non presenti e conserva il log in modo immutabile", () => {
