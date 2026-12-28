@@ -126,3 +126,15 @@ Nel menu personaggio sovrapposto alla scena vengono mostrati i dati già present
 - competenze possedute, con livello e bonus registrati quando presenti.
 
 Questa visualizzazione è informativa: non modifica attributi, competenze, movimento, collisioni o prove. I dati restano quelli salvati nell'archivio locale. Non vengono introdotti equipaggiamento reale, progressione o nuove regole.
+
+
+## Fase 3: prima interazione a scelta multipla
+
+Il terminale di servizio diventa la prima interazione dialogica strutturata:
+- all'apertura presenta due argomenti selezionabili: leggere il registro di manutenzione oppure analizzare l'interblocco della porta est;
+- la scelta mostra una risposta contestuale distinta;
+- la scelta effettuata resta registrata nel salvataggio locale e nel quicksave;
+- i salvataggi precedenti, privi del nuovo campo, continuano a essere caricabili;
+- la scelta non ripristina l'alimentazione e non sblocca la porta: per ora fornisce informazioni, senza introdurre sistemi non ancora implementati.
+
+Questa consegna costituisce il primo esempio di dialogo a scelta multipla. Non introduce ancora PNG, missioni o conseguenze permanenti.

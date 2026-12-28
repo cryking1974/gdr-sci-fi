@@ -4,7 +4,8 @@ import type { Character } from "../../motore/src/character";
 
 type Facing = "front" | "left" | "right" | "back";
 type Point = { x: number; y: number };
-type SaveData = { position: Point; moves: number; visited: string[]; terminalRead: boolean; facing: Facing };
+type TerminalChoice = "maintenance-log" | "door-interlock";
+type SaveData = { position: Point; moves: number; visited: string[]; terminalRead: boolean; terminalChoice?: TerminalChoice | null; facing: Facing };
 type MenuView = "menu" | "adventure" | "app";
 
 const MAP = [
@@ -40,6 +41,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   const [facing, setFacing] = useState<Facing>("front");
   const [visited, setVisited] = useState<Set<string>>(() => new Set([KEY(START)]));
   const [terminalRead, setTerminalRead] = useState(false);
+  const [terminalChoice, setTerminalChoice] = useState<TerminalChoice | null>(null);
   const [message, setMessage] = useState("Stazione Helix-9. Alimentazione ausiliaria instabile. Esplora il settore e raggiungi il terminale.");
   const [inventoryOpen, setInventoryOpen] = useState(false);
   const [generalMenuOpen, setGeneralMenuOpen] = useState(false);
@@ -103,7 +105,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
 
   const save=(quick=false)=>{
     try{
-      const data:SaveData={position,moves,visited:[...visited],terminalRead,facing};
+      const data:SaveData={position,moves,visited:[...visited],terminalRead,terminalChoice,facing};
       localStorage.setItem(quick?"gdr-station-quicksave":"gdr-station-save",JSON.stringify(data));
       setSaveMessage(quick?"Quicksave completato.":"Partita salvata.");
     }catch{setSaveMessage("Salvataggio non riuscito su questo dispositivo.");}
@@ -114,7 +116,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
       if(!raw){setSaveMessage("Nessun salvataggio disponibile.");return;}
       const data=JSON.parse(raw) as SaveData;
       if(!data.position||!Array.isArray(data.visited)||!MAP[data.position.y]?.[data.position.x]||!WALKABLE.has(MAP[data.position.y][data.position.x])){setSaveMessage("Salvataggio non valido.");return;}
-      setPosition(data.position);setMoves(data.moves||0);setVisited(new Set(data.visited));setTerminalRead(!!data.terminalRead);setFacing(data.facing||"front");
+      setPosition(data.position);setMoves(data.moves||0);setVisited(new Set(data.visited));setTerminalRead(!!data.terminalRead);setTerminalChoice(data.terminalChoice ?? null);setFacing(data.facing||"front");
       setTerminalOpen(false);setMessage("Partita caricata. Esplorazione ripresa.");setSaveMessage(quick?"Quicksave caricato.":"Partita caricata.");
     }catch{setSaveMessage("Impossibile leggere il salvataggio.");}
   };
@@ -170,6 +172,6 @@ export default function GameDemo({ character, onExit }: { character: Character; 
 </section>
 <div className="inventory-layout"><section><h3>EQUIPAGGIAMENTO</h3>{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="equipment-slot" key={slot}><span>{slot}</span><b>Vuoto</b></div>)}</section><section><h3>INVENTARIO</h3><div className="inventory-items"><div className="inventory-item"><span>⌁</span><b>Kit di manutenzione</b><small>In dotazione</small></div></div></section></div><footer>Salvataggi locali dimostrativi su questo dispositivo.</footer></section></div>}
     {largeMapOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Mappa completa"><section className="large-map-panel"><header><div><small>ESPLORAZIONE</small><h2>Stazione Helix-9</h2></div><button onClick={()=>setLargeMapOpen(false)}>✕</button></header><div className="station-large-map">{cells.map(c=><i key={KEY(c)} className={visited.has(KEY(c))?tileClass(c.tile):"mini-unknown"} style={c.player?{background:"#f4e69a"}:undefined}/>)}</div><p>Le zone non ancora esplorate restano nascoste.</p></section></div>}
-    {terminalOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Terminale di servizio"><section className="terminal-panel"><header><small>HELIX-9 · TERMINALE DI SERVIZIO</small><button onClick={()=>setTerminalOpen(false)}>✕</button></header><h2>REGISTRO MANUTENZIONE</h2><p>Ultimo accesso: 184 giorni fa.</p><p>ALIMENTAZIONE AUSILIARIA: <b>12%</b></p><p>PORTA SETTORE EST: <b>INTERBLOCCO MAGNETICO ATTIVO</b></p><p className="terminal-log">{terminalRead?"Il terminale ha registrato la tua presenza. Il ripristino dell'alimentazione richiede accesso al quadro tecnico.":"Connessione stabilita."}</p><button onClick={()=>setTerminalOpen(false)}>CHIUDI TERMINALE</button></section></div>}
+    {terminalOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Terminale di servizio"><section className="terminal-panel"><header><small>HELIX-9 · TERMINALE DI SERVIZIO</small><button onClick={()=>setTerminalOpen(false)}>✕</button></header><h2>TERMINALE DI SERVIZIO</h2><p>Connessione stabilita. Scegli quale sezione consultare.</p><div className="terminal-choices"><button className={terminalChoice==="maintenance-log"?"selected":""} onClick={()=>setTerminalChoice("maintenance-log")}>1. Leggi il registro di manutenzione</button><button className={terminalChoice==="door-interlock"?"selected":""} onClick={()=>setTerminalChoice("door-interlock")}>2. Analizza il blocco della porta est</button></div>{terminalChoice==="maintenance-log"&&<div className="terminal-response"><h3>REGISTRO MANUTENZIONE</h3><p>Ultimo accesso: 184 giorni fa.</p><p>La distribuzione ausiliaria è stata ridotta dopo un guasto al quadro tecnico. La squadra precedente ha lasciato il settore senza completare la riparazione.</p></div>}{terminalChoice==="door-interlock"&&<div className="terminal-response"><h3>ANALISI INTERBLOCCO</h3><p>PORTA SETTORE EST: <b>INTERBLOCCO MAGNETICO ATTIVO</b></p><p>Alimentazione ausiliaria disponibile: <b>12%</b>. Il blocco non può essere disattivato da questo terminale. È necessario raggiungere il quadro tecnico.</p></div>}<button onClick={()=>setTerminalOpen(false)}>CHIUDI TERMINALE</button></section></div>}
   </main>;
 }

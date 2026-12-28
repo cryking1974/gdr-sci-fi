@@ -261,3 +261,12 @@
 .character-sheet-skills>div b{color:#e4edf1;font-size:10px}
 .character-sheet-skills>div span,.character-sheet-skills p{margin:0;color:#a8bbc6;font:9px ui-monospace,monospace}
 @media(max-width:520px){.character-sheet-summary{padding:10px}.character-sheet-attributes{gap:3px}.character-sheet-attributes>div{padding:7px 1px}.character-sheet-attributes b{font-size:15px}.character-sheet-skills>div{align-items:flex-start;flex-direction:column;gap:4px}}
+
+
+/* Dialogo a scelta multipla del terminale Helix-9. */
+.terminal-choices{display:grid;gap:8px;margin:14px 0}
+.terminal-choices button{padding:11px 12px;border:1px solid #47798a;border-radius:6px;background:#102b36;color:#dffaff;text-align:left;font:11px ui-monospace,monospace}
+.terminal-choices button.selected{border-color:#e6ad58;background:#24424b;box-shadow:inset 3px 0 #e6ad58}
+.terminal-response{margin:12px 0;padding:12px;border:1px solid #47798a;border-radius:6px;background:#0b202a}
+.terminal-response h3{margin:0 0 9px;color:#8ceafa;font-size:11px;letter-spacing:1px}
+.terminal-response p{margin:7px 0;padding:7px 9px;line-height:1.55}
