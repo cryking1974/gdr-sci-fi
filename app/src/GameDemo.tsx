@@ -6,7 +6,7 @@ import { executeInteractionAction, getInteractionOptions, createCatalogRegistry,
 type Facing = "front" | "left" | "right" | "back";
 type Point = { x: number; y: number };
 type TerminalChoice = "maintenance-log" | "door-interlock" | "open-east-door";
-type SaveData = { schemaVersion: 1; position: Point; moves: number; visited: string[]; terminalRead: boolean; terminalChoice?: TerminalChoice | null; worldState?: JsonObject; facing: Facing; equippedItems: string[]; combat: CombatEncounter | null };
+type SaveData = { schemaVersion: 1; position: Point; moves: number; visited: string[]; terminalRead: boolean; terminalChoice?: TerminalChoice | null; worldState?: JsonObject; facing: Facing; equippedItems: string[] };
 type MenuView = "menu" | "adventure" | "app";
 
 const MAP = [
@@ -268,21 +268,23 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   },[interact,move,inventoryOpen,generalMenuOpen,largeMapOpen,terminalOpen,confirmExit,combat]);
   useEffect(()=>{window.addEventListener("keydown",handleKey);return()=>window.removeEventListener("keydown",handleKey);},[handleKey]);
 
-  const save=(quick=false)=>{
+  const save=()=>{
+    if(combat){setSaveMessage("Le Ali del Tempo non possono essere attivate durante un combattimento.");return;}
     try{
-      const data:SaveData={schemaVersion:1,position,moves,visited:[...visited],terminalRead,terminalChoice,worldState,facing,equippedItems,combat};
-      localStorage.setItem(quick?"gdr-station-quicksave":"gdr-station-save",JSON.stringify(data));
-      setSaveMessage(quick?"Quicksave completato.":"Partita salvata.");
+      const data:SaveData={schemaVersion:1,position,moves,visited:[...visited],terminalRead,terminalChoice,worldState,facing,equippedItems};
+      localStorage.setItem("gdr-station-save",JSON.stringify(data));
+      setSaveMessage("Ali del Tempo attivate. Partita salvata.");
     }catch{setSaveMessage("Salvataggio non riuscito su questo dispositivo.");}
   };
-  const load=(quick=false)=>{
+  const load=()=>{
+    if(combat){setSaveMessage("Non puoi caricare una partita durante un combattimento.");return;}
     try{
-      const raw=localStorage.getItem(quick?"gdr-station-quicksave":"gdr-station-save");
+      const raw=localStorage.getItem("gdr-station-save");
       if(!raw){setSaveMessage("Nessun salvataggio disponibile.");return;}
       const data=JSON.parse(raw) as SaveData;
-      if(data.schemaVersion!==1||!data.position||!Number.isInteger(data.position.x)||!Number.isInteger(data.position.y)||!Array.isArray(data.visited)||!MAP[data.position.y]?.[data.position.x]||!WALKABLE.has(MAP[data.position.y][data.position.x])||!Array.isArray(data.equippedItems)||data.equippedItems.some(id=>!DEMO_WEARABLES.some(item=>item.id===id))||(data.combat!==null&&data.combat!==undefined&&(!Array.isArray(data.combat.participants)||!["active","finished"].includes(data.combat.status)))){setSaveMessage("Salvataggio non valido o incompatibile.");return;}
+      if(data.schemaVersion!==1||!data.position||!Number.isInteger(data.position.x)||!Number.isInteger(data.position.y)||!Array.isArray(data.visited)||!MAP[data.position.y]?.[data.position.x]||!WALKABLE.has(MAP[data.position.y][data.position.x])||!Array.isArray(data.equippedItems)||data.equippedItems.some(id=>!DEMO_WEARABLES.some(item=>item.id===id))){setSaveMessage("Salvataggio non valido o incompatibile.");return;}
       setPosition(data.position);setMoves(data.moves||0);setVisited(new Set(data.visited));setTerminalRead(!!data.terminalRead);setTerminalChoice(data.terminalChoice ?? null);setFacing(data.facing||"front");
-      setWorldState(data.worldState ?? (data.terminalChoice ? { "terminal-choice": data.terminalChoice } : {}));setEquippedItems(data.equippedItems);setCombat(data.combat ?? null);setCombatNotice(data.combat ? "Combattimento ripristinato dal salvataggio." : "");setTerminalOpen(false);setMessage("Partita caricata. Esplorazione ripresa.");setSaveMessage(quick?"Quicksave caricato.":"Partita caricata.");
+      setWorldState(data.worldState ?? (data.terminalChoice ? { "terminal-choice": data.terminalChoice } : {}));setEquippedItems(data.equippedItems);setCombat(null);setCombatNotice("");setTerminalOpen(false);setMessage("Partita caricata. Esplorazione ripresa.");setSaveMessage("Partita caricata.");
     }catch{setSaveMessage("Impossibile leggere il salvataggio.");}
   };
 
@@ -333,7 +335,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
       {generalMenuView==="menu"?<nav className="general-menu-options"><button className="general-menu-resume" onClick={()=>setGeneralMenuOpen(false)}><span>▶</span><span><b>Riprendi esplorazione</b><small>Torna alla stazione</small></span></button><button onClick={()=>setGeneralMenuView("adventure")}><span>▤</span><span><b>Informazioni ambiente</b><small>Stazione Helix-9 · Settore A-01</small></span></button><button onClick={()=>setGeneralMenuView("app")}><span>ⓘ</span><span><b>Versione applicazione</b><small>Build tecnica</small></span></button><button className="general-menu-exit" onClick={()=>setConfirmExit(true)}><span>↩</span><span><b>Torna al titolo</b><small>Esci dall'esplorazione</small></span></button></nav>:<div className="general-menu-info"><div className="general-menu-info-row"><span>{generalMenuView==="adventure"?"AMBIENTE":"APPLICAZIONE"}</span><b>{generalMenuView==="adventure"?ADVENTURE_TITLE:"GDR SCI-FI"}</b></div><p>{generalMenuView==="adventure"?"Sezione esplorabile con movimento a caselle, porte automatiche, un terminale e una porta sigillata.":`Versione ${APP_VERSION} con prima mappa sci-fi giocabile.`}</p><button className="general-menu-back" onClick={()=>setGeneralMenuView("menu")}>← Torna al menu</button></div>}
       {confirmExit&&<div className="general-menu-confirm"><b>Tornare al titolo?</b><p>La sessione non salvata andrà persa.</p><div><button onClick={()=>setConfirmExit(false)}>Resta</button><button className="confirm-exit-button" onClick={onExit}>Esci al titolo</button></div></div>}
     </section></div>}
-    {inventoryOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Menu personaggio"><section className="inventory-panel inventory-banner"><header><div><small>MENU PARTITA · PERSONAGGIO</small><h2>{characterName}</h2></div><button onClick={()=>setInventoryOpen(false)}>✕</button></header><nav className="save-menu"><button onClick={()=>save()}>SALVA</button><button onClick={()=>load()}>CARICA</button><button onClick={()=>save(true)}>QUICKSAVE</button><button className="return-title" onClick={()=>setConfirmExit(true)}>TORNA AL TITOLO</button></nav>{saveMessage&&<p className="save-feedback" role="status">{saveMessage}</p>}{confirmExit&&<div className="general-menu-confirm"><b>Uscire dalla partita?</b><p>La sessione corrente non salvata andrà persa.</p><div><button onClick={()=>setConfirmExit(false)}>Resta</button><button className="confirm-exit-button" onClick={onExit}>Esci al titolo</button></div></div>}<section className="character-sheet-summary" aria-label="Scheda personaggio">
+    {inventoryOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Menu personaggio"><section className="inventory-panel inventory-banner"><header><div><small>MENU PARTITA · PERSONAGGIO</small><h2>{characterName}</h2></div><button onClick={()=>setInventoryOpen(false)}>✕</button></header><nav className="save-menu"><button onClick={()=>load()} disabled={!!combat}>CARICA</button><button className="return-title" onClick={()=>setConfirmExit(true)}>TORNA AL TITOLO</button></nav>{saveMessage&&<p className="save-feedback" role="status">{saveMessage}</p>}{confirmExit&&<div className="general-menu-confirm"><b>Uscire dalla partita?</b><p>La sessione corrente non salvata andrà persa.</p><div><button onClick={()=>setConfirmExit(false)}>Resta</button><button className="confirm-exit-button" onClick={onExit}>Esci al titolo</button></div></div>}<section className="character-sheet-summary" aria-label="Scheda personaggio">
   <div className="character-sheet-meta">
     {character.background && <span><small>BACKGROUND</small><b>{character.background}</b></span>}
     {character.backgroundReward && <span><small>RICOMPENSA</small><b>{character.backgroundReward}</b></span>}
