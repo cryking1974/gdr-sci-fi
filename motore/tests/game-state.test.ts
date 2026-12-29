@@ -58,7 +58,7 @@ const fixture: Omit<GameState, "schemaVersion"> = {
 describe("Game State CORE 0.1", () => {
   it("crea uno stato con personaggio persistente e inventari separati", () => {
     const state = createGameState(fixture);
-    expect(state.characters[0]?.progression).toEqual({ level: 1, experience: 0 });
+    expect(state.characters[0]?.progression).toEqual({ level: 1, experience: 0, growthPoints: { attributePoints: 0, competencyPoints: 0 } });
     expect(state.profile.permanentStorage).toHaveLength(1);
     expect(state.runs[0]?.localInventory).toHaveLength(1);
   });
@@ -68,8 +68,8 @@ describe("Game State CORE 0.1", () => {
     const state = createGameState(fixture);
     const next = awardExperienceToCharacter(state, "character-1", 250);
 
-    expect(next.characters[0]?.progression).toEqual({ level: 3, experience: 250 });
-    expect(state.characters[0]?.progression).toEqual({ level: 1, experience: 0 });
+    expect(next.characters[0]?.progression).toEqual({ level: 3, experience: 250, growthPoints: { attributePoints: 1, competencyPoints: 2 } });
+    expect(state.characters[0]?.progression).toEqual({ level: 1, experience: 0, growthPoints: { attributePoints: 0, competencyPoints: 0 } });
     expect(next.runs).toEqual(state.runs);
     expect(() => awardExperienceToCharacter(state, "missing", 100))
       .toThrow("Personaggio non trovato");
