@@ -71,8 +71,22 @@ function matchesCondition(state: JsonObject, condition: InteractionCondition): b
 
 function isAvailable(action: InteractionActionDefinition, state: JsonObject, character?: Character): boolean {
   if (!(action.conditions ?? []).every((condition) => matchesCondition(state, condition))) return false;
-  if (!action.competencyRequirements?.length) return true;
-  return character !== undefined && checkCompetencyRequirements(character, action.competencyRequirements).allowed;
+  if (action.competencyRequirements?.length) {
+    if (!character || !checkCompetencyRequirements(character, action.competencyRequirements).allowed) return false;
+  }
+  const checkCompetency = action.skillCheck?.definition.competency;
+  if (checkCompetency) {
+    if (!character) return false;
+    const requirements: CompetencyRequirement[] = [{
+      catalogId: checkCompetency.catalogId,
+      minimumLevel: checkCompetency.minimumLevel ?? 1,
+      ...(checkCompetency.specializationCatalogId
+        ? { specializationCatalogId: checkCompetency.specializationCatalogId }
+        : {})
+    }];
+    if (!checkCompetencyRequirements(character, requirements).allowed) return false;
+  }
+  return true;
 }
 
 /** Restituisce le opzioni dichiarate dal contenuto e indica quali sono disponibili. */
