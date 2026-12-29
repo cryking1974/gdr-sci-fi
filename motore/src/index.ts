@@ -135,3 +135,7 @@ export { resolveCombatAttack } from "./encounters.js";
 // Abilità di combattimento con bersagli ed effetti dichiarativi.
 export { AbilityValidationError, resolveCombatAbility } from "./abilities.js";
 export type { AbilityDefinition, AbilityEffect, AbilityTargetMode } from "./abilities.js";
+
+ 
+// Effetti di stato temporanei dei combattenti.
+export type { CombatStatusEffect } from "./encounters.js";
