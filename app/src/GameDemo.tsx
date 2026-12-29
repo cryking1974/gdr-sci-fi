@@ -19,18 +19,19 @@ const MAP = [
   "#..#..#....#..#....#",
   "#..####....####....#",
   "#..................#",
-  "#....t.......r.....#",
+  "#....t.......r..m..#",
   "#.................x#",
   "####################",
 ] as const;
 const START: Point = { x: 1, y: 1 };
 const TERMINAL: Point = { x: 5, y: 9 };
 const LOCKED_DOOR: Point = { x: 18, y: 10 };
+const SECURITY_DRONE: Point = { x: 16, y: 9 };
 const KEY = (p: Point) => `${p.x}:${p.y}`;
 const WALKABLE = new Set([".", "d"]);
-const BLOCKERS = new Set(["#", "t", "r", "c"]);
+const BLOCKERS = new Set(["#", "t", "r", "c", "m"]);
 const SPRITES: Record<string, [number, number]> = {
-  "#": [0,0], ".": [4,0], "d": [3,3], "x": [3,3], "t": [6,4], "r": [7,3], "c": [4,7], "l": [0,5]
+  "#": [0,0], ".": [4,0], "d": [3,3], "x": [3,3], "t": [6,4], "r": [7,3], "c": [4,7], "l": [0,5], "m": [6,7]
 };
 const APP_VERSION = "0.2.0";
 const ADVENTURE_TITLE = "Stazione spaziale abbandonata";
@@ -125,6 +126,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
     const enemy = updated.participants.find((entry) => entry.instanceId === "security-drone");
     if (enemy?.status === "defeated") {
       setCombat(finishEncounter(updated, "victory"));
+      setWorldState(previous => ({ ...previous, "security-drone-defeated": true }));
       setCombatNotice("Drone disattivato. Corridoio libero.");
     } else {
       setCombat(updated);
@@ -163,7 +165,10 @@ export default function GameDemo({ character, onExit }: { character: Character; 
 
   const interact = useCallback(() => {
     if (inventoryOpen || generalMenuOpen || largeMapOpen) return;
-    if (adjacentTo(TERMINAL)) {
+    if (adjacentTo(SECURITY_DRONE) && worldState["security-drone-defeated"] !== true) {
+      beginCombat();
+      return;
+    } else if (adjacentTo(TERMINAL)) {
       setTerminalOpen(true);
       setTerminalRead(true);
       setMessage("Terminale di servizio attivato.");
@@ -249,8 +254,8 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   };
 
   const cells=useMemo(()=>MAP.flatMap((row,y)=>[...row].map((tile,x)=>({tile,x,y,player:position.x===x&&position.y===y}))),[position]);
-  const tileClass=(tile:string)=>tile==="x"?(eastDoorOpen?"tile-door-open":"tile-locked"):tile==="d"?"tile-door":tile==="t"?"tile-terminal":tile==="r"?"tile-rack":tile==="#"?"tile-wall":"tile-floor";
-  const miniClass=(tile:string)=>tile==="x"?(eastDoorOpen?"mini-door-open":"mini-locked"):tile==="d"?"mini-door":tile==="t"?"mini-terminal":tile==="r"?"mini-rack":tile==="#"?"mini-wall":"mini-floor";
+  const tileClass=(tile:string)=>tile==="x"?(eastDoorOpen?"tile-door-open":"tile-locked"):tile==="d"?"tile-door":tile==="t"?"tile-terminal":tile==="r"?"tile-rack":tile==="m"?"tile-drone":tile==="#"?"tile-wall":"tile-floor";
+  const miniClass=(tile:string)=>tile==="x"?(eastDoorOpen?"mini-door-open":"mini-locked"):tile==="d"?"mini-door":tile==="t"?"mini-terminal":tile==="r"?"mini-rack":tile==="m"?"mini-drone":tile==="#"?"mini-wall":"mini-floor";
 
   return <main className="game2d station-game">
     <header className="game2d-top">
@@ -270,6 +275,8 @@ export default function GameDemo({ character, onExit }: { character: Character; 
           {cells.map(c=>{const [sx,sy]=SPRITES[c.tile]||SPRITES["."];return <div key={KEY(c)} className={`station-tile ${tileClass(c.tile)}`} style={{"--sx":sx,"--sy":sy} as React.CSSProperties}>
             {c.tile==="d"&&<span className="door-glow"/>}
             {c.tile==="t"&&<span className="terminal-glow"/>}
+            {c.tile==="m"&&worldState["security-drone-defeated"]!==true&&<span className="drone-marker" aria-label="Drone di sicurezza ostile">▣</span>}
+            {c.tile==="m"&&worldState["security-drone-defeated"]===true&&<span className="drone-disabled" aria-label="Drone disattivato">×</span>}
             {c.player&&<span className={`station-player facing-${facing}`} aria-label={`${characterName}, rivolto ${facing==="front"?"verso sud":facing==="back"?"verso nord":facing==="left"?"a ovest":"a est"}`}><i className="hero-atlas-frame" style={{"--atlas-row":facing==="front"?"0%":facing==="left"?"33.333%":facing==="right"?"66.666%":"100%","--atlas-column":`${(moves%4)*33.333}%`} as React.CSSProperties}/></span>}
           </div>;})}
         </div>
@@ -277,7 +284,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
       <p className="game2d-message" aria-live="polite">{message}</p>
       <div className="game2d-explore-controls">
         <div className="game2d-dpad" aria-label="Controlli movimento"><button onClick={()=>move(0,-1)} aria-label="Nord">▲</button><button onClick={()=>move(-1,0)} aria-label="Ovest">◀</button><button onClick={()=>move(0,1)} aria-label="Sud">▼</button><button onClick={()=>move(1,0)} aria-label="Est">▶</button></div>
-        <div className="station-actions"><button onClick={interact}>E · INTERAGISCI</button><button onClick={beginCombat}>⚔ PROVA COMBATTIMENTO</button><span>Frecce / WASD · E per terminali e porte</span></div>
+        <div className="station-actions"><button onClick={interact}>E · INTERAGISCI</button><span>Frecce / WASD · E per terminali e porte</span></div>
       </div>
     </section>
     <footer className="game2d-footer"><span>20 × 12 CASELLE · MOVIMENTO A GRIGLIA</span><span>ESPLORAZIONE LOCALE · {visited.size} CASELLE VISITATE</span></footer>
