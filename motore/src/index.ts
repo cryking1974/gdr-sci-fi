@@ -145,3 +145,7 @@ export { getEffectiveCombatDefense } from "./encounters.js";
  
 // Calcolo centralizzato del danno e risoluzione degli attacchi tramite statistiche.
 export { calculateCombatDamage, resolveCombatAttackUsingStats } from "./encounters.js";
+
+ 
+// IA deterministica iniziale per la selezione del bersaglio e l'azione nemica.
+export { resolveEnemyCombatTurn } from "./enemy-ai.js";
