@@ -355,6 +355,20 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
     expect(getCurrentEncounterTurn(resolved)?.instanceId).toBe("drone-1");
   });
 
+  it("registra correttamente un attacco letale prima di sconfiggere il bersaglio", () => {
+    const encounter = startEncounter(createEncounter("lethal-attack", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 14, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(setCombatantHealth(encounter, "drone-1", 2), ["hero-1", "drone-1"]);
+    const resolved = resolveCombatAttackUsingStats(ordered, "hero-1", "drone-1");
+    expect(resolved.participants.find(p => p.instanceId === "drone-1")?.status).toBe("defeated");
+    expect(resolved.participants.find(p => p.instanceId === "drone-1")?.combat?.currentHealth).toBe(0);
+    expect(resolved.actionLog?.[0]).toMatchObject({ kind: "attack", actorInstanceId: "hero-1", targetInstanceId: "drone-1" });
+  });
+
   it("applica i bonus difensivi temporanei nel calcolo del danno", () => {
     const encounter = startEncounter(createEncounter("calculated-defense", [
       { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",

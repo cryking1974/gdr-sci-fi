@@ -412,12 +412,14 @@ export function resolveCombatAttack(
   if (!Number.isInteger(finalDamage) || finalDamage < 0) {
     throw new EncounterValidationError("Il danno finale deve essere un intero non negativo.");
   }
-  const damaged = applyCombatDamage(encounter, targetInstanceId, finalDamage);
-  return recordEncounterAction(damaged, {
+  // Registra l'attacco mentre il bersaglio è ancora presente, poi applica
+  // il danno: un colpo letale deve poter essere registrato prima di sconfiggere il bersaglio.
+  const recorded = recordEncounterAction(encounter, {
     actorInstanceId,
     kind: "attack",
     targetInstanceId
   });
+  return applyCombatDamage(recorded, targetInstanceId, finalDamage);
 }
 
 
