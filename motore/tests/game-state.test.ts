@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   GameStateValidationError,
   createGameState,
+  awardExperienceToCharacter,
   closeRun,
   findRun,
   startRun,
@@ -60,6 +61,18 @@ describe("Game State CORE 0.1", () => {
     expect(state.characters[0]?.progression).toEqual({ level: 1, experience: 0 });
     expect(state.profile.permanentStorage).toHaveLength(1);
     expect(state.runs[0]?.localInventory).toHaveLength(1);
+  });
+
+
+  it("assegna XP al personaggio persistente senza modificare le Run", () => {
+    const state = createGameState(fixture);
+    const next = awardExperienceToCharacter(state, "character-1", 250);
+
+    expect(next.characters[0]?.progression).toEqual({ level: 3, experience: 250 });
+    expect(state.characters[0]?.progression).toEqual({ level: 1, experience: 0 });
+    expect(next.runs).toEqual(state.runs);
+    expect(() => awardExperienceToCharacter(state, "missing", 100))
+      .toThrow("Personaggio non trovato");
   });
 
   it("rifiuta una partita che riferisce un personaggio inesistente", () => {
