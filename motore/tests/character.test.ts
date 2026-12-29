@@ -16,13 +16,15 @@ const baseAttributes: Attributes = {
   destrezza: 12,
   costituzione: 12,
   intelligenza: 12,
-  saggezza: 12,
-  carisma: 12
+  saggezza: 8,
+  carisma: 8
 };
 
 describe("modello del personaggio", () => {
-  it("espone un budget iniziale provvisorio di 72 punti", () => {
-    expect(CHARACTER_CREATION_RULES.totalPoints).toBe(72);
+  it("espone il budget confermato di 64 punti e la base di 7", () => {
+    expect(CHARACTER_CREATION_RULES.totalPoints).toBe(64);
+    expect(CHARACTER_CREATION_RULES.startingPerAttribute).toBe(7);
+    expect(CHARACTER_CREATION_RULES.minimumPerAttribute).toBe(1);
   });
 
   it("crea un personaggio distribuendo esattamente i punti previsti", () => {
@@ -34,7 +36,7 @@ describe("modello del personaggio", () => {
     });
 
     expect(Object.keys(character.attributes)).toHaveLength(6);
-    expect(Object.values(character.attributes).reduce((sum, value) => sum + value, 0)).toBe(72);
+    expect(Object.values(character.attributes).reduce((sum, value) => sum + value, 0)).toBe(64);
     expect(character.skills).toHaveLength(1);
   });
 
@@ -62,17 +64,29 @@ describe("modello del personaggio", () => {
     })).toThrow(CharacterValidationError);
   });
 
-  it("rifiuta valori sotto il minimo e sopra il massimo iniziale", () => {
+  it("accetta la distribuzione versatile con quattro abilità a 12", () => {
+    const character = createCharacterFromAllocation({
+      id: "versatile",
+      name: "Versatile",
+      attributes: baseAttributes,
+      skills: [{ id: "skill-1", name: "Percezione", kind: "competency", origin: "starting", initialType: "alternative", level: 1, bonus: 0 }]
+    });
+    expect(character.attributes).toEqual(baseAttributes);
+    expect(character.skills[0]?.level).toBe(1);
+    expect(character.skills[0]?.bonus).toBe(0);
+  });
+
+  it("rifiuta valori sotto 1 e sopra 18", () => {
     expect(() => createCharacterFromAllocation({
       id: "hero-1",
       name: "Test",
-      attributes: { ...baseAttributes, forza: 5, destrezza: 13 }
+      attributes: { ...baseAttributes, forza: 0, destrezza: 20 }
     })).toThrow(CharacterValidationError);
 
     expect(() => createCharacterFromAllocation({
-      id: "hero-1",
+      id: "hero-2",
       name: "Test",
-      attributes: { ...baseAttributes, forza: 19, destrezza: 5 }
+      attributes: { ...baseAttributes, forza: 19, destrezza: 1 }
     })).toThrow(CharacterValidationError);
   });
 
@@ -131,6 +145,31 @@ describe("modello del personaggio", () => {
 
     expect(updated.attributes.forza).toBe(140);
     expect(character.attributes.forza).toBe(12);
+  });
+
+  it("conserva identità, background e dati della competenza nei salvataggi", () => {
+    const character = createCharacter({
+      id: "hero-meta",
+      name: "Esploratore",
+      sex: "Maschile",
+      background: "Vagabondo",
+      attributes: baseAttributes,
+      skills: [{
+        id: "skill-meta",
+        name: "Furtività",
+        kind: "competency",
+        origin: "starting",
+        initialType: "alternative",
+        level: 1,
+        bonus: 0
+      }]
+    });
+    const restored = deserializeCharacter(serializeCharacter(character));
+    expect(restored.sex).toBe("Maschile");
+    expect(restored.background).toBe("Vagabondo");
+    expect(restored.skills[0]?.initialType).toBe("alternative");
+    expect(restored.skills[0]?.level).toBe(1);
+    expect(restored.skills[0]?.bonus).toBe(0);
   });
 
   it("serializza e ripristina il personaggio", () => {

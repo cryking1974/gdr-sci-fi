@@ -9,7 +9,8 @@ const fixture: Omit<GameState, "schemaVersion"> = {
 const map = { id: "deck", width: 4, height: 4, blockedCells: [{ x: 1, y: 0 }, { x: 2, y: 1 }] };
 describe("movimento su griglia", () => {
   it("avanza nella direzione dello sguardo", () => {
-    const result = moveRun(createGameState(fixture), "run", map);
+    const openNorthCell = { ...map, blockedCells: [{ x: 2, y: 1 }] };
+    const result = moveRun(createGameState(fixture), "run", openNorthCell);
     expect(result.moved).toBe(true);
     expect(result.state.runs[0]?.position).toEqual({ mapId: "deck", x: 1, y: 0, facing: "north" });
   });

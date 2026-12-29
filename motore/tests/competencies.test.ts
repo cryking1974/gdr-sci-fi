@@ -3,7 +3,7 @@ import { COMPETENCY_CATALOG, CHARACTER_CREATION_RULES, createCharacterFromAlloca
 
 const attributes: Attributes = {
   forza: 12, destrezza: 12, costituzione: 12,
-  intelligenza: 12, saggezza: 12, carisma: 12
+  intelligenza: 12, saggezza: 8, carisma: 8
 };
 
 describe("competenze iniziali", () => {
