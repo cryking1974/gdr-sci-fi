@@ -190,6 +190,22 @@ export function setCombatantHealth(
  * Il valore ricevuto è il danno finale: formule, armature e resistenze
  * appartengono al livello che calcola il danno, non a questa funzione.
  */
+/** Restituisce la difesa effettiva, sommando i bonus temporanei ancora attivi. */
+export function getEffectiveCombatDefense(
+  encounter: CombatEncounter,
+  instanceId: string
+): number {
+  const participant = encounter.participants.find((entry) => entry.instanceId === instanceId);
+  if (!participant?.combat) {
+    throw new EncounterValidationError("Profilo combattimento non disponibile per il partecipante.");
+  }
+  const round = encounter.round ?? 1;
+  const bonus = participant.combat.statusEffects
+    .filter((effect) => effect.kind === "defense-bonus" && effect.expiresAtRound >= round)
+    .reduce((total, effect) => total + effect.amount, 0);
+  return participant.combat.defense + bonus;
+}
+
 export function applyCombatDamage(
   encounter: CombatEncounter,
   targetInstanceId: string,
