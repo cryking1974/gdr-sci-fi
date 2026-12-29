@@ -855,3 +855,12 @@ Il bonus è registrato nello stato runtime ma non viene ancora sommato automatic
 È disponibile `getEffectiveCombatDefense`, che restituisce la difesa base del combattente sommata ai bonus difensivi temporanei ancora attivi nel round corrente. La funzione legge lo stato runtime senza modificarlo e rifiuta partecipanti privi di profilo combattimento.
 
 Questo passaggio collega gli effetti di stato alle statistiche effettive, ma non stabilisce ancora una formula di danno o di successo dell'attacco. Il futuro risolutore potrà usare il valore restituito insieme alle regole di attacco che verranno definite separatamente.
+
+
+### Prima schermata di combattimento Helix-9
+
+La demo include un accesso esplicito alla prova di combattimento dalla schermata di esplorazione. L'incontro di prova crea un drone di sicurezza nel catalogo centrale e avvia un incontro runtime con il personaggio giocante.
+
+La schermata mostra round, partecipanti, integrità corrente, stato e azioni disponibili. Il giocatore può attaccare oppure attivare un assetto difensivo temporaneo; il turno del drone viene risolto con un contrattacco esplicito. La schermata mostra vittoria o sconfitta e consente di ripetere la prova.
+
+I valori numerici di questo incontro (integrità, danno e bonus) sono parametri dimostrativi provvisori e non costituiscono ancora le formule generali del sistema. L'interfaccia usa le API runtime del motore per creare l'incontro, gestire i turni, risolvere attacchi e abilità e concludere lo scontro.
