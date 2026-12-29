@@ -191,3 +191,42 @@ describe("prove nelle interazioni", () => {
       .toThrow("richiede il tiro e il modificatore attributo");
   });
 });
+
+
+describe("disponibilità delle prove nelle interazioni", () => {
+  const definition: InteractionDefinition = {
+    id: "skill-check-access",
+    targetId: "locked-panel",
+    title: "Pannello bloccato",
+    actions: [{
+      id: "bypass",
+      label: "Disattiva il blocco",
+      response: "Blocco disattivato.",
+      skillCheck: {
+        definition: {
+          attribute: "intelligenza",
+          difficulty: 12,
+          competency: { catalogId: "technical.repair", minimumLevel: 3, bonusByLevel: { 4: 2 } }
+        }
+      }
+    }]
+  };
+  const qualified = createCharacter({
+    id: "qualified",
+    name: "Tecnico",
+    attributes: { forza: 10, destrezza: 10, costituzione: 10, intelligenza: 10, saggezza: 10, carisma: 10 },
+    skills: [{ id: "repair-qualified", name: "Riparazione", kind: "competency", catalogId: "technical.repair", level: 4 }]
+  });
+  const unqualified = createCharacter({
+    id: "unqualified",
+    name: "Esploratore",
+    attributes: { forza: 10, destrezza: 10, costituzione: 10, intelligenza: 10, saggezza: 10, carisma: 10 },
+    skills: []
+  });
+
+  it("mostra l'azione solo se la competenza richiesta è posseduta", () => {
+    expect(getInteractionOptions(definition, {}, qualified)[0]?.available).toBe(true);
+    expect(getInteractionOptions(definition, {}, unqualified)[0]?.available).toBe(false);
+    expect(getInteractionOptions(definition, {})[0]?.available).toBe(false);
+  });
+});
