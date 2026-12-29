@@ -14,12 +14,20 @@ export interface CombatProfile {
   initiative: number;
 }
 
+export interface CombatStatusEffect {
+  id: string;
+  kind: "defense-bonus";
+  amount: number;
+  expiresAtRound: number;
+}
+
 export interface CombatRuntime {
   maxHealth: number;
   currentHealth: number;
   attack: number;
   defense: number;
   initiative: number;
+  statusEffects: CombatStatusEffect[];
 }
 
 export interface EncounterParticipantInput {
@@ -123,7 +131,8 @@ export function createEncounter(
           currentHealth: profile.maxHealth,
           attack: profile.attack,
           defense: profile.defense,
-          initiative: profile.initiative
+          initiative: profile.initiative,
+          statusEffects: []
         }
       };
     }
@@ -294,7 +303,18 @@ export function advanceEncounterTurn(encounter: CombatEncounter): CombatEncounte
       return {
         ...structuredClone(encounter),
         currentTurnIndex: nextIndex,
-        round: (encounter.round ?? 1) + (wrapped ? 1 : 0)
+        round: (encounter.round ?? 1) + (wrapped ? 1 : 0),
+        participants: encounter.participants.map((participant) => {
+          if (!participant.combat || !wrapped) return participant;
+          const nextRound = (encounter.round ?? 1) + 1;
+          return {
+            ...participant,
+            combat: {
+              ...participant.combat,
+              statusEffects: participant.combat.statusEffects.filter((effect) => effect.expiresAtRound >= nextRound)
+            }
+          };
+        })
       };
     }
   }

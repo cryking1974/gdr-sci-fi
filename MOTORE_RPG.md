@@ -839,3 +839,12 @@ Il danno finale è fornito dal chiamante: questa funzione non calcola ancora il 
 `resolveCombatAbility` verifica il turno dell'utilizzatore, la presenza del bersaglio e la compatibilità con la modalità bersaglio. Applica l'effetto, registra l'ID dell'abilità nel registro azioni e avanza il turno. La cura non supera la salute massima; il danno riutilizza la funzione comune di applicazione danno.
 
 Questa prima versione non gestisce ancora costi di risorse, consumo di oggetti, ricariche, requisiti di competenza, effetti di stato o abilità ad area. Le quantità sono definite nella singola abilità: non sono ancora formule basate su attributi o competenze.
+
+ 
+### Effetti di stato temporanei
+
+Il runtime dei combattenti supporta ora effetti temporanei con identificativo, tipo, quantità e round di scadenza. Il primo effetto implementato è un bonus alla difesa, applicabile tramite un'abilità a sé stessi o a un alleato secondo la modalità bersaglio dichiarata.
+
+La durata è espressa in round: l'effetto resta attivo fino al round indicato e viene rimosso quando il ciclo dei turni passa al round successivo. Riapplicare lo stesso ID sostituisce il precedente effetto con la nuova durata, evitando duplicati ambigui.
+
+Il bonus è registrato nello stato runtime ma non viene ancora sommato automaticamente alla risoluzione degli attacchi, perché il calcolo di attacco/difesa deve essere definito in un passaggio dedicato. Non sono ancora implementati veleno, stordimento, sanguinamento o altri effetti con conseguenze automatiche.
