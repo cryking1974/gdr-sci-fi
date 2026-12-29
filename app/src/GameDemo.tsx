@@ -172,7 +172,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   const eastDoorOpen = worldState["east-door-open"] === true;
 
   const interact = useCallback(() => {
-    if (inventoryOpen || generalMenuOpen || largeMapOpen) return;
+    if (inventoryOpen || generalMenuOpen || largeMapOpen || combat) return;
     if (adjacentTo(SECURITY_DRONE) && worldState["security-drone-defeated"] !== true) {
       beginCombat();
       return;
@@ -197,10 +197,10 @@ export default function GameDemo({ character, onExit }: { character: Character; 
     } else {
       setMessage("Nessun dispositivo interattivo nelle vicinanze.");
     }
-  }, [adjacentTo, inventoryOpen, generalMenuOpen, largeMapOpen, worldState]);
+  }, [adjacentTo, inventoryOpen, generalMenuOpen, largeMapOpen, worldState, combat]);
 
   const move = useCallback((dx: number, dy: number) => {
-    if (inventoryOpen || generalMenuOpen || largeMapOpen || terminalOpen) return;
+    if (inventoryOpen || generalMenuOpen || largeMapOpen || terminalOpen || combat) return;
     if (Math.abs(dx)+Math.abs(dy)!==1) return;
     setFacing(dx<0?"left":dx>0?"right":dy<0?"back":"front");
     const next={x:position.x+dx,y:position.y+dy};
@@ -217,7 +217,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
     setVisited(old=>new Set(old).add(KEY(next)));
     setMoves(n=>n+1);
     setMessage(tile==="d" ? "Porta automatica: apertura e chiusura completate." : tile==="x" ? "Hai attraversato la porta est." : "Esplorazione in corso.");
-  }, [position,inventoryOpen,generalMenuOpen,largeMapOpen,terminalOpen,eastDoorOpen]);
+  }, [position,inventoryOpen,generalMenuOpen,largeMapOpen,terminalOpen,eastDoorOpen,combat]);
 
   const handleKey=useCallback((event:KeyboardEvent)=>{
     if(event.key==="Escape"){
@@ -229,11 +229,11 @@ export default function GameDemo({ character, onExit }: { character: Character; 
       return;
     }
     if(event.key.toLowerCase()==="e"){event.preventDefault();interact();return;}
-    if(inventoryOpen||generalMenuOpen||largeMapOpen||terminalOpen)return;
+    if(inventoryOpen||generalMenuOpen||largeMapOpen||terminalOpen||combat)return;
     const keys:Record<string,[number,number]>={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
     const delta=keys[event.key.toLowerCase()];
     if(delta){event.preventDefault();move(delta[0],delta[1]);}
-  },[interact,move,inventoryOpen,generalMenuOpen,largeMapOpen,terminalOpen,confirmExit]);
+  },[interact,move,inventoryOpen,generalMenuOpen,largeMapOpen,terminalOpen,confirmExit,combat]);
   useEffect(()=>{window.addEventListener("keydown",handleKey);return()=>window.removeEventListener("keydown",handleKey);},[handleKey]);
 
   const save=(quick=false)=>{
@@ -316,7 +316,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
     {largeMapOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Mappa completa"><section className="large-map-panel"><header><div><small>ESPLORAZIONE</small><h2>Stazione Helix-9</h2></div><button onClick={()=>setLargeMapOpen(false)}>✕</button></header><div className="station-large-map">{cells.map(c=><i key={KEY(c)} className={visited.has(KEY(c))?tileClass(c.tile):"mini-unknown"} style={c.player?{background:"#f4e69a"}:undefined}/>)}</div><p>Le zone non ancora esplorate restano nascoste.</p></section></div>}
     {combat&&<div className="game-overlay combat-overlay" role="dialog" aria-modal="true" aria-label="Combattimento">
       <section className="combat-panel">
-        <header><div><small>HELIX-9 · CONTATTO OSTILE</small><h2>{combat.status==="finished"?(combat.outcome==="victory"?"VITTORIA":"SCONFITTA"):"Combattimento"}</h2></div><button onClick={()=>setCombat(null)}>✕</button></header>
+        <header><div><small>HELIX-9 · CONTATTO OSTILE</small><h2>{combat.status==="finished"?(combat.outcome==="victory"?"VITTORIA":"SCONFITTA"):"Combattimento"}</h2></div>{combat.status==="finished"&&<button onClick={()=>setCombat(null)}>✕</button>}</header>
         <div className="combat-round">ROUND {combat.round ?? 1} · {combat.status==="active"?(getCurrentEncounterTurn(combat)?.instanceId==="hero"?"TURNO DEL GIOCATORE":"TURNO DEL DRONE"):"INCONTRO CONCLUSO"}</div>
         <div className="combatants">
           {combat.participants.map(participant=><article className={participant.side==="party"?"combatant ally":"combatant enemy"} key={participant.instanceId}>
