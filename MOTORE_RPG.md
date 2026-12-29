@@ -864,3 +864,8 @@ La demo include un accesso esplicito alla prova di combattimento dalla schermata
 La schermata mostra round, partecipanti, integrità corrente, stato e azioni disponibili. Il giocatore può attaccare oppure attivare un assetto difensivo temporaneo; il turno del drone viene risolto con un contrattacco esplicito. La schermata mostra vittoria o sconfitta e consente di ripetere la prova.
 
 I valori numerici di questo incontro (integrità, danno e bonus) sono parametri dimostrativi provvisori e non costituiscono ancora le formule generali del sistema. L'interfaccia usa le API runtime del motore per creare l'incontro, gestire i turni, risolvere attacchi e abilità e concludere lo scontro.
+
+
+### Incontro ostile collocato nell'ambiente
+
+Il drone della prima prova di combattimento è collocato nella cella 17:10 della mappa Helix-9. Non esiste più un comando globale per avviare lo scontro: il giocatore deve raggiungere la cella adiacente e usare Interagisci. Il drone viene mostrato sulla mappa e sulla minimappa; dopo la vittoria resta visibile come unità disattivata e lo stato viene conservato nel world state della sessione.
