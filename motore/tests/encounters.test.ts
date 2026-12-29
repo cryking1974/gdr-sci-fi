@@ -362,13 +362,16 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
         combatProfile: { maxHealth: 12, attack: 3, defense: 2, initiative: 1 } }
     ], catalog));
     const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
-    const guarded = resolveCombatAbility(ordered, "drone-1", "drone-1", {
-      id: "ABILITY_DRONE_GUARD", name: "Scudo", description: "Difesa temporanea.",
+    const guarded = resolveCombatAbility(ordered, "hero-1", "hero-1", {
+      id: "ABILITY_HERO_GUARD", name: "Scudo", description: "Difesa temporanea.",
       targetMode: "self", effect: { type: "defense-bonus", amount: 4, durationRounds: 1 }
     });
-    const heroTurn = advanceEncounterTurn(guarded);
+    const droneTurn = advanceEncounterTurn(guarded);
+    const resolvedDroneTurn = resolveCombatAttackUsingStats(droneTurn, "drone-1", "hero-1");
+    const heroTurn = advanceEncounterTurn(resolvedDroneTurn);
     const resolved = resolveCombatAttackUsingStats(heroTurn, "hero-1", "drone-1");
-    expect(resolved.participants.find(p => p.instanceId === "drone-1")?.combat?.currentHealth).toBe(10);
+    expect(resolved.participants.find(p => p.instanceId === "drone-1")?.combat?.currentHealth).toBe(6);
+    expect(resolved.participants.find(p => p.instanceId === "hero-1")?.combat?.currentHealth).toBe(19);
   });
 
   it("garantisce almeno un danno e rifiuta attori o bersagli non validi", () => {
