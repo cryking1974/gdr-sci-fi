@@ -149,3 +149,7 @@ export { calculateCombatDamage, resolveCombatAttackUsingStats } from "./encounte
  
 // IA deterministica iniziale per la selezione del bersaglio e l'azione nemica.
 export { resolveEnemyCombatTurn } from "./enemy-ai.js";
+
+// Progressione persistente basata su XP cumulativa, senza livello massimo teorico.
+export { PROGRESSION_RULES, awardCharacterExperience, getCharacterLevelFromExperience, getExperienceToNextLevel, getTotalExperienceForLevel } from "./progression.js";
+export type { ExperienceAwardResult } from "./progression.js";
