@@ -3,6 +3,8 @@ import {
   GameStateValidationError,
   createGameState,
   awardExperienceToCharacter,
+  acquireCharacterCompetency,
+  increaseCharacterCompetencyRank,
   closeRun,
   findRun,
   startRun,
@@ -73,6 +75,26 @@ describe("Game State CORE 0.1", () => {
     expect(next.runs).toEqual(state.runs);
     expect(() => awardExperienceToCharacter(state, "missing", 100))
       .toThrow("Personaggio non trovato");
+  });
+
+  it("conserva i punti crescita e permette di spenderli sulla scheda persistente", () => {
+    const state = createGameState(fixture);
+    const leveled = awardExperienceToCharacter(state, "character-1", 360);
+    expect(leveled.characters[0]?.progression).toEqual({
+      level: 4, experience: 360,
+      growthPoints: { attributePoints: 1, competencyPoints: 3 }
+    });
+
+    const acquired = acquireCharacterCompetency(leveled, "character-1", {
+      id: "skill-perception", name: "Percezione", kind: "competency",
+      catalogId: "insight.perception"
+    });
+    expect(acquired.characters[0]?.character.skills[0]?.catalogId).toBe("insight.perception");
+    expect(acquired.characters[0]?.progression.growthPoints).toEqual({
+      attributePoints: 1, competencyPoints: 0
+    });
+    expect(() => increaseCharacterCompetencyRank(acquired, "character-1", "insight.perception"))
+      .toThrow("Punti competenza insufficienti");
   });
 
   it("rifiuta una partita che riferisce un personaggio inesistente", () => {
