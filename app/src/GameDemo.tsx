@@ -122,6 +122,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   };
 
   const playerAttack = () => {
+    setCombatNotice("INPUT RICEVUTO: comando ATTACCO in elaborazione.");
     if (!combat || getCurrentEncounterTurn(combat)?.instanceId !== "hero") {
       setCombatNotice("Attacco non disponibile: non è il turno del giocatore.");
       return;
@@ -339,7 +340,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
         <p className="combat-notice" aria-live="polite">{combatNotice}</p>
         {combat.status==="active"&&<div className="combat-actions">
           {getCurrentEncounterTurn(combat)?.instanceId==="hero"?<>
-            <button onClick={playerAttack}>ATTACCO</button>
+            <button type="button" className="combat-attack-button" onPointerDown={() => setCombatNotice("INPUT RICEVUTO: pressione sul pulsante ATTACCO.")} onClick={playerAttack}>ATTACCO</button>
             <button onClick={playerGuard}>ASSETTO DIFENSIVO · +2</button>
             <small>Danno calcolato dal motore usando attacco e difesa effettivi.</small>
           </>:<p className="combat-enemy-thinking" role="status">Il drone sta valutando il bersaglio…</p>}
