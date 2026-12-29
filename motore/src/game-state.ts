@@ -8,6 +8,7 @@
  */
 
 import { createCharacter, type Character } from "./character.js";
+import { awardCharacterExperience } from "./progression.js";
 
 export type JsonPrimitive = string | number | boolean | null;
 export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
@@ -251,6 +252,39 @@ export function createGameState(input: Omit<GameState, "schemaVersion">): GameSt
   });
 }
 
+
+
+/** Assegna XP al personaggio persistente e aggiorna il livello senza alterare le Run. */
+export function awardExperienceToCharacter(
+  state: GameState,
+  characterId: string,
+  amount: number
+): GameState {
+  const entry = state.characters.find((candidate) => candidate.character.id === characterId);
+  if (!entry) {
+    throw new GameStateValidationError(`Personaggio non trovato: ${characterId}.`);
+  }
+
+  let result: ReturnType<typeof awardCharacterExperience>;
+  try {
+    result = awardCharacterExperience(entry.progression, amount);
+  } catch (error) {
+    throw new GameStateValidationError(
+      error instanceof Error ? error.message : "Impossibile assegnare esperienza."
+    );
+  }
+
+  return createGameState({
+    profile: state.profile,
+    characters: state.characters.map((candidate) =>
+      candidate.character.id === characterId
+        ? { ...candidate, progression: result.progression }
+        : candidate
+    ),
+    adventures: state.adventures,
+    runs: state.runs
+  });
+}
 
 export interface StartRunInput {
   id: string;
