@@ -141,3 +141,7 @@ export type { AbilityDefinition, AbilityEffect, AbilityTargetMode } from "./abil
 export type { CombatStatusEffect } from "./encounters.js";
 
 export { getEffectiveCombatDefense } from "./encounters.js";
+
+ 
+// Calcolo centralizzato del danno e risoluzione degli attacchi tramite statistiche.
+export { calculateCombatDamage, resolveCombatAttackUsingStats } from "./encounters.js";
