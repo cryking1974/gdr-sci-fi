@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./game-demo.css";
 import type { Character } from "../../motore/src/character";
-import { executeInteractionAction, getInteractionOptions, createCatalogRegistry, createEncounter, startEncounter, setEncounterTurnOrder, resolveCombatAttackUsingStats, resolveEnemyCombatTurn, resolveCombatAbility, finishEncounter, getCurrentEncounterTurn, type CombatEncounter, type InteractionDefinition, type JsonObject } from "../../motore/src/index";
+import { executeInteractionAction, getInteractionOptions, createCatalogRegistry, createEncounter, startEncounter, setEncounterTurnOrder, resolveCombatAttackUsingStats, resolveEnemyCombatTurn, resolveCombatAbility, finishEncounter, getCurrentEncounterTurn, getEffectiveCombatDefense, type CombatEncounter, type InteractionDefinition, type JsonObject } from "../../motore/src/index";
 
 type Facing = "front" | "left" | "right" | "back";
 type Point = { x: number; y: number };
@@ -323,7 +323,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
             <div className="combatant-art">{participant.side==="party"?"◈":"▣"}</div>
             <div className="combatant-info"><b>{participant.side==="party"?characterName:"Drone di sicurezza"}</b><span>{participant.status==="defeated"?"DISATTIVATO":participant.status==="withdrawn"?"RITIRATO":participant.side==="party"?"OPERATIVO":"OSTILE"}</span>
               <div className="combat-health"><i style={{width:(((participant.combat?.currentHealth ?? 0)/(participant.combat?.maxHealth ?? 1))*100)+"%"}}/></div>
-              <small>INTEGRITÀ {participant.combat?.currentHealth ?? 0} / {participant.combat?.maxHealth ?? 0} · DIFESA {participant.combat?.defense ?? 0}</small>
+              <small>INTEGRITÀ {participant.combat?.currentHealth ?? 0} / {participant.combat?.maxHealth ?? 0} · DIFESA {participant.combat ? getEffectiveCombatDefense(combat, participant.instanceId) : 0}</small>
             </div>
           </article>)}
         </div>
