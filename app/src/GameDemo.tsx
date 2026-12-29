@@ -340,7 +340,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
     {(character.sex || character.gender) && <span><small>IDENTITÀ</small><b>{[character.sex, character.gender].filter(Boolean).join(" · ")}</b></span>}
   </div>
   <div className="character-sheet-attributes">
-    {([["FOR","forza"],["DES","destrezza"],["COS","costituzione"],["INT","intelligenza"],["SAG","saggezza"],["CAR","carisma"]] as const).map(([label,key])=><div key={key}><small>{label}</small><b>{character.attributes[key]}</b></div>)}
+    {([["FOR","forza"],["DES","destrezza"],["COS","costituzione"],["INT","intelligenza"],["SAG","saggezza"],["CAR","carisma"]] as const).map(([label,key])=><div key={key}><small>{label}</small><b>{effectiveAttributes[key]}</b></div>)}
   </div>
   <div className="character-sheet-skills"><h3>COMPETENZE</h3>{character.skills.length ? character.skills.map(skill=><div key={skill.id}><b>{skill.name}</b><span>Liv. {skill.level ?? 1} · Bonus {skill.bonus ?? 0}</span></div>) : <p>Nessuna competenza registrata.</p>}</div>
 </section>
