@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   GameStateValidationError,
   createGameState,
+  awardExperienceToCharacter,
+  acquireCharacterCompetency,
+  increaseCharacterCompetencyRank,
   closeRun,
   findRun,
   startRun,
@@ -57,9 +60,41 @@ const fixture: Omit<GameState, "schemaVersion"> = {
 describe("Game State CORE 0.1", () => {
   it("crea uno stato con personaggio persistente e inventari separati", () => {
     const state = createGameState(fixture);
-    expect(state.characters[0]?.progression).toEqual({ level: 1, experience: 0 });
+    expect(state.characters[0]?.progression).toEqual({ level: 1, experience: 0, growthPoints: { attributePoints: 0, competencyPoints: 0 } });
     expect(state.profile.permanentStorage).toHaveLength(1);
     expect(state.runs[0]?.localInventory).toHaveLength(1);
+  });
+
+
+  it("assegna XP al personaggio persistente senza modificare le Run", () => {
+    const state = createGameState(fixture);
+    const next = awardExperienceToCharacter(state, "character-1", 250);
+
+    expect(next.characters[0]?.progression).toEqual({ level: 3, experience: 250, growthPoints: { attributePoints: 1, competencyPoints: 2 } });
+    expect(state.characters[0]?.progression).toEqual({ level: 1, experience: 0, growthPoints: { attributePoints: 0, competencyPoints: 0 } });
+    expect(next.runs).toEqual(state.runs);
+    expect(() => awardExperienceToCharacter(state, "missing", 100))
+      .toThrow("Personaggio non trovato");
+  });
+
+  it("conserva i punti crescita e permette di spenderli sulla scheda persistente", () => {
+    const state = createGameState(fixture);
+    const leveled = awardExperienceToCharacter(state, "character-1", 360);
+    expect(leveled.characters[0]?.progression).toEqual({
+      level: 4, experience: 360,
+      growthPoints: { attributePoints: 1, competencyPoints: 3 }
+    });
+
+    const acquired = acquireCharacterCompetency(leveled, "character-1", {
+      id: "skill-perception", name: "Percezione", kind: "competency",
+      catalogId: "insight.perception"
+    });
+    expect(acquired.characters[0]?.character.skills[0]?.catalogId).toBe("insight.perception");
+    expect(acquired.characters[0]?.progression.growthPoints).toEqual({
+      attributePoints: 1, competencyPoints: 0
+    });
+    expect(() => increaseCharacterCompetencyRank(acquired, "character-1", "insight.perception"))
+      .toThrow("Punti competenza insufficienti");
   });
 
   it("rifiuta una partita che riferisce un personaggio inesistente", () => {

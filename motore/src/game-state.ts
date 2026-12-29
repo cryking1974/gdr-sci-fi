@@ -8,6 +8,8 @@
  */
 
 import { createCharacter, type Character } from "./character.js";
+import { awardCharacterExperience } from "./progression.js";
+import { acquireCompetency, addGrowthRewards, calculateGrowthPointReward, increaseAttribute, increaseCompetencyRank, type GrowthWallet } from "./growth.js";
 
 export type JsonPrimitive = string | number | boolean | null;
 export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
@@ -28,6 +30,8 @@ export interface CharacterProgression {
   level: number;
   /** Esperienza persistente. Le formule di assegnazione e spesa sono da definire. */
   experience: number;
+  /** Saldi non spesi, persistenti e separati per tipo di crescita. */
+  growthPoints?: GrowthWallet;
 }
 
 export interface PersistentCharacter {
@@ -176,7 +180,7 @@ export function createGameState(input: Omit<GameState, "schemaVersion">): GameSt
   validateInventory(input.profile.permanentStorage, "deposito permanente");
 
   const characterIds = new Set<string>();
-  for (const entry of input.characters) {
+  const characters = input.characters.map((entry) => {
     if (!isRecord(entry) || !isRecord(entry.character) || !isRecord(entry.progression)) {
       throw new GameStateValidationError("Ogni personaggio persistente deve contenere personaggio e progressione validi.");
     }
@@ -186,11 +190,18 @@ export function createGameState(input: Omit<GameState, "schemaVersion">): GameSt
     const validatedCharacter = createCharacter(entry.character as unknown as Character);
     requireNonNegativeInteger(entry.progression.level, "Livello personaggio");
     requireNonNegativeInteger(entry.progression.experience, "Esperienza personaggio");
+    const growthPoints = (entry.progression.growthPoints ?? { attributePoints: 0, competencyPoints: 0 }) as GrowthWallet;
+    try {
+      addGrowthRewards(growthPoints, { attributePoints: 0, competencyPoints: 0 });
+    } catch (error) {
+      throw new GameStateValidationError(error instanceof Error ? error.message : "Punti crescita non validi.");
+    }
     if (characterIds.has(validatedCharacter.id)) {
       throw new GameStateValidationError(`Personaggio duplicato: ${validatedCharacter.id}.`);
     }
     characterIds.add(validatedCharacter.id);
-  }
+    return { character: validatedCharacter, progression: { level: entry.progression.level, experience: entry.progression.experience, growthPoints } };
+  });
 
   const adventureIds = new Set<string>();
   for (const adventure of input.adventures) {
@@ -245,12 +256,91 @@ export function createGameState(input: Omit<GameState, "schemaVersion">): GameSt
   return structuredClone({
     schemaVersion: 1 as const,
     profile: input.profile,
-    characters: input.characters,
+    characters,
     adventures: input.adventures,
     runs: input.runs
   });
 }
 
+/** Assegna XP e accredita i punti crescita maturati ai personaggi persistenti. */
+export function awardExperienceToCharacter(state: GameState, characterId: string, amount: number): GameState {
+  const entry = state.characters.find((candidate) => candidate.character.id === characterId);
+  if (!entry) throw new GameStateValidationError(`Personaggio non trovato: ${characterId}.`);
+
+  try {
+    const result = awardCharacterExperience(entry.progression, amount);
+    const previousLevel = entry.progression.level;
+    const reward = calculateGrowthPointReward(previousLevel, result.progression.level);
+    const growthPoints = addGrowthRewards(entry.progression.growthPoints ?? { attributePoints: 0, competencyPoints: 0 }, reward);
+    return createGameState({
+      profile: state.profile,
+      characters: state.characters.map((candidate) => candidate.character.id === characterId
+        ? { ...candidate, progression: { ...result.progression, growthPoints } }
+        : candidate),
+      adventures: state.adventures,
+      runs: state.runs
+    });
+  } catch (error) {
+    throw new GameStateValidationError(error instanceof Error ? error.message : "Impossibile assegnare esperienza.");
+  }
+}
+
+/** Acquisisce una competenza usando il saldo persistente del personaggio. */
+export function acquireCharacterCompetency(state: GameState, characterId: string, skill: import("./character.js").CharacterSkill): GameState {
+  const entry = state.characters.find((candidate) => candidate.character.id === characterId);
+  if (!entry) throw new GameStateValidationError(`Personaggio non trovato: ${characterId}.`);
+  try {
+    const result = acquireCompetency(entry.character, entry.progression.growthPoints ?? { attributePoints: 0, competencyPoints: 0 }, skill);
+    return createGameState({
+      profile: state.profile,
+      characters: state.characters.map((candidate) => candidate.character.id === characterId
+        ? { ...candidate, character: result.character, progression: { ...candidate.progression, growthPoints: result.wallet } }
+        : candidate),
+      adventures: state.adventures,
+      runs: state.runs
+    });
+  } catch (error) {
+    throw new GameStateValidationError(error instanceof Error ? error.message : "Impossibile acquisire la competenza.");
+  }
+}
+
+/** Aumenta il grado di una competenza usando i punti persistenti. */
+export function increaseCharacterCompetencyRank(state: GameState, characterId: string, catalogId: string): GameState {
+  const entry = state.characters.find((candidate) => candidate.character.id === characterId);
+  if (!entry) throw new GameStateValidationError(`Personaggio non trovato: ${characterId}.`);
+  try {
+    const result = increaseCompetencyRank(entry.character, entry.progression.growthPoints ?? { attributePoints: 0, competencyPoints: 0 }, catalogId);
+    return createGameState({
+      profile: state.profile,
+      characters: state.characters.map((candidate) => candidate.character.id === characterId
+        ? { ...candidate, character: result.character, progression: { ...candidate.progression, growthPoints: result.wallet } }
+        : candidate),
+      adventures: state.adventures,
+      runs: state.runs
+    });
+  } catch (error) {
+    throw new GameStateValidationError(error instanceof Error ? error.message : "Impossibile aumentare la competenza.");
+  }
+}
+
+/** Aumenta un attributo permanente usando il saldo persistente. */
+export function increaseCharacterAttribute(state: GameState, characterId: string, attribute: import("./character.js").AttributeKey): GameState {
+  const entry = state.characters.find((candidate) => candidate.character.id === characterId);
+  if (!entry) throw new GameStateValidationError(`Personaggio non trovato: ${characterId}.`);
+  try {
+    const result = increaseAttribute(entry.character, entry.progression, entry.progression.growthPoints ?? { attributePoints: 0, competencyPoints: 0 }, attribute);
+    return createGameState({
+      profile: state.profile,
+      characters: state.characters.map((candidate) => candidate.character.id === characterId
+        ? { ...candidate, character: result.character, progression: { ...candidate.progression, growthPoints: result.wallet } }
+        : candidate),
+      adventures: state.adventures,
+      runs: state.runs
+    });
+  } catch (error) {
+    throw new GameStateValidationError(error instanceof Error ? error.message : "Impossibile aumentare l'attributo.");
+  }
+}
 
 export interface StartRunInput {
   id: string;
@@ -300,47 +390,23 @@ export function findRun(state: GameState, runId: string): GameRun | undefined {
 }
 
 /** Conclude o abbandona una Run attiva senza trasferire automaticamente gli oggetti. */
-export function closeRun(
-  state: GameState,
-  runId: string,
-  outcome: "completed" | "abandoned"
-): GameState {
+export function closeRun(state: GameState, runId: string, outcome: "completed" | "abandoned"): GameState {
   const run = state.runs.find((entry) => entry.id === runId);
-  if (!run) {
-    throw new GameStateValidationError(`Partita non trovata: ${runId}.`);
-  }
-  if (run.status !== "active") {
-    throw new GameStateValidationError("È possibile concludere soltanto una partita attiva.");
-  }
-
+  if (!run) throw new GameStateValidationError(`Partita non trovata: ${runId}.`);
+  if (run.status !== "active") throw new GameStateValidationError("È possibile concludere soltanto una partita attiva.");
   return createGameState({
-    profile: state.profile,
-    characters: state.characters,
-    adventures: state.adventures,
-    runs: state.runs.map((entry) =>
-      entry.id === runId ? { ...entry, status: outcome } : entry
-    )
+    profile: state.profile, characters: state.characters, adventures: state.adventures,
+    runs: state.runs.map((entry) => entry.id === runId ? { ...entry, status: outcome } : entry)
   });
 }
 
 /** Aggiorna la posizione corrente di una Run in modo immutabile. */
-export function updateRunPosition(
-  state: GameState,
-  runId: string,
-  position: MapPosition
-): GameState {
+export function updateRunPosition(state: GameState, runId: string, position: MapPosition): GameState {
   const run = state.runs.find((entry) => entry.id === runId);
-  if (!run) {
-    throw new GameStateValidationError(`Partita non trovata: ${runId}.`);
-  }
-
+  if (!run) throw new GameStateValidationError(`Partita non trovata: ${runId}.`);
   return createGameState({
-    profile: state.profile,
-    characters: state.characters,
-    adventures: state.adventures,
-    runs: state.runs.map((entry) =>
-      entry.id === runId ? { ...entry, position } : entry
-    )
+    profile: state.profile, characters: state.characters, adventures: state.adventures,
+    runs: state.runs.map((entry) => entry.id === runId ? { ...entry, position } : entry)
   });
 }
 
@@ -351,61 +417,29 @@ export interface RunSnapshotInput {
   localInventory: InventoryItem[];
 }
 
-/**
- * Aggiorna lo snapshot di una Run senza mutare lo stato precedente.
- * La validazione completa viene riapplicata prima di restituire il nuovo stato.
- * Non applica regole di progressione, trasferimento o chiusura della Run.
- */
-export function updateRunSnapshot(
-  state: GameState,
-  runId: string,
-  snapshot: RunSnapshotInput
-): GameState {
+/** Aggiorna lo snapshot di una Run senza mutare lo stato precedente. */
+export function updateRunSnapshot(state: GameState, runId: string, snapshot: RunSnapshotInput): GameState {
   const run = state.runs.find((entry) => entry.id === runId);
-  if (!run) {
-    throw new GameStateValidationError(`Partita non trovata: ${runId}.`);
-  }
-
+  if (!run) throw new GameStateValidationError(`Partita non trovata: ${runId}.`);
   return createGameState({
-    profile: state.profile,
-    characters: state.characters,
-    adventures: state.adventures,
-    runs: state.runs.map((entry) =>
-      entry.id === runId
-        ? {
-            ...entry,
-            worldState: snapshot.worldState,
-            localInventory: snapshot.localInventory
-          }
-        : entry
-    )
+    profile: state.profile, characters: state.characters, adventures: state.adventures,
+    runs: state.runs.map((entry) => entry.id === runId
+      ? { ...entry, worldState: snapshot.worldState, localInventory: snapshot.localInventory } : entry)
   });
 }
 
 export function serializeGameState(state: GameState): string {
-  const validated = createGameState({
-    profile: state.profile,
-    characters: state.characters,
-    adventures: state.adventures,
-    runs: state.runs
-  });
+  const validated = createGameState({ profile: state.profile, characters: state.characters, adventures: state.adventures, runs: state.runs });
   return JSON.stringify(validated);
 }
 
 export function deserializeGameState(serialized: string): GameState {
   let parsed: unknown;
-  try {
-    parsed = JSON.parse(serialized);
-  } catch {
-    throw new GameStateValidationError("Il salvataggio dello stato di gioco non contiene JSON valido.");
-  }
-  if (typeof parsed !== "object" || parsed === null) {
-    throw new GameStateValidationError("Il salvataggio dello stato di gioco non è valido.");
-  }
+  try { parsed = JSON.parse(serialized); }
+  catch { throw new GameStateValidationError("Il salvataggio dello stato di gioco non contiene JSON valido."); }
+  if (typeof parsed !== "object" || parsed === null) throw new GameStateValidationError("Il salvataggio dello stato di gioco non è valido.");
   const candidate = parsed as Record<string, unknown>;
-  if (candidate.schemaVersion !== 1) {
-    throw new GameStateValidationError("Versione dello stato di gioco non supportata.");
-  }
+  if (candidate.schemaVersion !== 1) throw new GameStateValidationError("Versione dello stato di gioco non supportata.");
   return createGameState({
     profile: candidate.profile as PlayerProfile,
     characters: candidate.characters as PersistentCharacter[],
