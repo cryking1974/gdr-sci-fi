@@ -85,6 +85,11 @@ function isAvailable(action: InteractionActionDefinition, state: JsonObject, cha
         : {})
     }];
     if (!checkCompetencyRequirements(character, requirements).allowed) return false;
+    const skill = character.skills.find(
+      (entry) => entry.kind === "competency" && entry.catalogId === checkCompetency.catalogId
+    );
+    const level = skill?.level ?? 1;
+    if (!Number.isInteger(checkCompetency.bonusByLevel[level])) return false;
   }
   return true;
 }
