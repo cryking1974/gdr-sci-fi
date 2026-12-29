@@ -17,6 +17,7 @@ import {
   resolveCombatAttackUsingStats
 } from "../src/encounters.js";
 import { AbilityValidationError, resolveCombatAbility } from "../src/abilities.js";
+import { createCharacter } from "../src/character.js";
 import { resolveEnemyCombatTurn } from "../src/enemy-ai.js";
 
 const catalog = createCatalogRegistry({
@@ -436,5 +437,31 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
     const defeatedParty = updateEncounterParticipant(ordered, "hero-1", "defeated");
     const enemyTurn = advanceEncounterTurn(defeatedParty);
     expect(() => resolveEnemyCombatTurn(enemyTurn, "drone-1")).toThrow(EncounterValidationError);
+  });
+
+  it("richiede la competenza dichiarata prima di usare un'abilità", () => {
+    const encounter = startEncounter(createEncounter("ability-competency", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
+    const ability = {
+      id: "ABILITY_PRECISION", name: "Colpo preciso", description: "Attacco tecnico.",
+      targetMode: "opponent" as const, effect: { type: "damage" as const, amount: 4 },
+      competencyRequirements: [{ catalogId: "ranged-combat", minimumLevel: 3 }]
+    };
+    const untrained = createCharacter({ id: "c1", name: "Test", attributes: {
+      forza: 10, destrezza: 10, costituzione: 10, intelligenza: 10, saggezza: 10, carisma: 14
+    }, skills: [] });
+    expect(() => resolveCombatAbility(ordered, "hero-1", "drone-1", ability, untrained))
+      .toThrow(AbilityValidationError);
+    const trained = createCharacter({ id: "c2", name: "Test", attributes: {
+      forza: 10, destrezza: 10, costituzione: 10, intelligenza: 10, saggezza: 10, carisma: 14
+    }, skills: [{ id: "skill-1", name: "Combattimento a distanza", kind: "competency",
+      catalogId: "ranged-combat", level: 3 }] });
+    const resolved = resolveCombatAbility(ordered, "hero-1", "drone-1", ability, trained);
+    expect(resolved.participants.find(p => p.instanceId === "drone-1")?.combat?.currentHealth).toBe(8);
   });
 });

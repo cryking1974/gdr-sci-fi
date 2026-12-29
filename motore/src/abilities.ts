@@ -1,3 +1,5 @@
+import type { Character } from "./character.js";
+import { checkCompetencyRequirements, type CompetencyRequirement } from "./competency-checks.js";
 import {
   applyCombatDamage,
   getCurrentEncounterTurn,
@@ -18,6 +20,8 @@ export interface AbilityDefinition {
   description: string;
   targetMode: AbilityTargetMode;
   effect: AbilityEffect;
+  /** Requisiti opzionali dichiarati dalla singola abilità. */
+  competencyRequirements?: CompetencyRequirement[];
 }
 
 export class AbilityValidationError extends Error {
@@ -51,12 +55,18 @@ export function resolveCombatAbility(
   encounter: CombatEncounter,
   actorInstanceId: string,
   targetInstanceId: string,
-  ability: AbilityDefinition
+  ability: AbilityDefinition,
+  character?: Character
 ): CombatEncounter {
   if (encounter.status !== "active") {
     throw new AbilityValidationError("L'abilità può essere usata soltanto durante un incontro attivo.");
   }
   validateAbility(ability);
+  if (ability.competencyRequirements?.length) {
+    if (!character) throw new AbilityValidationError("Il personaggio è necessario per verificare i requisiti di competenza.");
+    const requirements = checkCompetencyRequirements(character, ability.competencyRequirements);
+    if (!requirements.allowed) throw new AbilityValidationError(requirements.failures.join(" "));
+  }
   const actor = getCurrentEncounterTurn(encounter);
   if (!actor || actor.instanceId !== actorInstanceId) {
     throw new AbilityValidationError("Può usare l'abilità soltanto il partecipante del turno corrente.");

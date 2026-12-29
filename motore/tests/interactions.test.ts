@@ -229,8 +229,6 @@ describe("disponibilità delle prove nelle interazioni", () => {
     expect(getInteractionOptions(definition, {}, unqualified)[0]?.available).toBe(false);
     expect(getInteractionOptions(definition, {})[0]?.available).toBe(false);
   });
-});
-
 
   it("non mostra una prova se manca il bonus per il livello posseduto", () => {
     const incomplete: InteractionDefinition = {
@@ -251,3 +249,4 @@ describe("disponibilità delle prove nelle interazioni", () => {
     };
     expect(getInteractionOptions(incomplete, {}, qualified)[0]?.available).toBe(false);
   });
+});
