@@ -119,36 +119,42 @@ La fascia consigliata è accompagnata da una politica d'ingresso obbligatoria, s
 
 Inventario, equipaggiamento, ferite, risorse e oggetti trasferibili seguono le rispettive regole di persistenza e trasferimento; non sono implicitamente inclusi nella progressione.
 
-## 6.1 Scalatura degli incontri e del bestiario
+## 6.1 Scalatura universale degli incontri e del bestiario
 
-La modalità **Scalata** può adattare gli incontri al livello effettivo del gruppo senza sostituire automaticamente il bestiario o la struttura dell'avventura.
+La modalità **Scalata** adatta al personaggio o al gruppo tutti gli incontri dell'avventura: casuali, progettati, narrativi, élite e boss. Nessuna categoria è esclusa per principio. Un'avventura modulare non deve essere costruita per un solo livello fisso.
 
-Distinzione obbligatoria:
-- **Incontri casuali:** possono usare profili scalabili, con HP e danno calcolati in base alla fascia di potenza del gruppo.
-- **Incontri progettati dall'autore:** mantengono il profilo definito nel modulo, salvo che l'autore abiliti esplicitamente la scalatura.
-- **Boss e incontri narrativi:** non vengono scalati automaticamente; l'autore decide se e come adattarli.
+### Identità e lignaggio del nemico
 
-Un nemico scalabile conserva identità, categoria, comportamento e ruolo tattico. La scalatura modifica i parametri numerici dichiarati dal suo profilo, non trasforma arbitrariamente la creatura in un'altra.
+Ogni mostro o personaggio non giocante parte da un profilo base definito nel bestiario, che ne descrive il lignaggio e l'identità:
+- categoria e lignaggio;
+- ruolo e rango (comune, élite, boss e ulteriori ranghi configurabili);
+- valori base, inizialmente almeno HP e danno;
+- comportamento, capacità e caratteristiche distintive;
+- parametri ammessi alla scalatura e relativi limiti.
 
-Parametri candidati:
-- HP massimi;
-- danno minimo/massimo o profilo di attacco;
-- difesa;
-- eventuali resistenze, solo se previste dal tipo di nemico.
+Il lignaggio determina la natura del nemico. Il rango determina il suo peso nell'incontro. Un boss resta un boss: non viene ridotto a un nemico comune quando affronta un personaggio di basso livello e non perde la propria identità quando affronta un gruppo esperto.
 
-Il modulo/bestiario deve poter definire per ogni nemico:
-- valori base;
-- fascia di livello di riferimento;
-- crescita per fascia o curva configurabile;
-- minimo e massimo dei parametri scalabili;
-- parametri esclusi dalla scalatura;
-- eventuali varianti autorizzate.
+### Adattamento al personaggio o al gruppo
 
-La scalatura deve essere deterministica e riproducibile: a parità di nemico, gruppo e configurazione del modulo, produce gli stessi parametri. Gli incontri casuali possono variare nella composizione e nella quantità secondo le tabelle dell'avventura, ma non devono generare statistiche senza limiti.
+In modalità Scalata, i valori effettivi vengono calcolati a partire dal profilo base e dal livello/potenza del personaggio o del gruppo che affronta l'incontro.
 
-**Esempio illustrativo:** un drone da pattuglia conserva il proprio comportamento e la propria identità. Contro un gruppo di livello più alto può avere più HP e infliggere più danno, entro i limiti impostati nel suo profilo scalabile. Un boss scritto dall'autore può invece restare invariato.
+- HP e danno sono i primi parametri da scalare.
+- In una fase successiva potranno essere aggiunti difesa, resistenze e altri attributi, quando sarà progettato l'Atlante dei Mostri.
+- Il rango e il lignaggio restano invariati.
+- La scalatura deve mantenere le differenze tra nemici comuni, élite e boss: un boss deve restare significativamente più impegnativo di un esemplare comune dello stesso lignaggio.
+- Le capacità e i comportamenti non cambiano automaticamente. Eventuali evoluzioni o abilità aggiuntive devono essere definite nel profilo del bestiario o nelle regole dell'incontro.
 
-La formula numerica di crescita non è ancora definita. Va simulata contro le formule di attacco e difesa del motore per evitare che l'aumento degli HP produca combattimenti interminabili o che il danno renda irrilevanti le difese.
+La scalatura si applica anche agli incontri narrativi e ai boss: l'autore definisce chi compare, il contesto, il ruolo, il lignaggio e il rango; il sistema calcola i valori effettivi in base al gruppo. L'autore può comunque dichiarare eccezioni esplicite e motivate, ma non esiste un'esclusione automatica dei boss o degli incontri narrativi.
+
+### Gruppo e riproducibilità
+
+La regola deve considerare la composizione del gruppo, non soltanto il livello del personaggio più alto. Il criterio esatto per ricavare il livello/potenza di riferimento del gruppo (media, fascia, valore ponderato o altro) resta da simulare.
+
+A parità di profilo base, configurazione del modulo e riferimento del gruppo, il risultato della scalatura deve essere deterministico e riproducibile. Gli incontri casuali possono variare per composizione e quantità secondo le regole dell'avventura, ma non devono generare statistiche senza limiti.
+
+**Esempio illustrativo:** un drone da pattuglia e un drone boss condividono un lignaggio, ma hanno profili base e ranghi differenti. Contro un gruppo più esperto entrambi ricevono valori effettivi più alti; il boss mantiene il proprio vantaggio di rango e resta una minaccia superiore. L'identità e il comportamento dei due droni non vengono sostituiti.
+
+La formula numerica di crescita non è ancora definita. Va simulata contro le formule di attacco e difesa del motore per evitare combattimenti interminabili o danni sproporzionati. Anche la scalatura dei boss deve essere testata: non basta moltiplicare gli HP, occorre preservare durata, pericolosità e ruolo dell'incontro.
 
 ## 7. Salvaguardie di bilanciamento
 
