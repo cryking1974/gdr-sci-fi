@@ -248,6 +248,11 @@ export default function GameDemo({ character, onExit }: { character: Character; 
     setPosition(next);
     setVisited(old=>new Set(old).add(KEY(next)));
     setMoves(n=>n+1);
+    if (Math.abs(next.x-SECURITY_DRONE.x)+Math.abs(next.y-SECURITY_DRONE.y)===1 &&
+        worldState["security-drone-defeated"]!==true) {
+      beginCombat();
+      return;
+    }
     setMessage(tile==="d" ? "Porta automatica: apertura e chiusura completate." : tile==="x" ? "Hai attraversato la porta est." : "Esplorazione in corso.");
   }, [position,inventoryOpen,generalMenuOpen,largeMapOpen,terminalOpen,eastDoorOpen,combat]);
 
