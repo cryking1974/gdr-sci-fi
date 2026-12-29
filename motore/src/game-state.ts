@@ -9,7 +9,7 @@
 
 import { createCharacter, type Character } from "./character.js";
 import { awardCharacterExperience } from "./progression.js";
-import { addGrowthRewards, calculateGrowthPointReward, type GrowthWallet } from "./growth.js";
+import { acquireCompetency, addGrowthRewards, calculateGrowthPointReward, increaseAttribute, increaseCompetencyRank, type GrowthWallet } from "./growth.js";
 
 export type JsonPrimitive = string | number | boolean | null;
 export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
@@ -293,6 +293,75 @@ export function awardExperienceToCharacter(
     adventures: state.adventures,
     runs: state.runs
   });
+}
+
+/** Acquisisce una competenza usando il saldo persistente del personaggio. */
+export function acquireCharacterCompetency(
+  state: GameState,
+  characterId: string,
+  skill: import("./character.js").CharacterSkill
+): GameState {
+  const entry = state.characters.find((candidate) => candidate.character.id === characterId);
+  if (!entry) throw new GameStateValidationError(`Personaggio non trovato: ${characterId}.`);
+  try {
+    const result = acquireCompetency(entry.character, entry.progression.growthPoints ?? { attributePoints: 0, competencyPoints: 0 }, skill);
+    return createGameState({
+      profile: state.profile,
+      characters: state.characters.map((candidate) => candidate.character.id === characterId
+        ? { ...candidate, character: result.character, progression: { ...candidate.progression, growthPoints: result.wallet } }
+        : candidate),
+      adventures: state.adventures,
+      runs: state.runs
+    });
+  } catch (error) {
+    throw new GameStateValidationError(error instanceof Error ? error.message : "Impossibile acquisire la competenza.");
+  }
+}
+
+/** Aumenta il grado di una competenza usando i punti persistenti. */
+export function increaseCharacterCompetencyRank(
+  state: GameState,
+  characterId: string,
+  catalogId: string
+): GameState {
+  const entry = state.characters.find((candidate) => candidate.character.id === characterId);
+  if (!entry) throw new GameStateValidationError(`Personaggio non trovato: ${characterId}.`);
+  try {
+    const result = increaseCompetencyRank(entry.character, entry.progression.growthPoints ?? { attributePoints: 0, competencyPoints: 0 }, catalogId);
+    return createGameState({
+      profile: state.profile,
+      characters: state.characters.map((candidate) => candidate.character.id === characterId
+        ? { ...candidate, character: result.character, progression: { ...candidate.progression, growthPoints: result.wallet } }
+        : candidate),
+      adventures: state.adventures,
+      runs: state.runs
+    });
+  } catch (error) {
+    throw new GameStateValidationError(error instanceof Error ? error.message : "Impossibile aumentare la competenza.");
+  }
+}
+
+/** Aumenta un attributo permanente usando il saldo persistente. */
+export function increaseCharacterAttribute(
+  state: GameState,
+  characterId: string,
+  attribute: import("./character.js").AttributeKey
+): GameState {
+  const entry = state.characters.find((candidate) => candidate.character.id === characterId);
+  if (!entry) throw new GameStateValidationError(`Personaggio non trovato: ${characterId}.`);
+  try {
+    const result = increaseAttribute(entry.character, entry.progression, entry.progression.growthPoints ?? { attributePoints: 0, competencyPoints: 0 }, attribute);
+    return createGameState({
+      profile: state.profile,
+      characters: state.characters.map((candidate) => candidate.character.id === characterId
+        ? { ...candidate, character: result.character, progression: { ...candidate.progression, growthPoints: result.wallet } }
+        : candidate),
+      adventures: state.adventures,
+      runs: state.runs
+    });
+  } catch (error) {
+    throw new GameStateValidationError(error instanceof Error ? error.message : "Impossibile aumentare l'attributo.");
+  }
 }
 
 export interface StartRunInput {
