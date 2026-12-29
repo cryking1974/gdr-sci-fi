@@ -4,7 +4,8 @@ import {
   getInteractionOptions,
   InteractionUnavailableError,
   type InteractionDefinition,
-  type JsonObject
+  type JsonObject,
+  createCharacter
 } from "../src/index.js";
 
 const terminal: InteractionDefinition = {
