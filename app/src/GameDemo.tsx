@@ -6,7 +6,7 @@ import { executeInteractionAction, getInteractionOptions, createCatalogRegistry,
 type Facing = "front" | "left" | "right" | "back";
 type Point = { x: number; y: number };
 type TerminalChoice = "maintenance-log" | "door-interlock" | "open-east-door";
-type SaveData = { position: Point; moves: number; visited: string[]; terminalRead: boolean; terminalChoice?: TerminalChoice | null; worldState?: JsonObject; facing: Facing };
+type SaveData = { schemaVersion: 1; position: Point; moves: number; visited: string[]; terminalRead: boolean; terminalChoice?: TerminalChoice | null; worldState?: JsonObject; facing: Facing; equippedItems: string[]; combat: CombatEncounter | null };
 type MenuView = "menu" | "adventure" | "app";
 
 const MAP = [
@@ -270,7 +270,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
 
   const save=(quick=false)=>{
     try{
-      const data:SaveData={position,moves,visited:[...visited],terminalRead,terminalChoice,worldState,facing};
+      const data:SaveData={schemaVersion:1,position,moves,visited:[...visited],terminalRead,terminalChoice,worldState,facing,equippedItems,combat};
       localStorage.setItem(quick?"gdr-station-quicksave":"gdr-station-save",JSON.stringify(data));
       setSaveMessage(quick?"Quicksave completato.":"Partita salvata.");
     }catch{setSaveMessage("Salvataggio non riuscito su questo dispositivo.");}
@@ -280,9 +280,9 @@ export default function GameDemo({ character, onExit }: { character: Character; 
       const raw=localStorage.getItem(quick?"gdr-station-quicksave":"gdr-station-save");
       if(!raw){setSaveMessage("Nessun salvataggio disponibile.");return;}
       const data=JSON.parse(raw) as SaveData;
-      if(!data.position||!Array.isArray(data.visited)||!MAP[data.position.y]?.[data.position.x]||!WALKABLE.has(MAP[data.position.y][data.position.x])){setSaveMessage("Salvataggio non valido.");return;}
+      if(data.schemaVersion!==1||!data.position||!Number.isInteger(data.position.x)||!Number.isInteger(data.position.y)||!Array.isArray(data.visited)||!MAP[data.position.y]?.[data.position.x]||!WALKABLE.has(MAP[data.position.y][data.position.x])||!Array.isArray(data.equippedItems)||data.equippedItems.some(id=>!DEMO_WEARABLES.some(item=>item.id===id))||(data.combat!==null&&data.combat!==undefined&&(!Array.isArray(data.combat.participants)||!["active","finished"].includes(data.combat.status)))){setSaveMessage("Salvataggio non valido o incompatibile.");return;}
       setPosition(data.position);setMoves(data.moves||0);setVisited(new Set(data.visited));setTerminalRead(!!data.terminalRead);setTerminalChoice(data.terminalChoice ?? null);setFacing(data.facing||"front");
-      setWorldState(data.worldState ?? (data.terminalChoice ? { "terminal-choice": data.terminalChoice } : {}));setTerminalOpen(false);setMessage("Partita caricata. Esplorazione ripresa.");setSaveMessage(quick?"Quicksave caricato.":"Partita caricata.");
+      setWorldState(data.worldState ?? (data.terminalChoice ? { "terminal-choice": data.terminalChoice } : {}));setEquippedItems(data.equippedItems);setCombat(data.combat ?? null);setCombatNotice(data.combat ? "Combattimento ripristinato dal salvataggio." : "");setTerminalOpen(false);setMessage("Partita caricata. Esplorazione ripresa.");setSaveMessage(quick?"Quicksave caricato.":"Partita caricata.");
     }catch{setSaveMessage("Impossibile leggere il salvataggio.");}
   };
 
