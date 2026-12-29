@@ -9,7 +9,8 @@ export type AbilityTargetMode = "self" | "ally" | "opponent";
 
 export type AbilityEffect =
   | { type: "damage"; amount: number }
-  | { type: "heal"; amount: number };
+  | { type: "heal"; amount: number }
+  | { type: "defense-bonus"; amount: number; durationRounds: number };
 
 export interface AbilityDefinition {
   id: string;
@@ -36,7 +37,11 @@ function validateAbility(ability: AbilityDefinition): void {
   if (!Number.isInteger(ability.effect.amount) || ability.effect.amount < 0) {
     throw new AbilityValidationError("La quantità dell'effetto deve essere un intero non negativo.");
   }
-  if (ability.effect.type !== "damage" && ability.effect.type !== "heal") {
+  if (ability.effect.type === "defense-bonus" &&
+      (!Number.isInteger(ability.effect.durationRounds) || ability.effect.durationRounds < 1)) {
+    throw new AbilityValidationError("La durata del bonus difesa deve essere un intero positivo.");
+  }
+  if (ability.effect.type !== "damage" && ability.effect.type !== "heal" && ability.effect.type !== "defense-bonus") {
     throw new AbilityValidationError("Tipo di effetto non supportato.");
   }
 }
@@ -73,13 +78,38 @@ export function resolveCombatAbility(
   let updated: CombatEncounter;
   if (ability.effect.type === "damage") {
     updated = applyCombatDamage(encounter, targetInstanceId, ability.effect.amount);
-  } else {
+  } else if (ability.effect.type === "heal") {
     const nextHealth = Math.min(target.combat.maxHealth, target.combat.currentHealth + ability.effect.amount);
     updated = {
       ...structuredClone(encounter),
       participants: encounter.participants.map((participant) =>
         participant.instanceId === targetInstanceId
           ? { ...participant, combat: { ...participant.combat!, currentHealth: nextHealth } }
+          : participant
+      )
+    };
+  } else {
+    const currentRound = encounter.round ?? 1;
+    const effect = {
+      id: ability.id,
+      kind: "defense-bonus" as const,
+      amount: ability.effect.amount,
+      expiresAtRound: currentRound + ability.effect.durationRounds - 1
+    };
+    updated = {
+      ...structuredClone(encounter),
+      participants: encounter.participants.map((participant) =>
+        participant.instanceId === targetInstanceId
+          ? {
+              ...participant,
+              combat: {
+                ...participant.combat!,
+                statusEffects: [
+                  ...participant.combat!.statusEffects.filter((entry) => entry.id !== effect.id),
+                  effect
+                ]
+              }
+            }
           : participant
       )
     };
