@@ -126,7 +126,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
     const updated = resolveCombatAttackUsingStats(combat, "hero", "security-drone");
     const enemy = updated.participants.find((entry) => entry.instanceId === "security-drone");
     if (enemy?.status === "defeated") {
-      setCombat(finishEncounter(updated, "victory"));
+      setCombat(finishEncounter(updated, "defeat"));
       setWorldState(previous => ({ ...previous, "security-drone-defeated": true }));
       setCombatNotice("Drone disattivato. Corridoio libero.");
     } else {
