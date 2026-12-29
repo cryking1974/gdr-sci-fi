@@ -1,6 +1,7 @@
 import type { JsonObject, JsonPrimitive, JsonValue } from "./game-state.js";
 import type { Character } from "./character.js";
 import { checkCompetencyRequirements, type CompetencyRequirement } from "./competency-checks.js";
+import { resolveSkillCheck, type SkillCheckDefinition, type SkillCheckResult } from "./skill-checks.js";
 
 /**
  * Definizioni di interazione indipendenti da scenario e interfaccia.
@@ -24,6 +25,14 @@ export interface InteractionActionDefinition {
   effects?: InteractionEffect[];
   /** Requisiti di competenza dichiarati da questa specifica azione. */
   competencyRequirements?: CompetencyRequirement[];
+  /** Prova opzionale con esiti ed effetti distinti dichiarati dal contenuto. */
+  skillCheck?: {
+    definition: Omit<SkillCheckDefinition, "id">;
+    successResponse?: string;
+    failureResponse?: string;
+    successEffects?: InteractionEffect[];
+    failureEffects?: InteractionEffect[];
+  };
 }
 
 export interface InteractionDefinition {
@@ -43,6 +52,7 @@ export interface InteractionExecution {
   actionId: string;
   response: string;
   worldState: JsonObject;
+  skillCheck?: SkillCheckResult;
 }
 
 export class InteractionUnavailableError extends Error {
@@ -86,7 +96,8 @@ export function executeInteractionAction(
   definition: InteractionDefinition,
   actionId: string,
   worldState: JsonObject,
-  character?: Character
+  character?: Character,
+  checkInput?: { roll: number; attributeModifier: number }
 ): InteractionExecution {
   const action = definition.actions.find((entry) => entry.id === actionId);
   if (!action) {
@@ -96,8 +107,23 @@ export function executeInteractionAction(
     throw new InteractionUnavailableError(`Azione non disponibile: ${actionId}.`);
   }
 
+  let skillCheck: SkillCheckResult | undefined;
+  let response = action.response;
+  let effects = action.effects ?? [];
+  if (action.skillCheck) {
+    if (!character) throw new InteractionUnavailableError("La prova richiede un personaggio.");
+    if (!checkInput) throw new InteractionUnavailableError("La prova richiede il tiro e il modificatore attributo.");
+    skillCheck = resolveSkillCheck(character, { ...action.skillCheck.definition, id: action.id }, checkInput.roll, checkInput.attributeModifier);
+    response = skillCheck.success
+      ? action.skillCheck.successResponse ?? action.response
+      : action.skillCheck.failureResponse ?? "La prova è fallita.";
+    effects = skillCheck.success
+      ? action.skillCheck.successEffects ?? []
+      : action.skillCheck.failureEffects ?? [];
+  }
+
   const nextState: JsonObject = structuredClone(worldState);
-  for (const effect of action.effects ?? []) {
+  for (const effect of effects) {
     if (effect.type === "set-state") {
       nextState[effect.key] = structuredClone(effect.value);
     } else {
@@ -107,7 +133,8 @@ export function executeInteractionAction(
 
   return {
     actionId,
-    response: action.response,
-    worldState: nextState
+    response,
+    worldState: nextState,
+    ...(skillCheck ? { skillCheck } : {})
   };
 }
