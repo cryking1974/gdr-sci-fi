@@ -133,7 +133,8 @@ it("crea snapshot runtime dai profili espliciti e indipendenti", () => {
         combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
     ], catalog);
     expect(encounter.participants[0].combat).toEqual({
-      maxHealth: 24, currentHealth: 24, attack: 5, defense: 3, initiative: 2
+      maxHealth: 24, currentHealth: 24, attack: 5, defense: 3, initiative: 2,
+      statusEffects: []
     });
   });
 
