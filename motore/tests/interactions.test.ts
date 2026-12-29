@@ -230,3 +230,24 @@ describe("disponibilità delle prove nelle interazioni", () => {
     expect(getInteractionOptions(definition, {})[0]?.available).toBe(false);
   });
 });
+
+
+  it("non mostra una prova se manca il bonus per il livello posseduto", () => {
+    const incomplete: InteractionDefinition = {
+      ...definition,
+      actions: [{
+        ...definition.actions[0]!,
+        skillCheck: {
+          ...definition.actions[0]!.skillCheck!,
+          definition: {
+            ...definition.actions[0]!.skillCheck!.definition,
+            competency: {
+              ...definition.actions[0]!.skillCheck!.definition.competency!,
+              bonusByLevel: {}
+            }
+          }
+        }
+      }]
+    };
+    expect(getInteractionOptions(incomplete, {}, qualified)[0]?.available).toBe(false);
+  });
