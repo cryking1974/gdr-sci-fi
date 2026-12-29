@@ -1,4 +1,6 @@
 import type { JsonObject, JsonPrimitive, JsonValue } from "./game-state.js";
+import type { Character } from "./character.js";
+import { checkCompetencyRequirements, type CompetencyRequirement } from "./competency-checks.js";
 
 /**
  * Definizioni di interazione indipendenti da scenario e interfaccia.
@@ -20,6 +22,8 @@ export interface InteractionActionDefinition {
   response: string;
   conditions?: InteractionCondition[];
   effects?: InteractionEffect[];
+  /** Requisiti di competenza dichiarati da questa specifica azione. */
+  competencyRequirements?: CompetencyRequirement[];
 }
 
 export interface InteractionDefinition {
@@ -55,19 +59,22 @@ function matchesCondition(state: JsonObject, condition: InteractionCondition): b
   return exists && state[condition.key] === condition.value;
 }
 
-function isAvailable(action: InteractionActionDefinition, state: JsonObject): boolean {
-  return (action.conditions ?? []).every((condition) => matchesCondition(state, condition));
+function isAvailable(action: InteractionActionDefinition, state: JsonObject, character?: Character): boolean {
+  if (!(action.conditions ?? []).every((condition) => matchesCondition(state, condition))) return false;
+  if (!action.competencyRequirements?.length) return true;
+  return character !== undefined && checkCompetencyRequirements(character, action.competencyRequirements).allowed;
 }
 
 /** Restituisce le opzioni dichiarate dal contenuto e indica quali sono disponibili. */
 export function getInteractionOptions(
   definition: InteractionDefinition,
-  worldState: JsonObject
+  worldState: JsonObject,
+  character?: Character
 ): InteractionOption[] {
   return definition.actions.map((action) => ({
     id: action.id,
     label: action.label,
-    available: isAvailable(action, worldState)
+    available: isAvailable(action, worldState, character)
   }));
 }
 
@@ -78,13 +85,14 @@ export function getInteractionOptions(
 export function executeInteractionAction(
   definition: InteractionDefinition,
   actionId: string,
-  worldState: JsonObject
+  worldState: JsonObject,
+  character?: Character
 ): InteractionExecution {
   const action = definition.actions.find((entry) => entry.id === actionId);
   if (!action) {
     throw new InteractionUnavailableError(`Azione non trovata: ${actionId}.`);
   }
-  if (!isAvailable(action, worldState)) {
+  if (!isAvailable(action, worldState, character)) {
     throw new InteractionUnavailableError(`Azione non disponibile: ${actionId}.`);
   }
 

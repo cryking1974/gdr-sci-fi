@@ -4,7 +4,8 @@ import {
   getInteractionOptions,
   InteractionUnavailableError,
   type InteractionDefinition,
-  type JsonObject
+  type JsonObject,
+  createCharacter
 } from "../src/index.js";
 
 const terminal: InteractionDefinition = {
@@ -96,5 +97,45 @@ describe("Interazioni modulari", () => {
   it("rifiuta un identificativo di azione inesistente", () => {
     expect(() => executeInteractionAction(terminal, "missing", {}))
       .toThrow("Azione non trovata");
+  });
+});
+
+
+describe("requisiti competenza nelle interazioni", () => {
+  const technician = createCharacter({
+    id: "tech-1",
+    name: "Tecnico",
+    attributes: { forza: 10, destrezza: 10, costituzione: 10, intelligenza: 10, saggezza: 10, carisma: 10 },
+    skills: [{ id: "repair", name: "Riparazione", kind: "competency", catalogId: "technical.repair", level: 4 }]
+  });
+  const engineeringPanel: InteractionDefinition = {
+    id: "engineering-panel",
+    targetId: "panel-1",
+    title: "Pannello tecnico",
+    actions: [{
+      id: "repair-reactor",
+      label: "Ripara il regolatore",
+      response: "Il regolatore torna operativo.",
+      competencyRequirements: [{ catalogId: "technical.repair", minimumLevel: 3 }]
+    }]
+  };
+
+  it("mostra e consente l'azione quando il personaggio soddisfa i requisiti", () => {
+    expect(getInteractionOptions(engineeringPanel, {}, technician)[0]?.available).toBe(true);
+    expect(executeInteractionAction(engineeringPanel, "repair-reactor", {}, technician).response)
+      .toBe("Il regolatore torna operativo.");
+  });
+
+  it("nasconde l'accesso e rifiuta l'esecuzione senza competenza adeguata", () => {
+    const untrained = createCharacter({
+      id: "untrained",
+      name: "Esploratore",
+      attributes: technician.attributes,
+      skills: []
+    });
+    expect(getInteractionOptions(engineeringPanel, {}, untrained)[0]?.available).toBe(false);
+    expect(() => executeInteractionAction(engineeringPanel, "repair-reactor", {}, untrained))
+      .toThrow(InteractionUnavailableError);
+    expect(getInteractionOptions(engineeringPanel, {})[0]?.available).toBe(false);
   });
 });
