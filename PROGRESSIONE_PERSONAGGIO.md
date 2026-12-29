@@ -119,6 +119,37 @@ La fascia consigliata è accompagnata da una politica d'ingresso obbligatoria, s
 
 Inventario, equipaggiamento, ferite, risorse e oggetti trasferibili seguono le rispettive regole di persistenza e trasferimento; non sono implicitamente inclusi nella progressione.
 
+## 6.1 Scalatura degli incontri e del bestiario
+
+La modalità **Scalata** può adattare gli incontri al livello effettivo del gruppo senza sostituire automaticamente il bestiario o la struttura dell'avventura.
+
+Distinzione obbligatoria:
+- **Incontri casuali:** possono usare profili scalabili, con HP e danno calcolati in base alla fascia di potenza del gruppo.
+- **Incontri progettati dall'autore:** mantengono il profilo definito nel modulo, salvo che l'autore abiliti esplicitamente la scalatura.
+- **Boss e incontri narrativi:** non vengono scalati automaticamente; l'autore decide se e come adattarli.
+
+Un nemico scalabile conserva identità, categoria, comportamento e ruolo tattico. La scalatura modifica i parametri numerici dichiarati dal suo profilo, non trasforma arbitrariamente la creatura in un'altra.
+
+Parametri candidati:
+- HP massimi;
+- danno minimo/massimo o profilo di attacco;
+- difesa;
+- eventuali resistenze, solo se previste dal tipo di nemico.
+
+Il modulo/bestiario deve poter definire per ogni nemico:
+- valori base;
+- fascia di livello di riferimento;
+- crescita per fascia o curva configurabile;
+- minimo e massimo dei parametri scalabili;
+- parametri esclusi dalla scalatura;
+- eventuali varianti autorizzate.
+
+La scalatura deve essere deterministica e riproducibile: a parità di nemico, gruppo e configurazione del modulo, produce gli stessi parametri. Gli incontri casuali possono variare nella composizione e nella quantità secondo le tabelle dell'avventura, ma non devono generare statistiche senza limiti.
+
+**Esempio illustrativo:** un drone da pattuglia conserva il proprio comportamento e la propria identità. Contro un gruppo di livello più alto può avere più HP e infliggere più danno, entro i limiti impostati nel suo profilo scalabile. Un boss scritto dall'autore può invece restare invariato.
+
+La formula numerica di crescita non è ancora definita. Va simulata contro le formule di attacco e difesa del motore per evitare che l'aumento degli HP produca combattimenti interminabili o che il danno renda irrilevanti le difese.
+
 ## 7. Salvaguardie di bilanciamento
 
 - Il livello non aumenta direttamente danno, difesa o salute: questi valori derivano dalle regole esplicite del sistema e dagli effetti di attributi, competenze, equipaggiamento e capacità. Il livello è un indicatore di progressione e non deve essere usato da solo come moltiplicatore universale di potenza.
@@ -147,7 +178,7 @@ Prima di trasformare la proposta in regole definitive, occorre simulare almeno:
 - valore effettivo dei bonus competenza rispetto al d20 e alla scala delle difficoltà;
 - XP ottenibile in avventure brevi, medie e lunghe;
 - impatto di equipaggiamento e bonus temporanei sui tetti;
-- trasferimento di personaggi tra avventure con fasce di livello diverse;\n- confronto tra modalità Libera, Bilanciata e Scalata;\n- personaggi di livello 100, 200, 500 e 1000 per verificare la crescita a lungo termine.
+- trasferimento di personaggi tra avventure con fasce di livello diverse;\n- confronto tra modalità Libera, Bilanciata e Scalata;\n- scalatura di HP, danno e difesa per incontri casuali, con boss e incontri autoriali non scalati per impostazione predefinita;\n- personaggi di livello 100, 200, 500 e 1000 per verificare la crescita a lungo termine.
 
 I parametri numerici non vanno implementati come regole definitive finché le simulazioni non confermano che specialista, versatile e personaggio focalizzato su competenze restano opzioni giocabili.
 
