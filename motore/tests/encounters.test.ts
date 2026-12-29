@@ -367,8 +367,7 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
       id: "ABILITY_HERO_GUARD", name: "Scudo", description: "Difesa temporanea.",
       targetMode: "self", effect: { type: "defense-bonus", amount: 4, durationRounds: 1 }
     });
-    const droneTurn = advanceEncounterTurn(guarded);
-    const resolvedDroneTurn = resolveCombatAttackUsingStats(droneTurn, "drone-1", "hero-1");
+    const resolvedDroneTurn = resolveCombatAttackUsingStats(guarded, "drone-1", "hero-1");
     const resolved = resolveCombatAttackUsingStats(resolvedDroneTurn, "hero-1", "drone-1");
     expect(resolved.participants.find(p => p.instanceId === "drone-1")?.combat?.currentHealth).toBe(6);
     expect(resolved.participants.find(p => p.instanceId === "hero-1")?.combat?.currentHealth).toBe(23);
@@ -388,7 +387,7 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
       .toThrow(EncounterValidationError);
   });
 
-  
+
   it("fa agire automaticamente il nemico contro il membro del gruppo più ferito", () => {
     const encounter = startEncounter(createEncounter("enemy-ai", [
       { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
@@ -424,5 +423,4 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
     const enemyTurn = advanceEncounterTurn(defeatedParty);
     expect(() => resolveEnemyCombatTurn(enemyTurn, "drone-1")).toThrow(EncounterValidationError);
   });
-
 });
