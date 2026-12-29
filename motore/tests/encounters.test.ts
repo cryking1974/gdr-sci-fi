@@ -12,7 +12,8 @@ import {
   recordEncounterAction,
   setCombatantHealth,
   applyCombatDamage,
-  resolveCombatAttack
+  resolveCombatAttack,
+  getEffectiveCombatDefense
 } from "../src/encounters.js";
 import { AbilityValidationError, resolveCombatAbility } from "../src/abilities.js";
 
@@ -309,6 +310,23 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
       id: "ABILITY_BAD", name: "Bad", description: "Bad", targetMode: "self",
       effect: { type: "defense-bonus", amount: 2, durationRounds: 0 }
     })).toThrow(AbilityValidationError);
+  });
+
+
+  it("calcola la difesa effettiva sommando i bonus temporanei attivi", () => {
+    const encounter = startEncounter(createEncounter("effective-defense", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
+    const guarded = resolveCombatAbility(ordered, "hero-1", "hero-1", {
+      id: "ABILITY_GUARD", name: "Guardia", description: "Aumenta la difesa.",
+      targetMode: "self", effect: { type: "defense-bonus", amount: 2, durationRounds: 2 }
+    });
+    expect(getEffectiveCombatDefense(guarded, "hero-1")).toBe(5);
+    expect(getEffectiveCombatDefense(guarded, "drone-1")).toBe(1);
   });
 
   it("rifiuta bersagli non presenti e conserva il log in modo immutabile", () => {
