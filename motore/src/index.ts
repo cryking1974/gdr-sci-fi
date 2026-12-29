@@ -154,3 +154,16 @@ export { resolveEnemyCombatTurn } from "./enemy-ai.js";
 // Progressione persistente basata su XP cumulativa, senza livello massimo teorico.
 export { PROGRESSION_RULES, awardCharacterExperience, getCharacterLevelFromExperience, getExperienceToNextLevel, getTotalExperienceForLevel } from "./progression.js";
 export type { ExperienceAwardResult } from "./progression.js";
+
+
+// Budget di crescita, acquisizione competenze e aumento attributi.
+export {
+  GROWTH_RULES,
+  acquireCompetency,
+  addGrowthRewards,
+  calculateGrowthPointReward,
+  increaseAttribute,
+  increaseCompetencyRank,
+  validateGrowthWallet
+} from "./growth.js";
+export type { GrowthPointReward, GrowthWallet } from "./growth.js";
