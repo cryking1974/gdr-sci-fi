@@ -24,6 +24,7 @@ export type {
 export {
   GameStateValidationError,
   createGameState,
+  awardExperienceToCharacter,
   closeRun,
   findRun,
   startRun,
