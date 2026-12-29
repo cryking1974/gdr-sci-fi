@@ -50,7 +50,11 @@ La crescita usa due budget distinti, per evitare che un giocatore debba sacrific
 | 21–40 | 20 |
 | 41–60 | 22 |
 | 61–80 | 24 |
-| 81–100 | 26 |\n| 101–120 | 28 |\n| 121–140 | 30 |\n\nDopo il livello 140 la curva va definita tramite simulazioni: non si presume che gli aumenti continuino linearmente. Il tetto per attributo deve crescere più lentamente del livello e i costi devono aumentare in modo da mantenere scelte reali.
+| 81–100 | 26 |
+| 101–120 | 28 |
+| 121–140 | 30 |
+
+Dopo il livello 140 la curva va definita tramite simulazioni: non si presume che gli aumenti continuino linearmente. Il tetto per attributo deve crescere più lentamente del livello e i costi devono aumentare in modo da mantenere scelte reali.
 
 Il tetto limita il singolo attributo, non la somma. Il costo crescente rende possibile una specializzazione marcata, ma impedisce di portare tutti e sei gli attributi al massimo.
 
@@ -115,7 +119,15 @@ Ogni avventura dichiara:
 - eventuali adattamenti contestuali;
 - ricompense XP e addestramento previsti.
 
-La fascia consigliata è accompagnata da una politica d'ingresso obbligatoria, scelta dall'autore del modulo:\n\n1. **Libera:** nessun adattamento; il personaggio mantiene la propria potenza. Adatta a campagne aperte o volutamente permissive.\n2. **Bilanciata:** viene creato un profilo temporaneo di sessione che limita i valori meccanici rilevanti alla fascia dichiarata. La scheda permanente, i progressi e le scelte non vengono mai cancellati. Le competenze non compatibili o superiori alla fascia vengono trattate secondo regole di adattamento dichiarate dal modulo, non eliminate.\n3. **Scalata:** il modulo adatta avversari, ostacoli e ricompense al gruppo effettivo. Non deve semplicemente moltiplicare salute e danno: deve preservare le meccaniche e le sfide dell'avventura.\n\nEsempio: avventura consigliata livello 5–8, personaggio livello 30. In modalità Libera entra con tutta la sua potenza; in modalità Bilanciata usa un profilo temporaneo equivalente alla fascia prevista; in modalità Scalata affronta una versione più impegnativa degli incontri. L'autore dichiara la modalità nel modulo.\n\nLa modalità Bilanciata è la predefinita raccomandata per moduli narrativi progettati per una fascia precisa. L'adattamento non deve mai modificare la scheda permanente e viene rimosso alla fine della Run.
+La fascia consigliata è accompagnata da una politica d'ingresso obbligatoria, scelta dall'autore del modulo:
+
+1. **Libera:** nessun adattamento; il personaggio mantiene la propria potenza. Adatta a campagne aperte o volutamente permissive.
+2. **Bilanciata:** viene creato un profilo temporaneo di sessione che limita i valori meccanici rilevanti alla fascia dichiarata. La scheda permanente, i progressi e le scelte non vengono mai cancellati. Le competenze non compatibili o superiori alla fascia vengono trattate secondo regole di adattamento dichiarate dal modulo, non eliminate.
+3. **Scalata:** il modulo adatta avversari, ostacoli e ricompense al gruppo effettivo. Non deve semplicemente moltiplicare salute e danno: deve preservare le meccaniche e le sfide dell'avventura.
+
+Esempio: avventura consigliata livello 5–8, personaggio livello 30. In modalità Libera entra con tutta la sua potenza; in modalità Bilanciata usa un profilo temporaneo equivalente alla fascia prevista; in modalità Scalata affronta una versione più impegnativa degli incontri. L'autore dichiara la modalità nel modulo.
+
+La modalità Bilanciata è la predefinita raccomandata per moduli narrativi progettati per una fascia precisa. L'adattamento non deve mai modificare la scheda permanente e viene rimosso alla fine della Run.
 
 Inventario, equipaggiamento, ferite, risorse e oggetti trasferibili seguono le rispettive regole di persistenza e trasferimento; non sono implicitamente inclusi nella progressione.
 
@@ -184,9 +196,38 @@ Prima di trasformare la proposta in regole definitive, occorre simulare almeno:
 - valore effettivo dei bonus competenza rispetto al d20 e alla scala delle difficoltà;
 - XP ottenibile in avventure brevi, medie e lunghe;
 - impatto di equipaggiamento e bonus temporanei sui tetti;
-- trasferimento di personaggi tra avventure con fasce di livello diverse;\n- confronto tra modalità Libera, Bilanciata e Scalata;\n- scalatura di HP, danno e difesa per incontri casuali, con boss e incontri autoriali non scalati per impostazione predefinita;\n- personaggi di livello 100, 200, 500 e 1000 per verificare la crescita a lungo termine.
+- trasferimento di personaggi tra avventure con fasce di livello diverse;
+- confronto tra modalità Libera, Bilanciata e Scalata;
+- scalatura di HP, danno e, in una fase successiva, difesa per incontri casuali, progettati, narrativi, élite e boss;
+- personaggi di livello 100, 200, 500 e 1000 per verificare la crescita a lungo termine.
 
 I parametri numerici non vanno implementati come regole definitive finché le simulazioni non confermano che specialista, versatile e personaggio focalizzato su competenze restano opzioni giocabili.
+
+## 9.1 Prima simulazione dei budget
+
+Prima verifica aritmetica della proposta, assumendo:
+- personaggio creato al livello 1 con attributi iniziali pari a 7;
+- punti attributo assegnati ogni due livelli successivi: floor((livello - 1) / 2);
+- punti competenza assegnati a ogni level-up: livello - 1;
+- spesa dei punti attributo orientata prima a un attributo, oppure distribuita alternativamente su due attributi;
+- tetti della tabella applicati al livello raggiunto.
+
+| Livello | Punti attributo disponibili | Punti competenza disponibili | Tetto attributo | Un attributo portato al massimo con il budget | Due attributi sviluppati in modo bilanciato |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 4 | 9 | 18 | 11 | 11 / 7 |
+| 25 | 12 | 24 | 20 | 15 | 13 / 12 |
+| 50 | 24 | 49 | 22 | 19 | 16 / 15 |
+| 75 | 37 | 74 | 24 | 23 | 19 / 16 |
+| 100 | 49 | 99 | 26 | 25 | 20 / 19 |
+
+**Esito:** con i costi proposti, il tetto attributo non viene raggiunto facilmente neppure concentrando la crescita su un solo attributo. Al livello 100 servono 51 punti attributo per passare da 7 a 26, mentre ne sono disponibili 49. Portare tutti e sei gli attributi da 7 a 26 richiederebbe 306 punti: la specializzazione è quindi netta, ma la crescita potrebbe risultare troppo lenta. Questo è un segnale da verificare nei test di gioco, non una conferma automatica della curva.
+
+Con 99 punti competenza al livello 100:
+- si possono acquisire 33 competenze nuove al grado 1, senza aumentare quelle già possedute;
+- portare una competenza nuova dal grado 1 al grado 10 costa complessivamente 25 punti (3 per acquisirla e 22 per i nove aumenti);
+- si possono quindi portare tre competenze nuove al grado 10 spendendo 75 punti, con 24 punti residui per altre acquisizioni o avanzamenti.
+
+La curva XP proposta produce questi costi per il singolo passaggio al livello successivo: livello 1: 100 XP; livello 10: 280 XP; livello 30: 680 XP; livello 100: 2.080 XP; livello 200: 4.080 XP; livello 500: 10.080 XP; livello 1.000: 20.080 XP. Il costo cresce linearmente e non introduce un blocco teorico, ma la sua adeguatezza dipende dalle ricompense effettive delle avventure. Va quindi verificato con scenari di durata breve, media e lunga.
 
 ## 10. Decisioni e stato
 
@@ -199,7 +240,9 @@ I parametri numerici non vanno implementati come regole definitive finché le si
 - compatibilità contestuale delle capacità tra ambientazioni.
 
 **Proposta v0.2 da validare**
-- curva XP senza livello massimo;\n- fasce di progressione successive al livello 100;\n- politiche di ingresso Libera, Bilanciata e Scalata;
+- curva XP senza livello massimo;
+- fasce di progressione successive al livello 100;
+- politiche di ingresso Libera, Bilanciata e Scalata;
 - due budget separati;
 - un punto attributo ogni due livelli;
 - un punto competenza per livello;
