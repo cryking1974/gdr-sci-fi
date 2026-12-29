@@ -139,3 +139,5 @@ export type { AbilityDefinition, AbilityEffect, AbilityTargetMode } from "./abil
  
 // Effetti di stato temporanei dei combattenti.
 export type { CombatStatusEffect } from "./encounters.js";
+
+export { getEffectiveCombatDefense } from "./encounters.js";

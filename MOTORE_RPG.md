@@ -848,3 +848,10 @@ Il runtime dei combattenti supporta ora effetti temporanei con identificativo, t
 La durata è espressa in round: l'effetto resta attivo fino al round indicato e viene rimosso quando il ciclo dei turni passa al round successivo. Riapplicare lo stesso ID sostituisce il precedente effetto con la nuova durata, evitando duplicati ambigui.
 
 Il bonus è registrato nello stato runtime ma non viene ancora sommato automaticamente alla risoluzione degli attacchi, perché il calcolo di attacco/difesa deve essere definito in un passaggio dedicato. Non sono ancora implementati veleno, stordimento, sanguinamento o altri effetti con conseguenze automatiche.
+
+ 
+### Difesa effettiva e bonus temporanei
+
+È disponibile `getEffectiveCombatDefense`, che restituisce la difesa base del combattente sommata ai bonus difensivi temporanei ancora attivi nel round corrente. La funzione legge lo stato runtime senza modificarlo e rifiuta partecipanti privi di profilo combattimento.
+
+Questo passaggio collega gli effetti di stato alle statistiche effettive, ma non stabilisce ancora una formula di danno o di successo dell'attacco. Il futuro risolutore potrà usare il valore restituito insieme alle regole di attacco che verranno definite separatamente.
