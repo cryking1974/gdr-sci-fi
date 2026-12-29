@@ -57,3 +57,10 @@ export type { GridCell, GridMap, MovementDirection, MovementResult, TurnDirectio
 
 export { COMPETENCY_CATALOG } from "./competencies.js";
 export type { CompetencyDefinition } from "./competencies.js";
+
+export {
+  InventoryOperationError,
+  addInventoryItem,
+  removeInventoryItem,
+  sortInventory
+} from "./inventory.js";
