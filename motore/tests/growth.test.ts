@@ -19,7 +19,7 @@ describe("punti crescita", () => {
   it("assegna punti competenza a ogni livello e punti attributo ogni due", () => {
     expect(calculateGrowthPointReward(1, 2)).toEqual({ attributePoints: 0, competencyPoints: 1 });
     expect(calculateGrowthPointReward(1, 3)).toEqual({ attributePoints: 1, competencyPoints: 2 });
-    expect(calculateGrowthPointReward(10, 15)).toEqual({ attributePoints: 2, competencyPoints: 5 });
+    expect(calculateGrowthPointReward(10, 15)).toEqual({ attributePoints: 3, competencyPoints: 5 });
     expect(calculateGrowthPointReward(100, 105)).toEqual({ attributePoints: 3, competencyPoints: 5 });
   });
 
@@ -52,7 +52,7 @@ describe("punti crescita", () => {
 
   it("aumenta un attributo permanente rispettando saldo e tetto", () => {
     const result = increaseAttribute(character, { level: 1, experience: 0 }, {
-      attributePoints: 1, competencyPoints: 0
+      attributePoints: 2, competencyPoints: 0
     }, "forza");
     expect(result.character.attributes.forza).toBe(13);
     expect(result.wallet.attributePoints).toBe(0);
