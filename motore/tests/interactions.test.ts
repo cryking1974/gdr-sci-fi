@@ -139,3 +139,55 @@ describe("requisiti competenza nelle interazioni", () => {
     expect(getInteractionOptions(engineeringPanel, {})[0]?.available).toBe(false);
   });
 });
+
+
+describe("prove nelle interazioni", () => {
+  const engineer = createCharacter({
+    id: "engineer-check",
+    name: "Ingegnere",
+    attributes: { forza: 10, destrezza: 10, costituzione: 10, intelligenza: 14, saggezza: 10, carisma: 10 },
+    skills: [{ id: "repair-check", name: "Riparazione", kind: "competency", catalogId: "technical.repair", level: 4 }]
+  });
+  const reactor: InteractionDefinition = {
+    id: "reactor-check",
+    targetId: "reactor-1",
+    title: "Regolatore del reattore",
+    actions: [{
+      id: "stabilize",
+      label: "Stabilizza il regolatore",
+      response: "Il tentativo è concluso.",
+      skillCheck: {
+        definition: {
+          attribute: "intelligenza",
+          difficulty: 15,
+          competency: { catalogId: "technical.repair", minimumLevel: 3, bonusByLevel: { 4: 3 } }
+        },
+        successResponse: "Regolatore stabilizzato.",
+        failureResponse: "Il regolatore resta instabile.",
+        successEffects: [{ type: "set-state", key: "reactor-stable", value: true }],
+        failureEffects: [{ type: "set-state", key: "reactor-alert", value: true }]
+      }
+    }]
+  };
+
+  it("applica solo gli effetti dell'esito positivo", () => {
+    const result = executeInteractionAction(reactor, "stabilize", {}, engineer, { roll: 12, attributeModifier: 1 });
+    expect(result.skillCheck?.success).toBe(true);
+    expect(result.response).toBe("Regolatore stabilizzato.");
+    expect(result.worldState["reactor-stable"]).toBe(true);
+    expect(result.worldState["reactor-alert"]).toBeUndefined();
+  });
+
+  it("applica solo gli effetti dell'esito negativo", () => {
+    const result = executeInteractionAction(reactor, "stabilize", {}, engineer, { roll: 8, attributeModifier: 1 });
+    expect(result.skillCheck?.success).toBe(false);
+    expect(result.response).toBe("Il regolatore resta instabile.");
+    expect(result.worldState["reactor-alert"]).toBe(true);
+    expect(result.worldState["reactor-stable"]).toBeUndefined();
+  });
+
+  it("richiede input esplicito per una prova", () => {
+    expect(() => executeInteractionAction(reactor, "stabilize", {}, engineer))
+      .toThrow("richiede il tiro e il modificatore attributo");
+  });
+});
