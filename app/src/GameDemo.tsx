@@ -33,6 +33,14 @@ const BLOCKERS = new Set(["#", "t", "r", "c", "m"]);
 const SPRITES: Record<string, [number, number]> = {
   "#": [0,0], ".": [4,0], "d": [3,3], "x": [3,3], "t": [6,4], "r": [7,3], "c": [4,7], "l": [0,5], "m": [6,7]
 };
+type WearableSlot = "Testa" | "Corpo" | "Mani" | "Calzature";
+type WearableItem = { id: string; name: string; slot: WearableSlot; attribute: keyof Character["attributes"]; bonus: number; description: string };
+const DEMO_WEARABLES: WearableItem[] = [
+  { id: "visor-helix", name: "Visore tattico", slot: "Testa", attribute: "saggezza", bonus: 1, description: "Sensori ottici e analisi ambientale." },
+  { id: "suit-helix", name: "Tuta rinforzata", slot: "Corpo", attribute: "costituzione", bonus: 1, description: "Strati protettivi e supporto vitale." },
+  { id: "gloves-helix", name: "Guanti servoassistiti", slot: "Mani", attribute: "forza", bonus: 1, description: "Attuatori per presa e sollevamento." },
+  { id: "boots-helix", name: "Stivali magnetici", slot: "Calzature", attribute: "destrezza", bonus: 1, description: "Stabilizzatori per movimenti rapidi." }
+];
 const APP_VERSION = "0.2.0";
 const ADVENTURE_TITLE = "Stazione spaziale abbandonata";
 
@@ -74,6 +82,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   const [worldState, setWorldState] = useState<JsonObject>({});
   const [message, setMessage] = useState("Stazione Helix-9. Alimentazione ausiliaria instabile. Esplora il settore e raggiungi il terminale.");
   const [inventoryOpen, setInventoryOpen] = useState(false);
+  const [equippedItems, setEquippedItems] = useState<string[]>([]);
   const [generalMenuOpen, setGeneralMenuOpen] = useState(false);
   const [generalMenuView, setGeneralMenuView] = useState<MenuView>("menu");
   const [confirmExit, setConfirmExit] = useState(false);
@@ -179,6 +188,19 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   }, [combat]);
 
   const adjacentTo = useCallback((target: Point) => Math.abs(position.x-target.x)+Math.abs(position.y-target.y)===1, [position]);
+  const effectiveAttributes = useMemo(() => {
+    const totals = { ...character.attributes };
+    for (const itemId of equippedItems) {
+      const item = DEMO_WEARABLES.find((entry) => entry.id === itemId);
+      if (item) totals[item.attribute] += item.bonus;
+    }
+    return totals;
+  }, [character.attributes, equippedItems]);
+  const toggleWearable = (item: WearableItem) => {
+    setEquippedItems((current) => current.includes(item.id)
+      ? current.filter((id) => id !== item.id)
+      : [...current.filter((id) => DEMO_WEARABLES.find((entry) => entry.id === id)?.slot !== item.slot), item.id]);
+  };
   const eastDoorOpen = worldState["east-door-open"] === true;
 
   const interact = useCallback(() => {
@@ -318,11 +340,11 @@ export default function GameDemo({ character, onExit }: { character: Character; 
     {(character.sex || character.gender) && <span><small>IDENTITÀ</small><b>{[character.sex, character.gender].filter(Boolean).join(" · ")}</b></span>}
   </div>
   <div className="character-sheet-attributes">
-    {([["FOR","forza"],["DES","destrezza"],["COS","costituzione"],["INT","intelligenza"],["SAG","saggezza"],["CAR","carisma"]] as const).map(([label,key])=><div key={key}><small>{label}</small><b>{character.attributes[key]}</b></div>)}
+    {([["FOR","forza"],["DES","destrezza"],["COS","costituzione"],["INT","intelligenza"],["SAG","saggezza"],["CAR","carisma"]] as const).map(([label,key])=><div key={key}><small>{label}</small><b>{effectiveAttributes[key]}</b></div>)}
   </div>
   <div className="character-sheet-skills"><h3>COMPETENZE</h3>{character.skills.length ? character.skills.map(skill=><div key={skill.id}><b>{skill.name}</b><span>Liv. {skill.level ?? 1} · Bonus {skill.bonus ?? 0}</span></div>) : <p>Nessuna competenza registrata.</p>}</div>
 </section>
-<div className="inventory-layout"><section><h3>EQUIPAGGIAMENTO</h3>{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="equipment-slot" key={slot}><span>{slot}</span><b>Vuoto</b></div>)}</section><section><h3>INVENTARIO</h3><div className="inventory-items"><div className="inventory-item"><span>⌁</span><b>Kit di manutenzione</b><small>In dotazione</small></div></div></section></div><footer>Salvataggi locali dimostrativi su questo dispositivo.</footer></section></div>}
+<div className="inventory-layout wearable-inventory"><section><h3>INDOSSABILI · EQUIPAGGIAMENTO</h3>{(["Testa","Corpo","Mani","Calzature"] as WearableSlot[]).map(slot=>{const item=DEMO_WEARABLES.find(entry=>entry.slot===slot&&equippedItems.includes(entry.id));return <div className="equipment-slot" key={slot}><span>{slot}</span><b>{item?item.name:"Vuoto"}</b>{item&&<small>+{item.bonus} {item.attribute}</small>}</div>})}</section><section><h3>OGGETTI DISPONIBILI</h3><div className="inventory-items">{DEMO_WEARABLES.map(item=>{const equipped=equippedItems.includes(item.id);return <article className={equipped?"inventory-item wearable-item equipped":"inventory-item wearable-item"} key={item.id}><span>◇</span><div><b>{item.name}</b><small>{item.description}</small><small>+{item.bonus} {item.attribute} · Slot {item.slot}</small></div><button onClick={()=>toggleWearable(item)}>{equipped?"RIMUOVI":"INDOSSA"}</button></article>})}<div className="inventory-item"><span>⌁</span><b>Kit di manutenzione</b><small>In dotazione · non indossabile</small></div></div></section></div><footer>Salvataggi locali dimostrativi su questo dispositivo.</footer></section></div>}
     {largeMapOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Mappa completa"><section className="large-map-panel"><header><div><small>ESPLORAZIONE</small><h2>Stazione Helix-9</h2></div><button onClick={()=>setLargeMapOpen(false)}>✕</button></header><div className="station-large-map">{cells.map(c=><i key={KEY(c)} className={visited.has(KEY(c))?tileClass(c.tile):"mini-unknown"} style={c.player?{background:"#f4e69a"}:undefined}/>)}</div><p>Le zone non ancora esplorate restano nascoste.</p></section></div>}
     {combat&&<div className="game-overlay combat-overlay" role="dialog" aria-modal="true" aria-label="Combattimento">
       <section className="combat-panel">
