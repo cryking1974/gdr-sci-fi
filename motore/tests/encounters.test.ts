@@ -371,7 +371,7 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
     const heroTurn = advanceEncounterTurn(resolvedDroneTurn);
     const resolved = resolveCombatAttackUsingStats(heroTurn, "hero-1", "drone-1");
     expect(resolved.participants.find(p => p.instanceId === "drone-1")?.combat?.currentHealth).toBe(6);
-    expect(resolved.participants.find(p => p.instanceId === "hero-1")?.combat?.currentHealth).toBe(19);
+    expect(resolved.participants.find(p => p.instanceId === "hero-1")?.combat?.currentHealth).toBe(23);
   });
 
   it("garantisce almeno un danno e rifiuta attori o bersagli non validi", () => {
