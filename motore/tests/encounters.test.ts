@@ -277,6 +277,39 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
     })).toThrow(AbilityValidationError);
   });
 
+
+  it("applica un bonus difesa temporaneo e lo rimuove al termine della durata", () => {
+    const encounter = startEncounter(createEncounter("ability-guard", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
+    const guarded = resolveCombatAbility(ordered, "hero-1", "hero-1", {
+      id: "ABILITY_GUARD", name: "Guardia", description: "Aumenta temporaneamente la difesa.",
+      targetMode: "self", effect: { type: "defense-bonus", amount: 2, durationRounds: 1 }
+    });
+    expect(guarded.participants[0].combat?.statusEffects).toHaveLength(1);
+    const nextRound = advanceEncounterTurn(guarded);
+    const afterExpiry = advanceEncounterTurn(nextRound);
+    expect(afterExpiry.round).toBe(2);
+    expect(afterExpiry.participants[0].combat?.statusEffects).toHaveLength(0);
+  });
+
+  it("rifiuta durata non valida per un effetto temporaneo", () => {
+    const encounter = startEncounter(createEncounter("ability-bad-duration", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent" }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
+    expect(() => resolveCombatAbility(ordered, "hero-1", "hero-1", {
+      id: "ABILITY_BAD", name: "Bad", description: "Bad", targetMode: "self",
+      effect: { type: "defense-bonus", amount: 2, durationRounds: 0 }
+    })).toThrow(AbilityValidationError);
+  });
+
   it("rifiuta bersagli non presenti e conserva il log in modo immutabile", () => {
     const ordered = setEncounterTurnOrder(startEncounter(prepared()), ["hero-1", "drone-1"]);
     expect(() => recordEncounterAction(ordered, {
