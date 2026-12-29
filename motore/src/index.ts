@@ -70,3 +70,6 @@ export {
   calculateGrowthPointReward, increaseAttribute, increaseCompetencyRank, validateGrowthWallet
 } from "./growth.js";
 export type { GrowthPointReward, GrowthWallet } from "./growth.js";
+
+export { checkCompetencyRequirements } from "./competency-checks.js";
+export type { CompetencyRequirement, CompetencyRequirementResult } from "./competency-checks.js";
