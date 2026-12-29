@@ -73,4 +73,6 @@ export type { GrowthPointReward, GrowthWallet } from "./growth.js";
 
 export { checkCompetencyRequirements } from "./competency-checks.js";
 export type { CompetencyRequirement, CompetencyRequirementResult } from "./competency-checks.js";
-\nexport { resolveSkillCheck, SkillCheckValidationError } from "./skill-checks.js";\nexport type { SkillCheckDefinition, SkillCheckResult } from "./skill-checks.js";\n
+
+export { resolveSkillCheck, SkillCheckValidationError } from "./skill-checks.js";
+export type { SkillCheckDefinition, SkillCheckResult } from "./skill-checks.js";
