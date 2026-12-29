@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./game-demo.css";
 import type { Character } from "../../motore/src/character";
 import { executeInteractionAction, getInteractionOptions, createCatalogRegistry, createEncounter, startEncounter, setEncounterTurnOrder, resolveCombatAttackUsingStats, resolveEnemyCombatTurn, resolveCombatAbility, finishEncounter, getCurrentEncounterTurn, type CombatEncounter, type InteractionDefinition, type JsonObject } from "../../motore/src/index";
@@ -83,6 +83,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   const [mapZoom, setMapZoom] = useState<1 | 1.5 | 2>(1.5);
   const [combat, setCombat] = useState<CombatEncounter | null>(null);
   const [combatNotice, setCombatNotice] = useState("");
+  const resolvedEnemyTurn = useRef<string | null>(null);
 
   const beginCombat = () => {
     const catalog = createCatalogRegistry({
@@ -147,18 +148,25 @@ export default function GameDemo({ character, onExit }: { character: Character; 
     setCombatNotice("Assetto difensivo attivato. Il bonus resta valido per questo round.");
   };
 
-  const enemyTurn = () => {
-    if (!combat || getCurrentEncounterTurn(combat)?.instanceId !== "security-drone") return;
+
+  useEffect(() => {
+    if (!combat || combat.status !== "active" || getCurrentEncounterTurn(combat)?.instanceId !== "security-drone") {
+      resolvedEnemyTurn.current = null;
+      return;
+    }
+    const turnKey = `${combat.id}:${combat.round ?? 1}:${combat.currentTurnIndex ?? 0}`;
+    if (resolvedEnemyTurn.current === turnKey) return;
+    resolvedEnemyTurn.current = turnKey;
     const updated = resolveEnemyCombatTurn(combat, "security-drone");
     const hero = updated.participants.find((entry) => entry.instanceId === "hero");
     if (hero?.status === "defeated") {
-      setCombat(finishEncounter(updated, "defeat"));
-      setCombatNotice("Sei stato messo fuori combattimento.");
+      setCombat(finishEncounter(updated, "victory"));
+      setCombatNotice("Il drone ti ha messo fuori combattimento.");
     } else {
       setCombat(updated);
-      setCombatNotice("Il drone ha scelto il membro del gruppo più ferito e ha risolto il suo attacco.");
+      setCombatNotice("Il drone ha scelto il membro del gruppo più ferito e ha risolto automaticamente il suo attacco.");
     }
-  };
+  }, [combat]);
 
   const adjacentTo = useCallback((target: Point) => Math.abs(position.x-target.x)+Math.abs(position.y-target.y)===1, [position]);
   const eastDoorOpen = worldState["east-door-open"] === true;
@@ -325,7 +333,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
             <button onClick={playerAttack}>ATTACCO</button>
             <button onClick={playerGuard}>ASSETTO DIFENSIVO · +2</button>
             <small>Danno calcolato dal motore usando attacco e difesa effettivi.</small>
-          </>:<button onClick={enemyTurn}>RISOLVI TURNO DEL DRONE</button>}
+          </>:<p className="combat-enemy-thinking" role="status">Il drone sta valutando il bersaglio…</p>}
         </div>}
         {combat.status==="finished"&&<div className="combat-actions"><button onClick={()=>setCombat(null)}>TORNA ALLA STAZIONE</button><button onClick={beginCombat}>RIPROVA INCONTRO</button></div>}
         <footer>PROTOTIPO COMBATTIMENTO · REGOLE NUMERICHE PROVVISORIE</footer>
