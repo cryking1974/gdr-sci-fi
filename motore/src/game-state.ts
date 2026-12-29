@@ -9,6 +9,7 @@
 
 import { createCharacter, type Character } from "./character.js";
 import { awardCharacterExperience } from "./progression.js";
+import { addGrowthRewards, calculateGrowthPointReward, type GrowthWallet } from "./growth.js";
 
 export type JsonPrimitive = string | number | boolean | null;
 export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
@@ -29,6 +30,8 @@ export interface CharacterProgression {
   level: number;
   /** Esperienza persistente. Le formule di assegnazione e spesa sono da definire. */
   experience: number;
+  /** Saldi non spesi, persistenti e separati per tipo di crescita. */
+  growthPoints?: GrowthWallet;
 }
 
 export interface PersistentCharacter {
@@ -187,6 +190,12 @@ export function createGameState(input: Omit<GameState, "schemaVersion">): GameSt
     const validatedCharacter = createCharacter(entry.character as unknown as Character);
     requireNonNegativeInteger(entry.progression.level, "Livello personaggio");
     requireNonNegativeInteger(entry.progression.experience, "Esperienza personaggio");
+    const growthPoints = entry.progression.growthPoints ?? { attributePoints: 0, competencyPoints: 0 };
+    try {
+      addGrowthRewards(growthPoints, { attributePoints: 0, competencyPoints: 0 });
+    } catch (error) {
+      throw new GameStateValidationError(error instanceof Error ? error.message : "Punti crescita non validi.");
+    }
     if (characterIds.has(validatedCharacter.id)) {
       throw new GameStateValidationError(`Personaggio duplicato: ${validatedCharacter.id}.`);
     }
