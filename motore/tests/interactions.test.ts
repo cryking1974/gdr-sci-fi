@@ -249,3 +249,4 @@ describe("disponibilità delle prove nelle interazioni", () => {
     };
     expect(getInteractionOptions(incomplete, {}, qualified)[0]?.available).toBe(false);
   });
+});
