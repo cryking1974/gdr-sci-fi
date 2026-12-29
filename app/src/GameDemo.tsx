@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "./game-demo.css";
 import type { Character } from "../../motore/src/character";
-import { executeInteractionAction, getInteractionOptions, createCatalogRegistry, createEncounter, startEncounter, setEncounterTurnOrder, resolveCombatAttack, resolveCombatAbility, finishEncounter, getCurrentEncounterTurn, type CombatEncounter, type InteractionDefinition, type JsonObject } from "../../motore/src/index";
+import { executeInteractionAction, getInteractionOptions, createCatalogRegistry, createEncounter, startEncounter, setEncounterTurnOrder, resolveCombatAttackUsingStats, resolveEnemyCombatTurn, resolveCombatAbility, finishEncounter, getCurrentEncounterTurn, type CombatEncounter, type InteractionDefinition, type JsonObject } from "../../motore/src/index";
 
 type Facing = "front" | "left" | "right" | "back";
 type Point = { x: number; y: number };
@@ -122,7 +122,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
 
   const playerAttack = () => {
     if (!combat || getCurrentEncounterTurn(combat)?.instanceId !== "hero") return;
-    const updated = resolveCombatAttack(combat, "hero", "security-drone", 4);
+    const updated = resolveCombatAttackUsingStats(combat, "hero", "security-drone");
     const enemy = updated.participants.find((entry) => entry.instanceId === "security-drone");
     if (enemy?.status === "defeated") {
       setCombat(finishEncounter(updated, "victory"));
@@ -130,7 +130,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
       setCombatNotice("Drone disattivato. Corridoio libero.");
     } else {
       setCombat(updated);
-      setCombatNotice("Colpo a segno. Il drone prepara il contrattacco.");
+      setCombatNotice("Attacco risolto secondo le statistiche. Il drone prepara il contrattacco.");
     }
   };
 
@@ -149,14 +149,14 @@ export default function GameDemo({ character, onExit }: { character: Character; 
 
   const enemyTurn = () => {
     if (!combat || getCurrentEncounterTurn(combat)?.instanceId !== "security-drone") return;
-    const updated = resolveCombatAttack(combat, "security-drone", "hero", 3);
+    const updated = resolveEnemyCombatTurn(combat, "security-drone");
     const hero = updated.participants.find((entry) => entry.instanceId === "hero");
     if (hero?.status === "defeated") {
       setCombat(finishEncounter(updated, "defeat"));
       setCombatNotice("Sei stato messo fuori combattimento.");
     } else {
       setCombat(updated);
-      setCombatNotice("Il drone colpisce. Tocca di nuovo a te.");
+      setCombatNotice("Il drone ha scelto il membro del gruppo più ferito e ha risolto il suo attacco.");
     }
   };
 
@@ -322,10 +322,10 @@ export default function GameDemo({ character, onExit }: { character: Character; 
         <p className="combat-notice" aria-live="polite">{combatNotice}</p>
         {combat.status==="active"&&<div className="combat-actions">
           {getCurrentEncounterTurn(combat)?.instanceId==="hero"?<>
-            <button onClick={playerAttack}>ATTACCO · 4 DANNO</button>
+            <button onClick={playerAttack}>ATTACCO</button>
             <button onClick={playerGuard}>ASSETTO DIFENSIVO · +2</button>
-            <small>Il danno è un valore dimostrativo provvisorio.</small>
-          </>:<button onClick={enemyTurn}>RISOLVI CONTRATTACCO DEL DRONE · 3 DANNO</button>}
+            <small>Danno calcolato dal motore usando attacco e difesa effettivi.</small>
+          </>:<button onClick={enemyTurn}>RISOLVI TURNO DEL DRONE</button>}
         </div>}
         {combat.status==="finished"&&<div className="combat-actions"><button onClick={()=>setCombat(null)}>TORNA ALLA STAZIONE</button><button onClick={beginCombat}>RIPROVA INCONTRO</button></div>}
         <footer>PROTOTIPO COMBATTIMENTO · REGOLE NUMERICHE PROVVISORIE</footer>
