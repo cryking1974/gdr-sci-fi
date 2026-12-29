@@ -277,3 +277,33 @@
 .tile-locked{background-position:0 0!important}
 .tile-door-open{background-position:66.6667% 0!important}
 .mini-door-open{background:#45a9a0!important;box-shadow:inset 0 0 0 1px #b8fff0}
+
+
+/* Prima schermata giocabile di combattimento Helix-9. */
+.station-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.station-actions button+button{border-color:#a66b3c;background:#38271e;color:#ffe1b3}
+.combat-overlay{z-index:30}
+.combat-panel{width:min(720px,94vw);max-height:90vh;overflow:auto;padding:20px;border:1px solid #587888;border-radius:12px;background:linear-gradient(150deg,#172b38,#0b141d);color:#e5f1f5;box-shadow:0 24px 80px #000b}
+.combat-panel>header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #3b5968;padding-bottom:12px}
+.combat-panel header small,.combat-round{color:#7ed9e7;font:10px ui-monospace,monospace;letter-spacing:1.5px}
+.combat-panel h2{margin:5px 0;color:#f2d9a0;font-size:23px}
+.combat-panel header button{border:1px solid #557080;border-radius:6px;background:#172b38;color:#e5f1f5;padding:7px 11px}
+.combat-round{margin:14px 0;padding:9px;background:#0a1a23;border:1px solid #284957;border-radius:6px}
+.combatants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.combatant{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #3c6170;border-radius:8px;background:#10232d}
+.combatant.enemy{border-color:#81533e;background:#2a1c1b}
+.combatant-art{display:grid;place-items:center;flex:0 0 58px;height:58px;border:1px solid #527c8c;border-radius:8px;background:#1a3b49;color:#8ee9f2;font-size:32px}
+.combatant.enemy .combatant-art{border-color:#a56a4c;background:#472820;color:#ffc18c}
+.combatant-info{display:grid;gap:6px;min-width:0;flex:1}
+.combatant-info>b{font-size:13px}
+.combatant-info>span,.combatant-info>small{color:#a9c2cc;font:9px ui-monospace,monospace}
+.combat-health{height:9px;overflow:hidden;border:1px solid #49616a;border-radius:9px;background:#071017}
+.combat-health i{display:block;height:100%;background:linear-gradient(90deg,#4ebc9b,#9be4a9);transition:width .2s}
+.enemy .combat-health i{background:linear-gradient(90deg,#c65c47,#e8a05e)}
+.combat-notice{margin:16px 0;padding:12px;border-left:3px solid #e0b56d;background:#0b1c25;color:#dce9ed;line-height:1.5}
+.combat-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.combat-actions button{padding:11px 14px;border:1px solid #6c9aa8;border-radius:6px;background:#173b48;color:#e6fbff;font:700 10px ui-monospace,monospace;cursor:pointer}
+.combat-actions button+button{border-color:#b38a52;background:#44321e;color:#ffedc8}
+.combat-actions small{flex-basis:100%;color:#91aab4;font:9px ui-monospace,monospace}
+.combat-panel>footer{margin-top:16px;padding-top:10px;border-top:1px solid #304b58;color:#78939e;font:9px ui-monospace,monospace;letter-spacing:1px}
+@media(max-width:560px){.combat-panel{padding:13px}.combatants{grid-template-columns:1fr}.combatant{padding:10px}.combat-panel h2{font-size:19px}}

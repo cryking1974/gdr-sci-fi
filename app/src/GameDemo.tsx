@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "./game-demo.css";
 import type { Character } from "../../motore/src/character";
-import { executeInteractionAction, getInteractionOptions, type InteractionDefinition, type JsonObject } from "../../motore/src/index";
+import { executeInteractionAction, getInteractionOptions, createCatalogRegistry, createEncounter, startEncounter, setEncounterTurnOrder, resolveCombatAttack, resolveCombatAbility, finishEncounter, getCurrentEncounterTurn, type CombatEncounter, type InteractionDefinition, type JsonObject } from "../../motore/src/index";
 
 type Facing = "front" | "left" | "right" | "back";
 type Point = { x: number; y: number };
@@ -80,6 +80,83 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   const [saveMessage, setSaveMessage] = useState("");
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [mapZoom, setMapZoom] = useState<1 | 1.5 | 2>(1.5);
+  const [combat, setCombat] = useState<CombatEncounter | null>(null);
+  const [combatNotice, setCombatNotice] = useState("");
+
+  const beginCombat = () => {
+    const catalog = createCatalogRegistry({
+      schemaVersion: 1,
+      contentVersion: "demo-0.1",
+      items: [],
+      creatures: [{
+        id: "CREATURE_HELIX_DRONE",
+        kind: "creature",
+        name: "Drone di sicurezza",
+        description: "Unità di pattugliamento danneggiata ma ancora operativa.",
+        species: "robot",
+        category: "synthetic",
+        tags: ["security", "station"]
+      }]
+    });
+    const prepared = createEncounter("helix-first-contact", [
+      {
+        instanceId: "hero",
+        kind: "character",
+        definitionId: "player-character",
+        side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 }
+      },
+      {
+        instanceId: "security-drone",
+        kind: "creature",
+        definitionId: "CREATURE_HELIX_DRONE",
+        side: "opponent",
+        combatProfile: { maxHealth: 14, attack: 3, defense: 1, initiative: 1 }
+      }
+    ], catalog);
+    const active = setEncounterTurnOrder(startEncounter(prepared), ["hero", "security-drone"]);
+    setCombat(active);
+    setCombatNotice("Contatto ostile. Il drone blocca il corridoio.");
+  };
+
+  const playerAttack = () => {
+    if (!combat || getCurrentEncounterTurn(combat)?.instanceId !== "hero") return;
+    const updated = resolveCombatAttack(combat, "hero", "security-drone", 4);
+    const enemy = updated.participants.find((entry) => entry.instanceId === "security-drone");
+    if (enemy?.status === "defeated") {
+      setCombat(finishEncounter(updated, "victory"));
+      setCombatNotice("Drone disattivato. Corridoio libero.");
+    } else {
+      setCombat(updated);
+      setCombatNotice("Colpo a segno. Il drone prepara il contrattacco.");
+    }
+  };
+
+  const playerGuard = () => {
+    if (!combat || getCurrentEncounterTurn(combat)?.instanceId !== "hero") return;
+    const updated = resolveCombatAbility(combat, "hero", "hero", {
+      id: "ABILITY_HELIX_GUARD",
+      name: "Assetto difensivo",
+      description: "Aumenta temporaneamente la difesa.",
+      targetMode: "self",
+      effect: { type: "defense-bonus", amount: 2, durationRounds: 1 }
+    });
+    setCombat(updated);
+    setCombatNotice("Assetto difensivo attivato. Il bonus resta valido per questo round.");
+  };
+
+  const enemyTurn = () => {
+    if (!combat || getCurrentEncounterTurn(combat)?.instanceId !== "security-drone") return;
+    const updated = resolveCombatAttack(combat, "security-drone", "hero", 3);
+    const hero = updated.participants.find((entry) => entry.instanceId === "hero");
+    if (hero?.status === "defeated") {
+      setCombat(finishEncounter(updated, "defeat"));
+      setCombatNotice("Sei stato messo fuori combattimento.");
+    } else {
+      setCombat(updated);
+      setCombatNotice("Il drone colpisce. Tocca di nuovo a te.");
+    }
+  };
 
   const adjacentTo = useCallback((target: Point) => Math.abs(position.x-target.x)+Math.abs(position.y-target.y)===1, [position]);
   const eastDoorOpen = worldState["east-door-open"] === true;
@@ -200,7 +277,7 @@ export default function GameDemo({ character, onExit }: { character: Character; 
       <p className="game2d-message" aria-live="polite">{message}</p>
       <div className="game2d-explore-controls">
         <div className="game2d-dpad" aria-label="Controlli movimento"><button onClick={()=>move(0,-1)} aria-label="Nord">▲</button><button onClick={()=>move(-1,0)} aria-label="Ovest">◀</button><button onClick={()=>move(0,1)} aria-label="Sud">▼</button><button onClick={()=>move(1,0)} aria-label="Est">▶</button></div>
-        <div className="station-actions"><button onClick={interact}>E · INTERAGISCI</button><span>Frecce / WASD · E per terminali e porte</span></div>
+        <div className="station-actions"><button onClick={interact}>E · INTERAGISCI</button><button onClick={beginCombat}>⚔ PROVA COMBATTIMENTO</button><span>Frecce / WASD · E per terminali e porte</span></div>
       </div>
     </section>
     <footer className="game2d-footer"><span>20 × 12 CASELLE · MOVIMENTO A GRIGLIA</span><span>ESPLORAZIONE LOCALE · {visited.size} CASELLE VISITATE</span></footer>
@@ -222,6 +299,31 @@ export default function GameDemo({ character, onExit }: { character: Character; 
 </section>
 <div className="inventory-layout"><section><h3>EQUIPAGGIAMENTO</h3>{["Testa","Corpo","Mani","Arma","Scudo","Accessorio"].map(slot=><div className="equipment-slot" key={slot}><span>{slot}</span><b>Vuoto</b></div>)}</section><section><h3>INVENTARIO</h3><div className="inventory-items"><div className="inventory-item"><span>⌁</span><b>Kit di manutenzione</b><small>In dotazione</small></div></div></section></div><footer>Salvataggi locali dimostrativi su questo dispositivo.</footer></section></div>}
     {largeMapOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Mappa completa"><section className="large-map-panel"><header><div><small>ESPLORAZIONE</small><h2>Stazione Helix-9</h2></div><button onClick={()=>setLargeMapOpen(false)}>✕</button></header><div className="station-large-map">{cells.map(c=><i key={KEY(c)} className={visited.has(KEY(c))?tileClass(c.tile):"mini-unknown"} style={c.player?{background:"#f4e69a"}:undefined}/>)}</div><p>Le zone non ancora esplorate restano nascoste.</p></section></div>}
+    {combat&&<div className="game-overlay combat-overlay" role="dialog" aria-modal="true" aria-label="Combattimento">
+      <section className="combat-panel">
+        <header><div><small>HELIX-9 · CONTATTO OSTILE</small><h2>{combat.status==="finished"?(combat.outcome==="victory"?"VITTORIA":"SCONFITTA"):"Combattimento"}</h2></div><button onClick={()=>setCombat(null)}>✕</button></header>
+        <div className="combat-round">ROUND {combat.round ?? 1} · {combat.status==="active"?(getCurrentEncounterTurn(combat)?.instanceId==="hero"?"TURNO DEL GIOCATORE":"TURNO DEL DRONE"):"INCONTRO CONCLUSO"}</div>
+        <div className="combatants">
+          {combat.participants.map(participant=><article className={participant.side==="party"?"combatant ally":"combatant enemy"} key={participant.instanceId}>
+            <div className="combatant-art">{participant.side==="party"?"◈":"▣"}</div>
+            <div className="combatant-info"><b>{participant.side==="party"?characterName:"Drone di sicurezza"}</b><span>{participant.status==="defeated"?"DISATTIVATO":participant.status==="withdrawn"?"RITIRATO":participant.side==="party"?"OPERATIVO":"OSTILE"}</span>
+              <div className="combat-health"><i style={{width:(((participant.combat?.currentHealth ?? 0)/(participant.combat?.maxHealth ?? 1))*100)+"%"}}/></div>
+              <small>INTEGRITÀ {participant.combat?.currentHealth ?? 0} / {participant.combat?.maxHealth ?? 0} · DIFESA {participant.combat?.defense ?? 0}</small>
+            </div>
+          </article>)}
+        </div>
+        <p className="combat-notice" aria-live="polite">{combatNotice}</p>
+        {combat.status==="active"&&<div className="combat-actions">
+          {getCurrentEncounterTurn(combat)?.instanceId==="hero"?<>
+            <button onClick={playerAttack}>ATTACCO · 4 DANNO</button>
+            <button onClick={playerGuard}>ASSETTO DIFENSIVO · +2</button>
+            <small>Il danno è un valore dimostrativo provvisorio.</small>
+          </>:<button onClick={enemyTurn}>RISOLVI CONTRATTACCO DEL DRONE · 3 DANNO</button>}
+        </div>}
+        {combat.status==="finished"&&<div className="combat-actions"><button onClick={()=>setCombat(null)}>TORNA ALLA STAZIONE</button><button onClick={beginCombat}>RIPROVA INCONTRO</button></div>}
+        <footer>PROTOTIPO COMBATTIMENTO · REGOLE NUMERICHE PROVVISORIE</footer>
+      </section>
+    </div>}
     {terminalOpen&&<div className="game-overlay" role="dialog" aria-modal="true" aria-label="Terminale di servizio"><section className="terminal-panel"><header><small>HELIX-9 · TERMINALE DI SERVIZIO</small><button onClick={()=>setTerminalOpen(false)}>✕</button></header><h2>TERMINALE DI SERVIZIO</h2><p>Connessione stabilita. Scegli quale sezione consultare.</p><div className="terminal-choices"><button className={terminalChoice==="maintenance-log"?"selected":""} onClick={()=>chooseTerminalAction("maintenance-log")}>1. Leggi il registro di manutenzione</button><button className={terminalChoice==="door-interlock"?"selected":""} onClick={()=>chooseTerminalAction("door-interlock")}>2. Analizza il blocco della porta est</button>{terminalChoice==="door-interlock"&&!eastDoorOpen&&<button onClick={()=>chooseTerminalAction("open-east-door")}>3. Invia comando di apertura alla porta est</button>}</div>{terminalChoice==="maintenance-log"&&<div className="terminal-response"><h3>REGISTRO MANUTENZIONE</h3><p>Ultimo accesso: 184 giorni fa.</p><p>La distribuzione ausiliaria è stata ridotta dopo un guasto al quadro tecnico. La squadra precedente ha lasciato il settore senza completare la riparazione.</p></div>}{terminalChoice==="door-interlock"&&<div className="terminal-response"><h3>ANALISI INTERBLOCCO</h3><p>PORTA SETTORE EST: <b>INTERBLOCCO MAGNETICO ATTIVO</b></p><p>Alimentazione ausiliaria disponibile: <b>12%</b>. Il terminale può disattivare l’interblocco per consentire l’apertura della porta est.</p></div>}<button onClick={()=>setTerminalOpen(false)}>CHIUDI TERMINALE</button></section></div>}
   </main>;
 }
