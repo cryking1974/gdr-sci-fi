@@ -17,6 +17,7 @@ import {
   resolveCombatAttackUsingStats
 } from "../src/encounters.js";
 import { AbilityValidationError, resolveCombatAbility } from "../src/abilities.js";
+import { resolveEnemyCombatTurn } from "../src/enemy-ai.js";
 
 const catalog = createCatalogRegistry({
   schemaVersion: 1,
@@ -386,4 +387,40 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
       .toThrow(EncounterValidationError);
   });
 
+
+  it("fa agire automaticamente il nemico contro il membro del gruppo più ferito", () => {
+    const encounter = startEncounter(createEncounter("enemy-ai", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "hero-2", kind: "character", definitionId: "character-2", side: "party",
+        combatProfile: { maxHealth: 20, attack: 4, defense: 2, initiative: 1 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 5, defense: 1, initiative: 1 } }
+    ], catalog));
+    const injured = setCombatantHealth(encounter, "hero-2", 7);
+    const ordered = setEncounterTurnOrder(injured, ["hero-1", "hero-2", "drone-1"]);
+    const heroTwoTurn = advanceEncounterTurn(ordered);
+    const enemyTurn = advanceEncounterTurn(heroTwoTurn);
+    const resolved = resolveEnemyCombatTurn(enemyTurn, "drone-1");
+    expect(resolved.participants.find(p => p.instanceId === "hero-2")?.combat?.currentHealth).toBe(4);
+    expect(resolved.participants.find(p => p.instanceId === "hero-1")?.combat?.currentHealth).toBe(24);
+    expect(resolved.actionLog?.at(-1)).toMatchObject({
+      kind: "attack", actorInstanceId: "drone-1", targetInstanceId: "hero-2"
+    });
+    expect(getCurrentEncounterTurn(resolved)?.instanceId).toBe("hero-1");
+  });
+
+  it("rifiuta il turno nemico se non è il suo turno o non esistono bersagli validi", () => {
+    const encounter = startEncounter(createEncounter("enemy-ai-invalid", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 5, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 1, initiative: 1 } }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
+    expect(() => resolveEnemyCombatTurn(ordered, "drone-1")).toThrow(EncounterValidationError);
+    const defeatedParty = updateEncounterParticipant(ordered, "hero-1", "defeated");
+    const enemyTurn = advanceEncounterTurn(defeatedParty);
+    expect(() => resolveEnemyCombatTurn(enemyTurn, "drone-1")).toThrow(EncounterValidationError);
+  });
 });
