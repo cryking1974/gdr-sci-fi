@@ -13,7 +13,8 @@ import {
   setCombatantHealth,
   applyCombatDamage,
   resolveCombatAttack,
-  getEffectiveCombatDefense
+  getEffectiveCombatDefense,
+  resolveCombatAttackUsingStats
 } from "../src/encounters.js";
 import { AbilityValidationError, resolveCombatAbility } from "../src/abilities.js";
 
@@ -338,4 +339,50 @@ it("applica danno finale, limita la salute a zero e marca il bersaglio sconfitto
     expect(ordered.actionLog).toBeUndefined();
     expect(acted.actionLog).toHaveLength(1);
   });
+  
+  it("calcola il danno usando attacco e difesa effettiva del bersaglio", () => {
+    const encounter = startEncounter(createEncounter("calculated-attack", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 8, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 2, initiative: 1 } }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
+    const resolved = resolveCombatAttackUsingStats(ordered, "hero-1", "drone-1");
+    expect(resolved.participants.find(p => p.instanceId === "drone-1")?.combat?.currentHealth).toBe(6);
+    expect(resolved.actionLog?.[0].kind).toBe("attack");
+    expect(getCurrentEncounterTurn(resolved)?.instanceId).toBe("drone-1");
+  });
+
+  it("applica i bonus difensivi temporanei nel calcolo del danno", () => {
+    const encounter = startEncounter(createEncounter("calculated-defense", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 8, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 2, initiative: 1 } }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
+    const guarded = resolveCombatAbility(ordered, "drone-1", "drone-1", {
+      id: "ABILITY_DRONE_GUARD", name: "Scudo", description: "Difesa temporanea.",
+      targetMode: "self", effect: { type: "defense-bonus", amount: 4, durationRounds: 1 }
+    });
+    const heroTurn = advanceEncounterTurn(guarded);
+    const resolved = resolveCombatAttackUsingStats(heroTurn, "hero-1", "drone-1");
+    expect(resolved.participants.find(p => p.instanceId === "drone-1")?.combat?.currentHealth).toBe(10);
+  });
+
+  it("garantisce almeno un danno e rifiuta attori o bersagli non validi", () => {
+    const encounter = startEncounter(createEncounter("minimum-damage", [
+      { instanceId: "hero-1", kind: "character", definitionId: "character-1", side: "party",
+        combatProfile: { maxHealth: 24, attack: 1, defense: 3, initiative: 2 } },
+      { instanceId: "drone-1", kind: "creature", definitionId: "CREATURE_MAINT_DRONE", side: "opponent",
+        combatProfile: { maxHealth: 12, attack: 3, defense: 99, initiative: 1 } }
+    ], catalog));
+    const ordered = setEncounterTurnOrder(encounter, ["hero-1", "drone-1"]);
+    const resolved = resolveCombatAttackUsingStats(ordered, "hero-1", "drone-1");
+    expect(resolved.participants.find(p => p.instanceId === "drone-1")?.combat?.currentHealth).toBe(11);
+    expect(() => resolveCombatAttackUsingStats(ordered, "drone-1", "hero-1"))
+      .toThrow(EncounterValidationError);
+  });
+
 });
