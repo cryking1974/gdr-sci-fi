@@ -122,16 +122,25 @@ export default function GameDemo({ character, onExit }: { character: Character; 
   };
 
   const playerAttack = () => {
-    if (!combat || getCurrentEncounterTurn(combat)?.instanceId !== "hero") return;
-    const updated = resolveCombatAttackUsingStats(combat, "hero", "security-drone");
-    const enemy = updated.participants.find((entry) => entry.instanceId === "security-drone");
-    if (enemy?.status === "defeated") {
-      setCombat(finishEncounter(updated, "victory"));
-      setWorldState(previous => ({ ...previous, "security-drone-defeated": true }));
-      setCombatNotice("Drone disattivato. Corridoio libero.");
-    } else {
-      setCombat(updated);
-      setCombatNotice("Attacco risolto secondo le statistiche. Il drone prepara il contrattacco.");
+    if (!combat || getCurrentEncounterTurn(combat)?.instanceId !== "hero") {
+      setCombatNotice("Attacco non disponibile: non è il turno del giocatore.");
+      return;
+    }
+    try {
+      const updated = resolveCombatAttackUsingStats(combat, "hero", "security-drone");
+      const enemy = updated.participants.find((entry) => entry.instanceId === "security-drone");
+      if (enemy?.status === "defeated") {
+        setCombat(finishEncounter(updated, "victory"));
+        setWorldState(previous => ({ ...previous, "security-drone-defeated": true }));
+        setCombatNotice("Drone disattivato. Corridoio libero.");
+      } else {
+        setCombat(updated);
+        setCombatNotice("Attacco risolto secondo le statistiche. Il drone prepara il contrattacco.");
+      }
+    } catch (error) {
+      setCombatNotice(error instanceof Error
+        ? `Attacco non riuscito: ${error.message}`
+        : "Attacco non riuscito: errore imprevisto.");
     }
   };
 
